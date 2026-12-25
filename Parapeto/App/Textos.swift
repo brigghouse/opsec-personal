@@ -1,0 +1,82 @@
+import Foundation
+import Nucleo
+
+/// Texto de la interfaz por su clave de `Localizable.xcstrings` (es y en).
+func T(_ clave: String) -> String {
+    NSLocalizedString(clave, comment: "")
+}
+
+/// Texto de la interfaz con huecos (`%lld`, `%@`).
+func T(_ clave: String, _ argumentos: CVarArg...) -> String {
+    String(format: NSLocalizedString(clave, comment: ""), locale: Locale.current, arguments: argumentos)
+}
+
+/// Nombres y frases que dependen de un valor del núcleo.
+enum Nombres {
+    static func area(_ area: Area) -> String {
+        T("area.\(area.rawValue)")
+    }
+
+    static func simbolo(_ area: Area) -> String {
+        switch area {
+        case .iphone: return "iphone"
+        case .cuentas: return "key"
+        case .comunicaciones: return "bubble.left.and.bubble.right"
+        case .redes: return "person.2"
+        case .viajes: return "suitcase"
+        case .huella: return "magnifyingglass"
+        }
+    }
+
+    static func simbolo(modo id: String) -> String {
+        switch id {
+        case "frontera": return "arrow.left.arrow.right"
+        case "manifestacion": return "person.3"
+        case "viaje-trabajo": return "briefcase"
+        case "ruptura": return "arrow.triangle.branch"
+        case "doxxing": return "at"
+        default: return "signpost.right"
+        }
+    }
+
+    static func coste(_ coste: Int) -> String {
+        T("coste.\(min(3, max(1, coste)))")
+    }
+
+    static func costeAccesible(_ coste: Int) -> String {
+        T("coste.\(min(3, max(1, coste))).a11y")
+    }
+
+    static func nivel(_ nivel: Int) -> String {
+        T("nivel.\(min(4, max(1, nivel)))")
+    }
+
+    static func tramo(_ tramo: Tramo) -> String {
+        T("tramo.\(tramo.rawValue)")
+    }
+
+    static func ambito(_ ambito: AmbitoRecurso) -> String {
+        T("ambito.\(ambito.rawValue)")
+    }
+
+    static func pais(_ pais: Pais) -> String {
+        T("pais.\(pais.rawValue)")
+    }
+
+    static func minutos(_ minutos: Int) -> String {
+        T("medida.minutos", minutos)
+    }
+
+    /// «25 dic» / «25 Dec».
+    static func fechaCorta(_ fecha: Date) -> String {
+        fecha.formatted(.dateTime.day().month(.abbreviated))
+    }
+
+    static func exclusion(_ exclusion: Exclusion) -> String {
+        switch exclusion {
+        case .requiereIOS(let version): return T("exclusion.ios", version)
+        case .coste: return T("exclusion.coste")
+        case .pospuesta(let hasta): return T("exclusion.pospuesta", fechaCorta(hasta))
+        }
+    }
+}
