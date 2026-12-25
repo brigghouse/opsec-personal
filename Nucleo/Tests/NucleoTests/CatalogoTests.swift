@@ -52,8 +52,14 @@ final class CatalogoTests: XCTestCase {
         }
     }
 
-    func testFaltaUnFichero() {
-        XCTAssertThrowsError(try Catalogo.cargar(desde: Bundle(for: CatalogoTests.self))) { error in
+    func testFaltaUnFichero() throws {
+        // Un bundle sobre una carpeta vacía: no tiene ninguno de los cinco JSON.
+        let carpeta = FileManager.default.temporaryDirectory
+            .appendingPathComponent("parapeto-vacio-\(UUID().uuidString)", isDirectory: true)
+        try FileManager.default.createDirectory(at: carpeta, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: carpeta) }
+        let vacio = try XCTUnwrap(Bundle(url: carpeta))
+        XCTAssertThrowsError(try Catalogo.cargar(desde: vacio)) { error in
             XCTAssertEqual(error as? ErrorCatalogo, .faltaRecurso("cuestionario.json"))
         }
     }
