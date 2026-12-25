@@ -173,7 +173,7 @@ struct MedidaView: View {
                 }
             }
             .sobrePiedra()
-            Text(T("medida.version", catalogo.versionIOSPasos))
+            Text(T("medida.version"))
                 .font(Tema.Letra.pie)
                 .foregroundStyle(Tema.Tinte.tinta3)
                 .sinTruncar()

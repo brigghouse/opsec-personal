@@ -22,8 +22,7 @@ struct AjustesView: View {
         let info = Bundle.main.infoDictionary
         let corta = info?["CFBundleShortVersionString"] as? String ?? "?"
         let compilacion = info?["CFBundleVersion"] as? String ?? "?"
-        let pasos = sesion.catalogo?.versionIOSPasos ?? "?"
-        return T("ajustes.version.valor", corta, compilacion, pasos)
+        return T("ajustes.version.valor", corta, compilacion)
     }
 
     private func cabecera(_ clave: String) -> some View {
