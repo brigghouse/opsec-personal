@@ -1,0 +1,102 @@
+# Proyecto de Xcode de Parapeto. Se genera con `xcodegen generate`; el .xcodeproj no se guarda en git.
+name: Parapeto
+
+options:
+  bundleIdPrefix: com.brighouse
+  deploymentTarget:
+    iOS: "17.0"
+  developmentLanguage: es
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    DEVELOPMENT_TEAM: ZNF83S4FSD
+    CODE_SIGN_STYLE: Automatic
+    TARGETED_DEVICE_FAMILY: "1"
+    SWIFT_EMIT_LOC_STRINGS: YES
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+
+packages:
+  Nucleo:
+    path: Nucleo
+
+targets:
+  Parapeto:
+    type: application
+    platform: iOS
+    sources:
+      - path: Parapeto
+    dependencies:
+      - package: Nucleo
+        product: Nucleo
+    info:
+      path: Parapeto/Info.plist
+      properties:
+        CFBundleDisplayName: Parapeto
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleDevelopmentRegion: es
+        CFBundleLocalizations: [es, en]
+        ITSAppUsesNonExemptEncryption: false
+        # El texto que ve el usuario sale de InfoPlist.xcstrings (es y en).
+        NSFaceIDUsageDescription: Parapeto usa Face ID para que solo tú abras tu plan.
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.brighouse.parapeto
+        PRODUCT_NAME: Parapeto
+        SUPPORTS_MACCATALYST: NO
+        SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: NO
+        SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD: NO
+
+  ParapetoTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: ParapetoTests
+    dependencies:
+      - target: Parapeto
+    info:
+      path: ParapetoTests/Info.plist
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.brighouse.parapeto.tests
+
+  ParapetoUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: ParapetoUITests
+    dependencies:
+      - target: Parapeto
+    info:
+      path: ParapetoUITests/Info.plist
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.brighouse.parapeto.uitests
+        TEST_TARGET_NAME: Parapeto
+
+schemes:
+  Parapeto:
+    build:
+      targets:
+        Parapeto: all
+        ParapetoTests: [test]
+        ParapetoUITests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - ParapetoTests
+        - ParapetoUITests
+    archive:
+      config: Release

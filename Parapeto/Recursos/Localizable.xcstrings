@@ -1,0 +1,78 @@
+{
+  "sourceLanguage" : "es",
+  "strings" : {
+    "raiz.catalogo %lld" : {
+      "comment" : "Esqueleto: número de medidas de ejemplo cargadas del catálogo.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sample catalogue loaded: %lld measures."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Catálogo de ejemplo cargado: %lld medidas."
+          }
+        }
+      }
+    },
+    "raiz.catalogo.error" : {
+      "comment" : "Esqueleto: el catálogo de contenido no se pudo leer.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The content could not be loaded."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo cargar el contenido."
+          }
+        }
+      }
+    },
+    "raiz.texto" : {
+      "comment" : "Esqueleto: frase bajo el título mientras no hay pantallas.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your personal security plan. Everything stays on this iPhone: no network, no account."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu plan de seguridad personal. Todo se queda en este iPhone: sin red y sin cuenta."
+          }
+        }
+      }
+    },
+    "raiz.titulo" : {
+      "comment" : "Nombre de la app como título.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parapeto"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parapeto"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

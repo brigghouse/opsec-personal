@@ -1,0 +1,24 @@
+# Proyecto generado por XcodeGen (se regenera con `xcodegen generate`)
+*.xcodeproj
+Parapeto/Info.plist
+ParapetoTests/Info.plist
+ParapetoUITests/Info.plist
+
+# Xcode y SwiftPM
+DerivedData/
+.build/
+.swiftpm/
+xcuserdata/
+*.xcresult
+*.ipa
+*.dSYM
+
+# Python (herramientas)
+__pycache__/
+*.pyc
+
+# iphone-lab
+lab-app/
+enlace/
+
+.DS_Store
