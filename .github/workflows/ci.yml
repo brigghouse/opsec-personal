@@ -18,6 +18,26 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # La lógica y el contenido se prueban en Linux: hay 20 runners y no hacen cola.
+  nucleo-linux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Validar el contenido
+        run: |
+          python3 herramientas/validar_contenido.py
+          python3 herramientas/pruebas/probar_validador.py
+
+      - name: Pruebas del paquete Nucleo
+        run: |
+          swift --version
+          swift test --package-path Nucleo
+
+  # El Mac queda para lo que solo existe en Apple: compilar la app y las pruebas en el simulador.
   pruebas:
     runs-on: macos-26
     timeout-minutes: 40
