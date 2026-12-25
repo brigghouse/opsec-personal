@@ -63,6 +63,9 @@ URL_FUENTES = {
     "https://www.ncsc.gov.uk/",
     "https://refugetechsafety.org/",
     "https://www.aepd.es/canalprioritario",
+    # Añadidas el 25-12-2026 tras abrirlas (ver equipos/opsec/VERIFICACION.md).
+    "https://www.aepd.es/areas-de-actuacion/publicidad-no-deseada",
+    "https://www.gov.uk/electoral-register/opt-out-of-the-open-register",
     "https://cpj.org/",
     "https://securitylab.amnesty.org/digital-resources/",
 }
@@ -70,8 +73,8 @@ URL_FUENTES = {
 DOMINIOS_RECURSOS = {
     "violenciagenero.igualdad.gob.es", "www.incibe.es", "www.policia.es", "www.guardiacivil.es",
     "www.aepd.es", "www.nationaldahelpline.org.uk", "refugetechsafety.org", "mensadviceline.org.uk",
-    "www.suzylamplugh.org", "revengepornhelpline.org.uk", "www.police.uk", "www.accessnow.org",
-    "stopncii.org",
+    "www.suzylamplugh.org", "revengepornhelpline.org.uk", "www.police.uk", "www.gov.uk",
+    "www.accessnow.org", "stopncii.org",
 }
 
 # Sección 4: promesas que la app no puede hacer. Se buscan sin distinguir mayúsculas.

@@ -15,7 +15,7 @@
     "correo": null,
     "horario": null,
     "nota": null,
-    "verificado": null,
+    "verificado": "2026-12-25",
     "emergencia": true,
     "orden": 1
   },
@@ -27,21 +27,21 @@
       "en": "016: violence against women"
     },
     "para": {
-      "es": "Información y asesoramiento jurídico sobre violencia contra las mujeres.",
-      "en": "Information and legal advice on violence against women."
+      "es": "Información, asesoramiento jurídico y atención psicosocial ante la violencia contra las mujeres.",
+      "en": "Information, legal advice and psychosocial support on violence against women."
     },
     "telefono": "016",
-    "web": "https://violenciagenero.igualdad.gob.es/",
+    "web": "https://violenciagenero.igualdad.gob.es/informacion-3/recursos/telefono016/",
     "correo": "016-online@igualdad.gob.es",
     "horario": {
-      "es": "24 horas",
-      "en": "24 hours"
+      "es": "24 horas; asesoramiento jurídico de 8 a 22 h",
+      "en": "24 hours; legal advice 8am to 10pm"
     },
     "nota": {
-      "es": "No aparece en la factura, pero sí en el registro de llamadas del teléfono: bórrala de la lista de recientes.",
-      "en": "It does not appear on the bill, but it does stay in the phone's call log: delete it from the recent calls list."
+      "es": "Gratuito y confidencial. También por WhatsApp en el 600 000 016. La llamada puede quedar en el registro de llamadas de este teléfono: bórrala de la lista de recientes.",
+      "en": "Free and confidential. Also on WhatsApp at 600 000 016. The call may stay in this phone's call log: delete it from the recent calls list."
     },
-    "verificado": null,
+    "verificado": "2026-12-25",
     "emergencia": false,
     "orden": 2
   },
@@ -53,15 +53,18 @@
       "en": "017: INCIBE"
     },
     "para": {
-      "es": "Ayuda gratuita en ciberseguridad: fraudes, cuentas robadas, acoso en internet.",
-      "en": "Free cybersecurity help: fraud, stolen accounts, online harassment."
+      "es": "Ayuda gratuita y confidencial en ciberseguridad: fraudes, suplantación, cuentas robadas.",
+      "en": "Free, confidential cybersecurity help: fraud, impersonation, stolen accounts."
     },
     "telefono": "017",
     "web": "https://www.incibe.es/linea-de-ayuda-en-ciberseguridad",
     "correo": null,
     "horario": null,
-    "nota": null,
-    "verificado": null,
+    "nota": {
+      "es": "Es un servicio de asesoramiento, no un canal de denuncia.",
+      "en": "It is an advice service, not a channel for reporting crimes."
+    },
+    "verificado": "2026-12-25",
     "emergencia": false,
     "orden": 3
   },
@@ -81,7 +84,7 @@
     "correo": null,
     "horario": null,
     "nota": null,
-    "verificado": null,
+    "verificado": "2026-12-25",
     "emergencia": false,
     "orden": 4
   },
@@ -101,7 +104,7 @@
     "correo": null,
     "horario": null,
     "nota": null,
-    "verificado": null,
+    "verificado": "2026-12-25",
     "emergencia": false,
     "orden": 5
   },
@@ -121,7 +124,7 @@
     "correo": null,
     "horario": null,
     "nota": null,
-    "verificado": null,
+    "verificado": "2026-12-25",
     "emergencia": false,
     "orden": 6
   },
@@ -141,7 +144,7 @@
     "correo": null,
     "horario": null,
     "nota": null,
-    "verificado": null,
+    "verificado": "2026-12-25",
     "emergencia": true,
     "orden": 1
   },
@@ -164,7 +167,7 @@
       "en": "24 hours, free"
     },
     "nota": null,
-    "verificado": null,
+    "verificado": "2026-12-25",
     "emergencia": false,
     "orden": 2
   },
@@ -184,7 +187,7 @@
     "correo": null,
     "horario": null,
     "nota": null,
-    "verificado": null,
+    "verificado": "2026-12-25",
     "emergencia": false,
     "orden": 3
   },
@@ -203,11 +206,11 @@
     "web": "https://mensadviceline.org.uk/",
     "correo": null,
     "horario": {
-      "es": "De lunes a viernes",
-      "en": "Monday to Friday"
+      "es": "De lunes a viernes, de 10 a 17 h",
+      "en": "Monday to Friday, 10am to 5pm"
     },
     "nota": null,
-    "verificado": null,
+    "verificado": "2026-12-25",
     "emergencia": false,
     "orden": 4
   },
@@ -227,7 +230,7 @@
     "correo": null,
     "horario": null,
     "nota": null,
-    "verificado": null,
+    "verificado": "2026-12-25",
     "emergencia": false,
     "orden": 5
   },
@@ -245,9 +248,12 @@
     "telefono": "03456000459",
     "web": "https://revengepornhelpline.org.uk/",
     "correo": null,
-    "horario": null,
+    "horario": {
+      "es": "De lunes a viernes, de 10 a 16 h, salvo festivos",
+      "en": "Monday to Friday, 10am to 4pm, except bank holidays"
+    },
     "nota": null,
-    "verificado": null,
+    "verificado": "2026-12-25",
     "emergencia": false,
     "orden": 6
   },
@@ -263,11 +269,11 @@
       "en": "To report something that is not an emergency."
     },
     "telefono": "101",
-    "web": "https://www.police.uk/",
+    "web": "https://www.gov.uk/contact-police",
     "correo": null,
     "horario": null,
     "nota": null,
-    "verificado": null,
+    "verificado": "2026-12-25",
     "emergencia": false,
     "orden": 7
   },
@@ -285,9 +291,12 @@
     "telefono": null,
     "web": "https://www.accessnow.org/help/",
     "correo": null,
-    "horario": null,
+    "horario": {
+      "es": "24 horas",
+      "en": "24 hours"
+    },
     "nota": null,
-    "verificado": null,
+    "verificado": "2026-12-25",
     "emergencia": false,
     "orden": 1
   },
@@ -307,7 +316,7 @@
     "correo": null,
     "horario": null,
     "nota": null,
-    "verificado": null,
+    "verificado": "2026-12-25",
     "emergencia": false,
     "orden": 2
   }

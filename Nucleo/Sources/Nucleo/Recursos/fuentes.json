@@ -8,7 +8,7 @@
     },
     "url": "https://ssd.eff.org/",
     "licencia": "CC BY (sin leer el texto de la licencia)",
-    "consultada": "2026-12-24"
+    "consultada": "2026-12-25"
   },
   {
     "id": "cr",
@@ -19,7 +19,7 @@
     },
     "url": "https://securityplanner.consumerreports.org/",
     "licencia": "Sin confirmar",
-    "consultada": "2026-12-24"
+    "consultada": "2026-12-25"
   },
   {
     "id": "an",
@@ -30,7 +30,7 @@
     },
     "url": "https://www.accessnow.org/help/",
     "licencia": "Sin confirmar",
-    "consultada": "2026-12-24"
+    "consultada": "2026-12-25"
   },
   {
     "id": "fpf",
@@ -41,7 +41,7 @@
     },
     "url": "https://freedom.press/digisec/",
     "licencia": "Sin confirmar (se cree CC BY 4.0)",
-    "consultada": "2026-12-24"
+    "consultada": "2026-12-25"
   },
   {
     "id": "apple",
@@ -52,7 +52,7 @@
     },
     "url": "https://support.apple.com/guide/personal-safety/",
     "licencia": "Todos los derechos reservados",
-    "consultada": "2026-12-24"
+    "consultada": "2026-12-25"
   },
   {
     "id": "incibe",
@@ -74,7 +74,7 @@
     },
     "url": "https://www.ncsc.gov.uk/",
     "licencia": "Sin confirmar (se cree Open Government Licence v3.0)",
-    "consultada": "2026-12-24"
+    "consultada": "2026-12-25"
   },
   {
     "id": "refuge",
@@ -85,7 +85,7 @@
     },
     "url": "https://refugetechsafety.org/",
     "licencia": "Sin confirmar",
-    "consultada": "2026-12-24"
+    "consultada": "2026-12-25"
   },
   {
     "id": "aepd",
@@ -96,7 +96,7 @@
     },
     "url": "https://www.aepd.es/canalprioritario",
     "licencia": "Sin confirmar",
-    "consultada": "2026-12-24"
+    "consultada": "2026-12-25"
   },
   {
     "id": "cpj",
@@ -107,7 +107,7 @@
     },
     "url": "https://cpj.org/",
     "licencia": "Sin confirmar",
-    "consultada": "2026-12-24"
+    "consultada": "2026-12-25"
   },
   {
     "id": "amnesty",
@@ -118,6 +118,28 @@
     },
     "url": "https://securitylab.amnesty.org/digital-resources/",
     "licencia": "Sin confirmar",
-    "consultada": "2026-12-24"
+    "consultada": "2026-12-25"
+  },
+  {
+    "id": "govuk",
+    "organizacion": "GOV.UK",
+    "titulo": {
+      "es": "El registro electoral y el «registro abierto»",
+      "en": "The electoral register and the open register"
+    },
+    "url": "https://www.gov.uk/electoral-register/opt-out-of-the-open-register",
+    "licencia": "Sin confirmar (se cree Open Government Licence v3.0)",
+    "consultada": "2026-12-25"
+  },
+  {
+    "id": "aepd-publicidad",
+    "organizacion": "Agencia Española de Protección de Datos",
+    "titulo": {
+      "es": "Publicidad no deseada",
+      "en": "Unwanted advertising"
+    },
+    "url": "https://www.aepd.es/areas-de-actuacion/publicidad-no-deseada",
+    "licencia": "Sin confirmar",
+    "consultada": "2026-12-25"
   }
 ]
