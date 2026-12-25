@@ -1,0 +1,658 @@
+{
+  "versionIOSPasos": "26.0",
+  "medidas": [
+    {
+      "id": "iphone.codigo",
+      "area": "iphone",
+      "titulo": {
+        "es": "Pon un código de seis cifras o más",
+        "en": "Set a passcode of six digits or more"
+      },
+      "porque": {
+        "es": "El código es lo que protege todo lo demás: con él se desbloquea el iPhone y se cambian ajustes de seguridad. Uno corto o fácil de adivinar se descubre mirando por encima del hombro.",
+        "en": "The passcode protects everything else: it unlocks the iPhone and lets someone change security settings. A short or easy one can be learned just by watching over your shoulder."
+      },
+      "pasos": [
+        {
+          "es": "Abre Ajustes > Face ID y código e introduce tu código actual.",
+          "en": "Open Settings > Face ID & Passcode and enter your current passcode."
+        },
+        {
+          "es": "Toca «Cambiar código» y, antes de escribir el nuevo, toca «Opciones de código».",
+          "en": "Tap Change Passcode and, before typing the new one, tap Passcode Options."
+        },
+        {
+          "es": "Elige un código numérico de seis cifras o uno personalizado más largo.",
+          "en": "Choose a six-digit numeric code or a longer custom one."
+        },
+        {
+          "es": "Evita fechas, repeticiones y series como 123456.",
+          "en": "Avoid dates, repeated digits and runs such as 123456."
+        }
+      ],
+      "comprobacion": {
+        "es": "Al desbloquear, el iPhone te pide seis cifras o más.",
+        "en": "When you unlock, the iPhone asks for six digits or more."
+      },
+      "costeTexto": {
+        "es": "Tardas un poco más cada vez que el iPhone no reconoce tu cara o tu huella.",
+        "en": "It takes slightly longer whenever the iPhone does not recognise your face or fingerprint."
+      },
+      "aviso": {
+        "es": "Si otra persona conocía tu código, notará que ya no funciona. Elige tú el momento de cambiarlo.",
+        "en": "If someone else knew your passcode, they will notice it no longer works. Choose your own moment to change it."
+      },
+      "coste": 1,
+      "impacto": 3,
+      "minutos": 5,
+      "nivelMin": 1,
+      "iosMin": null,
+      "cuando": {
+        "siempre": true
+      },
+      "pesos": {
+        "adversario:oportunista": 15,
+        "adversario:autoridad": 15,
+        "adversario:conocido": 15
+      },
+      "visible": false,
+      "autocomprobacion": "codigo",
+      "revisarCadaDias": null,
+      "pasosVerificados": false,
+      "fuentes": [
+        "apple",
+        "eff"
+      ]
+    },
+    {
+      "id": "iphone.robo",
+      "area": "iphone",
+      "titulo": {
+        "es": "Activa la protección por si te roban el iPhone",
+        "en": "Turn on Stolen Device Protection"
+      },
+      "porque": {
+        "es": "Si alguien te ve teclear el código y luego te quita el teléfono, podría cambiar la contraseña de tu Cuenta de Apple en segundos. Con esta opción, lejos de casa esos cambios piden tu cara o tu huella y una hora de espera.",
+        "en": "If someone watches you type your passcode and then takes the phone, they could change your Apple Account password in seconds. With this on, away from home those changes need your face or fingerprint and a one-hour wait."
+      },
+      "pasos": [
+        {
+          "es": "Abre Ajustes > Face ID y código e introduce tu código.",
+          "en": "Open Settings > Face ID & Passcode and enter your passcode."
+        },
+        {
+          "es": "Baja hasta «Protección en caso de robo» y actívala.",
+          "en": "Scroll down to Stolen Device Protection and turn it on."
+        },
+        {
+          "es": "Elige si la espera se aplica siempre o solo lejos de tus lugares habituales.",
+          "en": "Choose whether the delay applies always or only away from familiar locations."
+        }
+      ],
+      "comprobacion": {
+        "es": "En esa misma pantalla aparece «Activada».",
+        "en": "The same screen shows it as On."
+      },
+      "costeTexto": {
+        "es": "Algunos cambios de seguridad tardan una hora si no estás en casa o en el trabajo.",
+        "en": "Some security changes take an hour when you are not at home or at work."
+      },
+      "aviso": null,
+      "coste": 1,
+      "impacto": 3,
+      "minutos": 3,
+      "nivelMin": 1,
+      "iosMin": "17.3",
+      "cuando": {
+        "siempre": true
+      },
+      "pesos": {
+        "adversario:oportunista": 20,
+        "contexto:viaje": 10,
+        "activo:dinero": 10
+      },
+      "visible": false,
+      "autocomprobacion": null,
+      "revisarCadaDias": null,
+      "pasosVerificados": false,
+      "fuentes": [
+        "apple"
+      ]
+    },
+    {
+      "id": "iphone.revisar-compartido",
+      "area": "iphone",
+      "titulo": {
+        "es": "Revisa qué compartes y con quién",
+        "en": "Review what you share and with whom"
+      },
+      "porque": {
+        "es": "Con los años se acumulan permisos: ubicación compartida, álbumes, calendarios, apps con acceso a tus datos. Mirar la lista te dice quién ve qué. Solo mirar no cambia nada ni avisa a nadie.",
+        "en": "Permissions pile up over the years: shared location, albums, calendars, apps with access to your data. Looking at the list tells you who sees what. Looking alone changes nothing and notifies no one."
+      },
+      "pasos": [
+        {
+          "es": "Abre Ajustes > Privacidad y seguridad > Comprobación de seguridad.",
+          "en": "Open Settings > Privacy & Security > Safety Check."
+        },
+        {
+          "es": "Toca «Gestionar accesos y datos compartidos».",
+          "en": "Tap Manage Sharing & Access."
+        },
+        {
+          "es": "Recorre la lista de personas y anota qué comparte cada una contigo y tú con ella.",
+          "en": "Go through the list of people and note what each shares with you and you with them."
+        },
+        {
+          "es": "Recorre la lista de apps y mira a qué datos accede cada una.",
+          "en": "Go through the list of apps and see which data each one can reach."
+        },
+        {
+          "es": "Sal sin cambiar nada si todavía no quieres que se note.",
+          "en": "Leave without changing anything if you do not want it to be noticed yet."
+        }
+      ],
+      "comprobacion": {
+        "es": "Has visto las dos listas, la de personas y la de apps, hasta el final.",
+        "en": "You have looked through both lists, people and apps, to the end."
+      },
+      "costeTexto": {
+        "es": "Ninguno: solo son diez minutos de mirar con calma.",
+        "en": "None: just ten minutes of looking carefully."
+      },
+      "aviso": null,
+      "coste": 1,
+      "impacto": 3,
+      "minutos": 10,
+      "nivelMin": 1,
+      "iosMin": null,
+      "cuando": {
+        "siempre": true
+      },
+      "pesos": {
+        "adversario:conocido": 25,
+        "contexto:compartido": 20,
+        "activo:ubicacion": 15
+      },
+      "visible": false,
+      "autocomprobacion": null,
+      "revisarCadaDias": 90,
+      "pasosVerificados": false,
+      "fuentes": [
+        "apple",
+        "refuge"
+      ]
+    },
+    {
+      "id": "iphone.cortar-compartido",
+      "area": "iphone",
+      "titulo": {
+        "es": "Deja de compartir ubicación y datos con una persona",
+        "en": "Stop sharing location and data with a person"
+      },
+      "porque": {
+        "es": "Si una persona ve tu ubicación, tus fotos o tus calendarios, sabe dónde estás y qué haces. Cortar ese acceso le quita esa información desde ese momento.",
+        "en": "If a person can see your location, photos or calendars, they know where you are and what you do. Cutting that access takes the information away from that moment on."
+      },
+      "pasos": [
+        {
+          "es": "Abre Ajustes > Privacidad y seguridad > Comprobación de seguridad.",
+          "en": "Open Settings > Privacy & Security > Safety Check."
+        },
+        {
+          "es": "Toca «Gestionar accesos y datos compartidos» y elige a la persona.",
+          "en": "Tap Manage Sharing & Access and choose the person."
+        },
+        {
+          "es": "Marca lo que quieres dejar de compartir y confirma.",
+          "en": "Select what you want to stop sharing and confirm."
+        },
+        {
+          "es": "Si necesitas cortarlo todo de una vez, usa «Restablecimiento de emergencia» en esa misma pantalla.",
+          "en": "If you need to cut everything at once, use Emergency Reset on the same screen."
+        }
+      ],
+      "comprobacion": {
+        "es": "En la Comprobación de seguridad esa persona ya no aparece con datos compartidos.",
+        "en": "In Safety Check that person no longer appears with shared data."
+      },
+      "costeTexto": {
+        "es": "Pierdes lo que os resultaba práctico compartir, como ver dónde está el otro.",
+        "en": "You lose what was handy to share, such as seeing where the other person is."
+      },
+      "aviso": {
+        "es": "La otra persona puede notar que ya no ve tu ubicación o tus datos. Hazlo cuando sea seguro para ti.",
+        "en": "The other person may notice they can no longer see your location or data. Do it when it is safe for you."
+      },
+      "coste": 2,
+      "impacto": 3,
+      "minutos": 10,
+      "nivelMin": 2,
+      "iosMin": null,
+      "cuando": {
+        "alguno": [
+          {
+            "tiene": "adversario:conocido"
+          },
+          {
+            "tiene": "contexto:compartido"
+          }
+        ]
+      },
+      "pesos": {
+        "adversario:conocido": 25,
+        "activo:ubicacion": 20
+      },
+      "visible": true,
+      "autocomprobacion": null,
+      "revisarCadaDias": null,
+      "pasosVerificados": false,
+      "fuentes": [
+        "apple",
+        "refuge"
+      ]
+    },
+    {
+      "id": "iphone.aislamiento",
+      "area": "iphone",
+      "titulo": {
+        "es": "Activa el modo de aislamiento",
+        "en": "Turn on Lockdown Mode"
+      },
+      "porque": {
+        "es": "Los ataques dirigidos con programas espía suelen entrar por adjuntos, enlaces o llamadas de desconocidos. El modo de aislamiento limita esas vías y reduce la superficie de ataque. No protege de todo.",
+        "en": "Targeted spyware attacks often arrive through attachments, links or calls from strangers. Lockdown Mode restricts those routes and reduces the attack surface. It does not protect against everything."
+      },
+      "pasos": [
+        {
+          "es": "Abre Ajustes > Privacidad y seguridad > Modo de aislamiento.",
+          "en": "Open Settings > Privacy & Security > Lockdown Mode."
+        },
+        {
+          "es": "Toca «Activar modo de aislamiento» y lee lo que cambia.",
+          "en": "Tap Turn On Lockdown Mode and read what changes."
+        },
+        {
+          "es": "Confirma con «Activar y reiniciar» e introduce tu código.",
+          "en": "Confirm with Turn On & Restart and enter your passcode."
+        }
+      ],
+      "comprobacion": {
+        "es": "En Ajustes > Privacidad y seguridad, «Modo de aislamiento» aparece activado.",
+        "en": "In Settings > Privacy & Security, Lockdown Mode shows as On."
+      },
+      "costeTexto": {
+        "es": "Se bloquean muchos adjuntos y vistas previas de enlaces, algunas webs van peor y no entran llamadas de FaceTime de desconocidos.",
+        "en": "Many attachments and link previews are blocked, some websites work worse and FaceTime calls from strangers do not come through."
+      },
+      "aviso": null,
+      "coste": 3,
+      "impacto": 3,
+      "minutos": 5,
+      "nivelMin": 4,
+      "iosMin": null,
+      "cuando": {
+        "alguno": [
+          {
+            "tiene": "adversario:estado"
+          },
+          {
+            "todos": [
+              {
+                "riesgoMin": 4
+              },
+              {
+                "tiene": "contexto:sensible"
+              }
+            ]
+          }
+        ]
+      },
+      "pesos": {
+        "adversario:estado": 25,
+        "contexto:sensible": 15,
+        "activo:terceros": 10
+      },
+      "visible": false,
+      "autocomprobacion": null,
+      "revisarCadaDias": null,
+      "pasosVerificados": false,
+      "fuentes": [
+        "apple",
+        "an",
+        "amnesty"
+      ]
+    },
+    {
+      "id": "cuentas.2fa-correo",
+      "area": "cuentas",
+      "titulo": {
+        "es": "Pon verificación en dos pasos en tu correo principal",
+        "en": "Turn on two-step verification for your main email"
+      },
+      "porque": {
+        "es": "Tu correo abre todas las demás cuentas: con él se restablecen sus contraseñas. Con la verificación en dos pasos, quien consiga tu contraseña todavía necesita algo más que solo tienes tú.",
+        "en": "Your email opens every other account: it is where their passwords get reset. With two-step verification, someone who gets your password still needs something else that only you have."
+      },
+      "pasos": [
+        {
+          "es": "Entra en los ajustes de seguridad de tu cuenta de correo desde su web o su app.",
+          "en": "Go to the security settings of your email account on its website or app."
+        },
+        {
+          "es": "Busca «Verificación en dos pasos» o «Autenticación de dos factores» y actívala.",
+          "en": "Look for two-step verification or two-factor authentication and turn it on."
+        },
+        {
+          "es": "Si puedes elegir, usa una app de códigos o una llave de acceso antes que el SMS.",
+          "en": "If you can choose, use an authenticator app or a passkey rather than SMS."
+        },
+        {
+          "es": "Guarda los códigos de recuperación en papel, en un lugar seguro.",
+          "en": "Keep the recovery codes on paper, somewhere safe."
+        }
+      ],
+      "comprobacion": {
+        "es": "Al entrar desde un navegador nuevo, el correo te pide un segundo paso.",
+        "en": "When you sign in from a new browser, your email asks for a second step."
+      },
+      "costeTexto": {
+        "es": "Un paso más al entrar desde un dispositivo nuevo.",
+        "en": "One more step when you sign in from a new device."
+      },
+      "aviso": null,
+      "coste": 1,
+      "impacto": 3,
+      "minutos": 10,
+      "nivelMin": 1,
+      "iosMin": null,
+      "cuando": {
+        "siempre": true
+      },
+      "pesos": {
+        "activo:cuentas": 20,
+        "activo:dinero": 10,
+        "adversario:acosador": 10
+      },
+      "visible": false,
+      "autocomprobacion": null,
+      "revisarCadaDias": null,
+      "pasosVerificados": false,
+      "fuentes": [
+        "cr",
+        "eff",
+        "ncsc"
+      ]
+    },
+    {
+      "id": "com.signal-bloqueo",
+      "area": "comunicaciones",
+      "titulo": {
+        "es": "Protege tu cuenta de Signal con PIN y bloqueo de registro",
+        "en": "Protect your Signal account with a PIN and registration lock"
+      },
+      "porque": {
+        "es": "Quien consiga tu número de teléfono podría intentar registrar Signal en otro dispositivo. Con el bloqueo de registro hace falta además tu PIN.",
+        "en": "Someone who gets hold of your phone number could try to register Signal on another device. With registration lock they also need your PIN."
+      },
+      "pasos": [
+        {
+          "es": "En Signal, abre Ajustes > Cuenta.",
+          "en": "In Signal, open Settings > Account."
+        },
+        {
+          "es": "Crea o cambia tu PIN de Signal y apúntalo en un lugar seguro.",
+          "en": "Create or change your Signal PIN and write it down somewhere safe."
+        },
+        {
+          "es": "Activa «Bloqueo de registro».",
+          "en": "Turn on Registration Lock."
+        },
+        {
+          "es": "Si no quieres dar tu número a contactos nuevos, crea un nombre de usuario en tu perfil.",
+          "en": "If you would rather not give your number to new contacts, create a username in your profile."
+        }
+      ],
+      "comprobacion": {
+        "es": "En Ajustes > Cuenta, «Bloqueo de registro» aparece activado.",
+        "en": "In Settings > Account, Registration Lock shows as on."
+      },
+      "costeTexto": {
+        "es": "Signal te pide el PIN de vez en cuando para que no lo olvides.",
+        "en": "Signal asks for the PIN now and then so that you do not forget it."
+      },
+      "aviso": {
+        "es": "Si olvidas el PIN puedes quedarte unos días sin poder registrar tu número de nuevo.",
+        "en": "If you forget the PIN you may be unable to register your number again for several days."
+      },
+      "coste": 1,
+      "impacto": 2,
+      "minutos": 5,
+      "nivelMin": 3,
+      "iosMin": null,
+      "cuando": {
+        "tiene": "usa:signal"
+      },
+      "pesos": {
+        "contexto:sensible": 15,
+        "adversario:estado": 15
+      },
+      "visible": false,
+      "autocomprobacion": null,
+      "revisarCadaDias": null,
+      "pasosVerificados": false,
+      "fuentes": [
+        "fpf",
+        "eff"
+      ]
+    },
+    {
+      "id": "redes.bloqueo-documentar",
+      "area": "redes",
+      "titulo": {
+        "es": "Ante el acoso: guarda pruebas, bloquea y denuncia",
+        "en": "Facing harassment: save evidence, block and report"
+      },
+      "porque": {
+        "es": "Si bloqueas primero, puedes perder de vista los mensajes que necesitarás para denunciar. Guardar las pruebas antes te deja opciones abiertas con la plataforma y con la policía.",
+        "en": "If you block first, you may lose sight of the messages you will need for a report. Saving the evidence first keeps your options open with the platform and the police."
+      },
+      "pasos": [
+        {
+          "es": "Haz capturas de los mensajes y perfiles donde se vean la fecha, la hora y el nombre de usuario.",
+          "en": "Take screenshots of the messages and profiles showing the date, time and username."
+        },
+        {
+          "es": "Copia la dirección de cada publicación o perfil y guárdala junto a su captura.",
+          "en": "Copy the address of each post or profile and keep it with its screenshot."
+        },
+        {
+          "es": "Denuncia el contenido con la herramienta de la propia plataforma.",
+          "en": "Report the content using the platform's own tool."
+        },
+        {
+          "es": "Bloquea la cuenta después de guardar las pruebas.",
+          "en": "Block the account once the evidence is saved."
+        },
+        {
+          "es": "Si hay amenazas, lleva las pruebas a la policía. En Ayuda tienes a quién acudir.",
+          "en": "If there are threats, take the evidence to the police. Help lists who to contact."
+        }
+      ],
+      "comprobacion": {
+        "es": "Tienes las capturas y las direcciones guardadas, y la cuenta bloqueada.",
+        "en": "You have the screenshots and addresses saved, and the account blocked."
+      },
+      "costeTexto": {
+        "es": "Revisar esos mensajes para guardarlos puede ser desagradable. Pide a alguien de confianza que te acompañe.",
+        "en": "Going back through those messages to save them can be upsetting. Ask someone you trust to sit with you."
+      },
+      "aviso": null,
+      "coste": 1,
+      "impacto": 3,
+      "minutos": 15,
+      "nivelMin": 1,
+      "iosMin": null,
+      "cuando": {
+        "alguno": [
+          {
+            "tiene": "adversario:acosador"
+          },
+          {
+            "tiene": "adversario:conocido"
+          }
+        ]
+      },
+      "pesos": {
+        "adversario:acosador": 25,
+        "activo:reputacion": 10
+      },
+      "visible": false,
+      "autocomprobacion": null,
+      "revisarCadaDias": null,
+      "pasosVerificados": false,
+      "fuentes": [
+        "an",
+        "refuge",
+        "incibe"
+      ]
+    },
+    {
+      "id": "viajes.derechos",
+      "area": "viajes",
+      "titulo": {
+        "es": "Infórmate de tus derechos en el país de destino",
+        "en": "Find out your rights in the country you are visiting"
+      },
+      "porque": {
+        "es": "Lo que un agente puede pedirte en una frontera cambia mucho de un país a otro. Saberlo antes te permite decidir con calma qué llevas en el teléfono y qué harás si te lo piden.",
+        "en": "What an officer may ask of you at a border varies a lot between countries. Knowing in advance lets you decide calmly what to carry on your phone and what you will do if asked."
+      },
+      "pasos": [
+        {
+          "es": "Busca información oficial o de organizaciones de derechos sobre los registros de dispositivos en ese país.",
+          "en": "Look for official or rights-organisation information about device searches in that country."
+        },
+        {
+          "es": "Averigua si pueden exigirte desbloquear el teléfono y qué ocurre si te niegas.",
+          "en": "Find out whether you can be required to unlock the phone and what happens if you refuse."
+        },
+        {
+          "es": "Apunta en papel el teléfono de tu consulado y el de una persona de contacto.",
+          "en": "Write down on paper the phone number of your consulate and of a contact person."
+        },
+        {
+          "es": "Decide antes de salir qué harás si te piden el dispositivo.",
+          "en": "Decide before you leave what you will do if asked for the device."
+        }
+      ],
+      "comprobacion": {
+        "es": "Sabes qué pueden pedirte y llevas en papel a quién llamar.",
+        "en": "You know what you may be asked and you carry on paper who to call."
+      },
+      "costeTexto": {
+        "es": "Lleva un rato de lectura antes de cada viaje a un país nuevo.",
+        "en": "It takes some reading before each trip to a new country."
+      },
+      "aviso": {
+        "es": "En algunos países negarse a desbloquear el teléfono tiene consecuencias legales. Esto no es asesoría jurídica.",
+        "en": "In some countries refusing to unlock your phone has legal consequences. This is not legal advice."
+      },
+      "coste": 1,
+      "impacto": 2,
+      "minutos": 20,
+      "nivelMin": 3,
+      "iosMin": null,
+      "cuando": {
+        "alguno": [
+          {
+            "tiene": "adversario:autoridad"
+          },
+          {
+            "todos": [
+              {
+                "tiene": "contexto:viaje"
+              },
+              {
+                "tiene": "contexto:sensible"
+              }
+            ]
+          }
+        ]
+      },
+      "pesos": {
+        "adversario:autoridad": 25,
+        "contexto:sensible": 10
+      },
+      "visible": false,
+      "autocomprobacion": null,
+      "revisarCadaDias": null,
+      "pasosVerificados": false,
+      "fuentes": [
+        "eff",
+        "cpj"
+      ]
+    },
+    {
+      "id": "huella.buscarte",
+      "area": "huella",
+      "titulo": {
+        "es": "Búscate: qué encuentra de ti un desconocido",
+        "en": "Search for yourself: what a stranger can find"
+      },
+      "porque": {
+        "es": "Quien quiera localizarte empezará por un buscador. Ver lo mismo que vería esa persona te dice qué datos tuyos están a la vista y por dónde empezar a retirarlos.",
+        "en": "Anyone trying to find you will start with a search engine. Seeing what they would see tells you which of your details are exposed and where to start removing them."
+      },
+      "pasos": [
+        {
+          "es": "Abre una ventana privada del navegador para que los resultados no dependan de tu cuenta.",
+          "en": "Open a private browser window so that the results do not depend on your account."
+        },
+        {
+          "es": "Busca tu nombre completo entre comillas, solo y junto a tu ciudad.",
+          "en": "Search for your full name in quotation marks, alone and with your city."
+        },
+        {
+          "es": "Busca tu teléfono, tu correo y tu dirección postal.",
+          "en": "Search for your phone number, email and postal address."
+        },
+        {
+          "es": "Apunta cada página donde aparezcan datos que no quieres a la vista.",
+          "en": "Note every page showing details you do not want exposed."
+        }
+      ],
+      "comprobacion": {
+        "es": "Tienes una lista de las páginas donde aparecen tus datos, aunque esté vacía.",
+        "en": "You have a list of the pages where your details appear, even if it is empty."
+      },
+      "costeTexto": {
+        "es": "Ninguno, salvo el tiempo. Puede inquietar ver lo que aparece.",
+        "en": "None apart from the time. Seeing what turns up can be unsettling."
+      },
+      "aviso": null,
+      "coste": 1,
+      "impacto": 2,
+      "minutos": 15,
+      "nivelMin": 1,
+      "iosMin": null,
+      "cuando": {
+        "siempre": true
+      },
+      "pesos": {
+        "adversario:acosador": 20,
+        "activo:ubicacion": 15,
+        "contexto:publico": 15,
+        "activo:reputacion": 10
+      },
+      "visible": false,
+      "autocomprobacion": null,
+      "revisarCadaDias": 180,
+      "pasosVerificados": false,
+      "fuentes": [
+        "cr",
+        "an"
+      ]
+    }
+  ]
+}

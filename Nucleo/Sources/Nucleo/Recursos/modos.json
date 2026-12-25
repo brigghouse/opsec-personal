@@ -1,0 +1,103 @@
+[
+  {
+    "id": "frontera",
+    "titulo": {
+      "es": "Cruce de frontera",
+      "en": "Crossing a border"
+    },
+    "resumen": {
+      "es": "Qué preparar antes, qué hacer en el control y qué revisar después.",
+      "en": "What to prepare beforehand, what to do at the checkpoint and what to review afterwards."
+    },
+    "aviso": {
+      "es": "Las normas cambian según el país y tu situación. En algunos lugares negarte a desbloquear el teléfono tiene consecuencias legales o pueden denegarte la entrada. No mientas a un agente ni borres nada cuando ya te lo han pedido. Parapeto no da asesoría jurídica.",
+      "en": "The rules depend on the country and on your situation. In some places refusing to unlock your phone has legal consequences, or you may be refused entry. Do not lie to an officer or delete anything once you have been asked for it. Parapeto does not give legal advice."
+    },
+    "fases": [
+      {
+        "id": "antes",
+        "titulo": {
+          "es": "Antes de salir",
+          "en": "Before you leave"
+        },
+        "elementos": [
+          {
+            "medida": "viajes.derechos"
+          },
+          {
+            "medida": "iphone.codigo"
+          },
+          {
+            "propio": {
+              "id": "frontera.papel",
+              "titulo": {
+                "es": "Lleva en papel los teléfonos importantes",
+                "en": "Carry key phone numbers on paper"
+              },
+              "detalle": {
+                "es": "Apunta el teléfono de tu persona de contacto y el de tu consulado. Si el teléfono se queda sin batería o te lo retienen, seguirás pudiendo llamar.",
+                "en": "Write down the number of your contact person and of your consulate. If the phone runs out of battery or is held, you will still be able to call."
+              },
+              "fuentes": [
+                "eff",
+                "cpj"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "control",
+        "titulo": {
+          "es": "En el control",
+          "en": "At the checkpoint"
+        },
+        "elementos": [
+          {
+            "propio": {
+              "id": "frontera.calma",
+              "titulo": {
+                "es": "Mantén la calma y pregunta",
+                "en": "Stay calm and ask"
+              },
+              "detalle": {
+                "es": "Pregunta si lo que te piden es obligatorio. No discutas. Si retienen el dispositivo, pide un justificante.",
+                "en": "Ask whether what you are being asked is compulsory. Do not argue. If the device is held, ask for a receipt."
+              },
+              "fuentes": [
+                "eff",
+                "cpj"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "despues",
+        "titulo": {
+          "es": "Después",
+          "en": "Afterwards"
+        },
+        "elementos": [
+          {
+            "propio": {
+              "id": "frontera.retenido",
+              "titulo": {
+                "es": "Si el teléfono estuvo fuera de tu vista",
+                "en": "If the phone was out of your sight"
+              },
+              "detalle": {
+                "es": "Cambia tus contraseñas desde otro dispositivo. Si haces trabajo sensible, pide ayuda especializada: en Ayuda tienes a quién acudir.",
+                "en": "Change your passwords from another device. If you do sensitive work, ask for specialist help: Help lists who to contact."
+              },
+              "fuentes": [
+                "eff",
+                "an"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+]

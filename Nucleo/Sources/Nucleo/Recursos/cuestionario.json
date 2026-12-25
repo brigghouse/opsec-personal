@@ -1,0 +1,650 @@
+{
+  "preguntas": [
+    {
+      "id": "activos",
+      "titulo": {
+        "es": "¿Qué quieres proteger sobre todo?",
+        "en": "What do you most want to protect?"
+      },
+      "tipo": "multiple",
+      "minimo": 1,
+      "maximo": 4,
+      "porDefecto": [
+        "cuentas"
+      ],
+      "opciones": [
+        {
+          "id": "ubicacion",
+          "texto": {
+            "es": "Dónde estoy y dónde vivo",
+            "en": "Where I am and where I live"
+          },
+          "senal": "activo:ubicacion",
+          "motivo": {
+            "es": "Porque quieres proteger dónde estás y dónde vives.",
+            "en": "Because you want to protect where you are and where you live."
+          }
+        },
+        {
+          "id": "comunicaciones",
+          "texto": {
+            "es": "Mis conversaciones y con quién hablo",
+            "en": "My conversations and who I talk to"
+          },
+          "senal": "activo:comunicaciones",
+          "motivo": {
+            "es": "Porque quieres proteger tus conversaciones.",
+            "en": "Because you want to protect your conversations."
+          }
+        },
+        {
+          "id": "cuentas",
+          "texto": {
+            "es": "Mis cuentas (correo, redes, banco)",
+            "en": "My accounts (email, social media, bank)"
+          },
+          "senal": "activo:cuentas",
+          "motivo": {
+            "es": "Porque quieres proteger tus cuentas.",
+            "en": "Because you want to protect your accounts."
+          }
+        },
+        {
+          "id": "fotos",
+          "texto": {
+            "es": "Mis fotos y archivos privados",
+            "en": "My private photos and files"
+          },
+          "senal": "activo:fotos",
+          "motivo": {
+            "es": "Porque quieres proteger tus fotos y archivos.",
+            "en": "Because you want to protect your photos and files."
+          }
+        },
+        {
+          "id": "terceros",
+          "texto": {
+            "es": "A personas que confían en mí (fuentes, clientes, familia)",
+            "en": "People who trust me (sources, clients, family)"
+          },
+          "senal": "activo:terceros",
+          "motivo": {
+            "es": "Porque hay personas que confían en ti.",
+            "en": "Because other people are trusting you."
+          }
+        },
+        {
+          "id": "reputacion",
+          "texto": {
+            "es": "Mi imagen pública y mi trabajo",
+            "en": "My public image and my work"
+          },
+          "senal": "activo:reputacion",
+          "motivo": {
+            "es": "Porque quieres proteger tu imagen y tu trabajo.",
+            "en": "Because you want to protect your image and your work."
+          }
+        },
+        {
+          "id": "dinero",
+          "texto": {
+            "es": "Mi dinero",
+            "en": "My money"
+          },
+          "senal": "activo:dinero",
+          "motivo": {
+            "es": "Porque quieres proteger tu dinero.",
+            "en": "Because you want to protect your money."
+          }
+        }
+      ]
+    },
+    {
+      "id": "adversarios",
+      "titulo": {
+        "es": "¿De quién te preocupa protegerte?",
+        "en": "Who are you worried about?"
+      },
+      "tipo": "multiple",
+      "minimo": 1,
+      "porDefecto": [
+        "nose"
+      ],
+      "opciones": [
+        {
+          "id": "oportunista",
+          "texto": {
+            "es": "Ladrones y estafadores, nadie en concreto",
+            "en": "Thieves and scammers, nobody in particular"
+          },
+          "senal": "adversario:oportunista",
+          "valor": 1,
+          "motivo": {
+            "es": "Porque te preocupan los robos y las estafas.",
+            "en": "Because you are worried about theft and scams."
+          }
+        },
+        {
+          "id": "conocido",
+          "texto": {
+            "es": "Alguien de mi entorno: pareja, expareja, familiar, compañero de piso",
+            "en": "Someone close to me: partner, ex-partner, relative, housemate"
+          },
+          "senal": "adversario:conocido",
+          "valor": 2,
+          "motivo": {
+            "es": "Porque te preocupa alguien de tu entorno.",
+            "en": "Because you are worried about someone close to you."
+          }
+        },
+        {
+          "id": "acosador",
+          "texto": {
+            "es": "Una persona o grupo que me acosa en internet",
+            "en": "A person or group harassing me online"
+          },
+          "senal": "adversario:acosador",
+          "valor": 2,
+          "motivo": {
+            "es": "Porque alguien te acosa en internet.",
+            "en": "Because someone is harassing you online."
+          }
+        },
+        {
+          "id": "empresa",
+          "texto": {
+            "es": "Mi empresa, o empresas que comercian con datos",
+            "en": "My employer, or companies that trade in data"
+          },
+          "senal": "adversario:empresa",
+          "valor": 2,
+          "motivo": {
+            "es": "Porque te preocupa lo que las empresas saben de ti.",
+            "en": "Because you are worried about what companies know about you."
+          }
+        },
+        {
+          "id": "autoridad",
+          "texto": {
+            "es": "Controles en fronteras o de la policía",
+            "en": "Border or police checks"
+          },
+          "senal": "adversario:autoridad",
+          "valor": 3,
+          "motivo": {
+            "es": "Porque te preocupan los controles en fronteras o de la policía.",
+            "en": "Because you are worried about border or police checks."
+          }
+        },
+        {
+          "id": "estado",
+          "texto": {
+            "es": "Alguien con muchos medios (programas espía, vigilancia dirigida)",
+            "en": "Someone with a lot of resources (spyware, targeted surveillance)"
+          },
+          "senal": "adversario:estado",
+          "valor": 4,
+          "motivo": {
+            "es": "Porque te preocupa alguien con muchos medios.",
+            "en": "Because you are worried about someone with a lot of resources."
+          }
+        },
+        {
+          "id": "nose",
+          "texto": {
+            "es": "No lo sé",
+            "en": "I don't know"
+          },
+          "senal": "adversario:nose",
+          "valor": 1,
+          "excluyente": true
+        }
+      ]
+    },
+    {
+      "id": "acceso",
+      "titulo": {
+        "es": "¿Esa persona ha podido tener tu teléfono en la mano o saber tus contraseñas?",
+        "en": "Has that person been able to handle your phone or learn your passwords?"
+      },
+      "tipo": "unica",
+      "minimo": 1,
+      "soloSi": "adversario:conocido",
+      "porDefecto": [
+        "no"
+      ],
+      "opciones": [
+        {
+          "id": "no",
+          "texto": {
+            "es": "No",
+            "en": "No"
+          },
+          "senal": "acceso:no"
+        },
+        {
+          "id": "antes",
+          "texto": {
+            "es": "Antes sí, ahora no",
+            "en": "They could before, not now"
+          },
+          "senal": "acceso:antes",
+          "motivo": {
+            "es": "Porque esa persona pudo acceder antes a tu teléfono o a tus contraseñas.",
+            "en": "Because that person used to have access to your phone or passwords."
+          }
+        },
+        {
+          "id": "ahora",
+          "texto": {
+            "es": "Sí, ahora mismo puede",
+            "en": "Yes, they can right now"
+          },
+          "senal": "acceso:ahora",
+          "motivo": {
+            "es": "Porque esa persona puede acceder ahora a tu teléfono o a tus contraseñas.",
+            "en": "Because that person can get into your phone or passwords right now."
+          }
+        },
+        {
+          "id": "nose",
+          "texto": {
+            "es": "No lo sé",
+            "en": "I don't know"
+          },
+          "senal": "acceso:nose",
+          "motivo": {
+            "es": "Porque no sabes si esa persona puede acceder a tu teléfono o a tus contraseñas.",
+            "en": "Because you don't know whether that person can get into your phone or passwords."
+          }
+        }
+      ]
+    },
+    {
+      "id": "consecuencia",
+      "titulo": {
+        "es": "Si la protección falla, ¿qué es lo peor que podría pasar?",
+        "en": "If protection fails, what is the worst that could happen?"
+      },
+      "tipo": "unica",
+      "minimo": 1,
+      "porDefecto": [
+        "perdida"
+      ],
+      "opciones": [
+        {
+          "id": "molestia",
+          "texto": {
+            "es": "Una molestia o un mal rato",
+            "en": "A nuisance or a bad moment"
+          },
+          "valor": 1
+        },
+        {
+          "id": "perdida",
+          "texto": {
+            "es": "Perder dinero o el acceso a mis cuentas",
+            "en": "Losing money or access to my accounts"
+          },
+          "valor": 2
+        },
+        {
+          "id": "dano",
+          "texto": {
+            "es": "Un daño serio a mi trabajo, mis relaciones o mi imagen",
+            "en": "Serious harm to my work, my relationships or my image"
+          },
+          "valor": 3
+        },
+        {
+          "id": "peligro",
+          "texto": {
+            "es": "Peligro para mi integridad o mi libertad, o las de otra persona",
+            "en": "Danger to my safety or freedom, or someone else's"
+          },
+          "valor": 4
+        }
+      ]
+    },
+    {
+      "id": "probabilidad",
+      "titulo": {
+        "es": "¿Ha pasado ya algo?",
+        "en": "Has anything happened already?"
+      },
+      "tipo": "unica",
+      "minimo": 1,
+      "porDefecto": [
+        "prevenir"
+      ],
+      "opciones": [
+        {
+          "id": "prevenir",
+          "texto": {
+            "es": "No, quiero prevenir",
+            "en": "No, I want to prevent it"
+          },
+          "valor": 1
+        },
+        {
+          "id": "indicios",
+          "texto": {
+            "es": "Hay indicios o amenazas",
+            "en": "There are signs or threats"
+          },
+          "valor": 2
+        },
+        {
+          "id": "pasando",
+          "texto": {
+            "es": "Sí, ha pasado o está pasando",
+            "en": "Yes, it has happened or is happening"
+          },
+          "valor": 3
+        }
+      ]
+    },
+    {
+      "id": "esfuerzo",
+      "titulo": {
+        "es": "¿Cuánto estás dispuesto a cambiar en tu día a día?",
+        "en": "How much are you willing to change in your daily life?"
+      },
+      "tipo": "unica",
+      "minimo": 1,
+      "porDefecto": [
+        "algunos"
+      ],
+      "opciones": [
+        {
+          "id": "minimo",
+          "texto": {
+            "es": "Lo mínimo: cambios rápidos que no molesten",
+            "en": "The minimum: quick changes that don't get in the way"
+          },
+          "valor": 1
+        },
+        {
+          "id": "algunos",
+          "texto": {
+            "es": "Algunos cambios de hábitos",
+            "en": "Some changes of habit"
+          },
+          "valor": 2
+        },
+        {
+          "id": "todo",
+          "texto": {
+            "es": "Lo que haga falta",
+            "en": "Whatever it takes"
+          },
+          "valor": 3
+        }
+      ]
+    },
+    {
+      "id": "contexto",
+      "titulo": {
+        "es": "¿Algo de esto va contigo?",
+        "en": "Does any of this apply to you?"
+      },
+      "tipo": "multiple",
+      "minimo": 0,
+      "porDefecto": [],
+      "opciones": [
+        {
+          "id": "viaje",
+          "texto": {
+            "es": "Viajo al extranjero con frecuencia o pronto",
+            "en": "I travel abroad often, or will soon"
+          },
+          "senal": "contexto:viaje",
+          "motivo": {
+            "es": "Porque viajas al extranjero.",
+            "en": "Because you travel abroad."
+          }
+        },
+        {
+          "id": "manifestacion",
+          "texto": {
+            "es": "Voy a manifestaciones o actos públicos",
+            "en": "I go to protests or public events"
+          },
+          "senal": "contexto:manifestacion",
+          "motivo": {
+            "es": "Porque vas a manifestaciones o actos públicos.",
+            "en": "Because you go to protests or public events."
+          }
+        },
+        {
+          "id": "sensible",
+          "texto": {
+            "es": "Trabajo con información delicada (periodismo, abogacía, activismo, salud)",
+            "en": "I work with sensitive information (journalism, law, activism, health)"
+          },
+          "senal": "contexto:sensible",
+          "motivo": {
+            "es": "Porque trabajas con información delicada.",
+            "en": "Because you work with sensitive information."
+          }
+        },
+        {
+          "id": "publico",
+          "texto": {
+            "es": "Tengo un perfil público o muchos seguidores",
+            "en": "I have a public profile or many followers"
+          },
+          "senal": "contexto:publico",
+          "motivo": {
+            "es": "Porque tienes un perfil público.",
+            "en": "Because you have a public profile."
+          }
+        },
+        {
+          "id": "compartido",
+          "texto": {
+            "es": "Comparto dispositivos, cuentas o plan de móvil con alguien",
+            "en": "I share devices, accounts or a mobile plan with someone"
+          },
+          "senal": "contexto:compartido",
+          "motivo": {
+            "es": "Porque compartes dispositivos, cuentas o plan de móvil.",
+            "en": "Because you share devices, accounts or a mobile plan."
+          }
+        }
+      ]
+    }
+  ],
+  "usa": [
+    {
+      "id": "icloud",
+      "texto": {
+        "es": "iCloud",
+        "en": "iCloud"
+      },
+      "senal": "usa:icloud",
+      "motivo": {
+        "es": "Porque usas iCloud.",
+        "en": "Because you use iCloud."
+      }
+    },
+    {
+      "id": "google",
+      "texto": {
+        "es": "Cuenta de Google",
+        "en": "Google account"
+      },
+      "senal": "usa:google",
+      "motivo": {
+        "es": "Porque usas una cuenta de Google.",
+        "en": "Because you use a Google account."
+      }
+    },
+    {
+      "id": "whatsapp",
+      "texto": {
+        "es": "WhatsApp",
+        "en": "WhatsApp"
+      },
+      "senal": "usa:whatsapp",
+      "motivo": {
+        "es": "Porque usas WhatsApp.",
+        "en": "Because you use WhatsApp."
+      }
+    },
+    {
+      "id": "signal",
+      "texto": {
+        "es": "Signal",
+        "en": "Signal"
+      },
+      "senal": "usa:signal",
+      "motivo": {
+        "es": "Porque usas Signal.",
+        "en": "Because you use Signal."
+      }
+    },
+    {
+      "id": "telegram",
+      "texto": {
+        "es": "Telegram",
+        "en": "Telegram"
+      },
+      "senal": "usa:telegram",
+      "motivo": {
+        "es": "Porque usas Telegram.",
+        "en": "Because you use Telegram."
+      }
+    },
+    {
+      "id": "instagram",
+      "texto": {
+        "es": "Instagram",
+        "en": "Instagram"
+      },
+      "senal": "usa:instagram",
+      "motivo": {
+        "es": "Porque usas Instagram.",
+        "en": "Because you use Instagram."
+      }
+    },
+    {
+      "id": "facebook",
+      "texto": {
+        "es": "Facebook",
+        "en": "Facebook"
+      },
+      "senal": "usa:facebook",
+      "motivo": {
+        "es": "Porque usas Facebook.",
+        "en": "Because you use Facebook."
+      }
+    },
+    {
+      "id": "x",
+      "texto": {
+        "es": "X (antes Twitter)",
+        "en": "X (formerly Twitter)"
+      },
+      "senal": "usa:x",
+      "motivo": {
+        "es": "Porque usas X.",
+        "en": "Because you use X."
+      }
+    },
+    {
+      "id": "tiktok",
+      "texto": {
+        "es": "TikTok",
+        "en": "TikTok"
+      },
+      "senal": "usa:tiktok",
+      "motivo": {
+        "es": "Porque usas TikTok.",
+        "en": "Because you use TikTok."
+      }
+    },
+    {
+      "id": "gestor",
+      "texto": {
+        "es": "Ya uso un gestor de contraseñas",
+        "en": "I already use a password manager"
+      },
+      "senal": "usa:gestor",
+      "motivo": {
+        "es": "Porque ya usas un gestor de contraseñas.",
+        "en": "Because you already use a password manager."
+      }
+    }
+  ],
+  "niveles": [
+    {
+      "nivel": 1,
+      "nombre": {
+        "es": "Básico",
+        "en": "Basic"
+      }
+    },
+    {
+      "nivel": 2,
+      "nombre": {
+        "es": "Reforzado",
+        "en": "Strengthened"
+      }
+    },
+    {
+      "nivel": 3,
+      "nombre": {
+        "es": "Alto",
+        "en": "High"
+      }
+    },
+    {
+      "nivel": 4,
+      "nombre": {
+        "es": "Crítico",
+        "en": "Critical"
+      }
+    }
+  ],
+  "causas": {
+    "capacidad": {
+      "es": "Te preocupa alguien con medios para llegar a tus datos.",
+      "en": "You are worried about someone with the means to reach your data."
+    },
+    "consecuencia": {
+      "es": "Lo que podrías perder si la protección falla es serio.",
+      "en": "What you could lose if protection fails is serious."
+    },
+    "probabilidad": {
+      "es": "Ya ha pasado algo o está pasando.",
+      "en": "Something has already happened or is happening."
+    },
+    "sigilo": {
+      "es": "Te preocupa alguien de tu entorno que puede acceder a tu teléfono o a tus cuentas.",
+      "en": "You are worried about someone close to you who can get into your phone or your accounts."
+    }
+  },
+  "motivosExtra": {
+    "sigilo": {
+      "es": "Porque alguien cercano puede acceder a tu teléfono o a tus cuentas.",
+      "en": "Because someone close to you can get into your phone or your accounts."
+    },
+    "pais:es": {
+      "es": "Porque estás en España.",
+      "en": "Because you are in Spain."
+    },
+    "pais:gb": {
+      "es": "Porque estás en el Reino Unido.",
+      "en": "Because you are in the United Kingdom."
+    },
+    "pais:otro": {
+      "es": "Por el país en el que estás.",
+      "en": "Because of the country you are in."
+    }
+  },
+  "motivoBasico": {
+    "es": "Es básica para cualquier persona.",
+    "en": "It is a basic step for anyone."
+  }
+}

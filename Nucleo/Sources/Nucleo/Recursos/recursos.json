@@ -1,0 +1,314 @@
+[
+  {
+    "id": "es.112",
+    "pais": "es",
+    "nombre": {
+      "es": "Emergencias 112",
+      "en": "Emergencies 112"
+    },
+    "para": {
+      "es": "Si hay peligro ahora mismo.",
+      "en": "If there is danger right now."
+    },
+    "telefono": "112",
+    "web": null,
+    "correo": null,
+    "horario": null,
+    "nota": null,
+    "verificado": null,
+    "emergencia": true,
+    "orden": 1
+  },
+  {
+    "id": "es.016",
+    "pais": "es",
+    "nombre": {
+      "es": "016: violencia contra las mujeres",
+      "en": "016: violence against women"
+    },
+    "para": {
+      "es": "Información y asesoramiento jurídico sobre violencia contra las mujeres.",
+      "en": "Information and legal advice on violence against women."
+    },
+    "telefono": "016",
+    "web": "https://violenciagenero.igualdad.gob.es/",
+    "correo": "016-online@igualdad.gob.es",
+    "horario": {
+      "es": "24 horas",
+      "en": "24 hours"
+    },
+    "nota": {
+      "es": "No aparece en la factura, pero sí en el registro de llamadas del teléfono: bórrala de la lista de recientes.",
+      "en": "It does not appear on the bill, but it does stay in the phone's call log: delete it from the recent calls list."
+    },
+    "verificado": null,
+    "emergencia": false,
+    "orden": 2
+  },
+  {
+    "id": "es.017",
+    "pais": "es",
+    "nombre": {
+      "es": "017: INCIBE",
+      "en": "017: INCIBE"
+    },
+    "para": {
+      "es": "Ayuda gratuita en ciberseguridad: fraudes, cuentas robadas, acoso en internet.",
+      "en": "Free cybersecurity help: fraud, stolen accounts, online harassment."
+    },
+    "telefono": "017",
+    "web": "https://www.incibe.es/linea-de-ayuda-en-ciberseguridad",
+    "correo": null,
+    "horario": null,
+    "nota": null,
+    "verificado": null,
+    "emergencia": false,
+    "orden": 3
+  },
+  {
+    "id": "es.091",
+    "pais": "es",
+    "nombre": {
+      "es": "Policía Nacional",
+      "en": "National Police (Spain)"
+    },
+    "para": {
+      "es": "Para denunciar un delito o pedir protección.",
+      "en": "To report a crime or ask for protection."
+    },
+    "telefono": "091",
+    "web": "https://www.policia.es/",
+    "correo": null,
+    "horario": null,
+    "nota": null,
+    "verificado": null,
+    "emergencia": false,
+    "orden": 4
+  },
+  {
+    "id": "es.062",
+    "pais": "es",
+    "nombre": {
+      "es": "Guardia Civil",
+      "en": "Guardia Civil"
+    },
+    "para": {
+      "es": "Para denunciar un delito o pedir protección, sobre todo fuera de las ciudades.",
+      "en": "To report a crime or ask for protection, mainly outside cities."
+    },
+    "telefono": "062",
+    "web": "https://www.guardiacivil.es/",
+    "correo": null,
+    "horario": null,
+    "nota": null,
+    "verificado": null,
+    "emergencia": false,
+    "orden": 5
+  },
+  {
+    "id": "es.aepd",
+    "pais": "es",
+    "nombre": {
+      "es": "AEPD: Canal prioritario",
+      "en": "AEPD: priority channel"
+    },
+    "para": {
+      "es": "Retirada urgente de contenido sexual o violento difundido sin permiso.",
+      "en": "Urgent removal of sexual or violent content shared without consent."
+    },
+    "telefono": null,
+    "web": "https://www.aepd.es/canalprioritario",
+    "correo": null,
+    "horario": null,
+    "nota": null,
+    "verificado": null,
+    "emergencia": false,
+    "orden": 6
+  },
+  {
+    "id": "gb.999",
+    "pais": "gb",
+    "nombre": {
+      "es": "Emergencias 999",
+      "en": "Emergencies 999"
+    },
+    "para": {
+      "es": "Si hay peligro ahora mismo.",
+      "en": "If there is danger right now."
+    },
+    "telefono": "999",
+    "web": null,
+    "correo": null,
+    "horario": null,
+    "nota": null,
+    "verificado": null,
+    "emergencia": true,
+    "orden": 1
+  },
+  {
+    "id": "gb.dahelpline",
+    "pais": "gb",
+    "nombre": {
+      "es": "National Domestic Abuse Helpline (Refuge)",
+      "en": "National Domestic Abuse Helpline (Refuge)"
+    },
+    "para": {
+      "es": "Apoyo y plan de seguridad ante el maltrato en la pareja o en casa.",
+      "en": "Support and safety planning for domestic abuse."
+    },
+    "telefono": "08082000247",
+    "web": "https://www.nationaldahelpline.org.uk/",
+    "correo": null,
+    "horario": {
+      "es": "24 horas, gratis",
+      "en": "24 hours, free"
+    },
+    "nota": null,
+    "verificado": null,
+    "emergencia": false,
+    "orden": 2
+  },
+  {
+    "id": "gb.techsafety",
+    "pais": "gb",
+    "nombre": {
+      "es": "Refuge Tech Safety",
+      "en": "Refuge Tech Safety"
+    },
+    "para": {
+      "es": "Guías sobre el maltrato mediante tecnología: ubicación, cuentas, dispositivos.",
+      "en": "Guides on tech-facilitated abuse: location, accounts, devices."
+    },
+    "telefono": null,
+    "web": "https://refugetechsafety.org/",
+    "correo": null,
+    "horario": null,
+    "nota": null,
+    "verificado": null,
+    "emergencia": false,
+    "orden": 3
+  },
+  {
+    "id": "gb.mensadvice",
+    "pais": "gb",
+    "nombre": {
+      "es": "Men's Advice Line",
+      "en": "Men's Advice Line"
+    },
+    "para": {
+      "es": "Apoyo para hombres que sufren maltrato en la pareja.",
+      "en": "Support for men experiencing domestic abuse."
+    },
+    "telefono": "08088010327",
+    "web": "https://mensadviceline.org.uk/",
+    "correo": null,
+    "horario": {
+      "es": "De lunes a viernes",
+      "en": "Monday to Friday"
+    },
+    "nota": null,
+    "verificado": null,
+    "emergencia": false,
+    "orden": 4
+  },
+  {
+    "id": "gb.stalking",
+    "pais": "gb",
+    "nombre": {
+      "es": "National Stalking Helpline",
+      "en": "National Stalking Helpline"
+    },
+    "para": {
+      "es": "Orientación si alguien te sigue, te vigila o te acosa.",
+      "en": "Guidance if someone is following, watching or harassing you."
+    },
+    "telefono": "08088020300",
+    "web": "https://www.suzylamplugh.org/",
+    "correo": null,
+    "horario": null,
+    "nota": null,
+    "verificado": null,
+    "emergencia": false,
+    "orden": 5
+  },
+  {
+    "id": "gb.rph",
+    "pais": "gb",
+    "nombre": {
+      "es": "Revenge Porn Helpline",
+      "en": "Revenge Porn Helpline"
+    },
+    "para": {
+      "es": "Ayuda a mayores de 18 años ante la difusión de imágenes íntimas sin permiso.",
+      "en": "Help for adults (18+) when intimate images are shared without consent."
+    },
+    "telefono": "03456000459",
+    "web": "https://revengepornhelpline.org.uk/",
+    "correo": null,
+    "horario": null,
+    "nota": null,
+    "verificado": null,
+    "emergencia": false,
+    "orden": 6
+  },
+  {
+    "id": "gb.101",
+    "pais": "gb",
+    "nombre": {
+      "es": "Policía, no urgente (101)",
+      "en": "Police, non-emergency (101)"
+    },
+    "para": {
+      "es": "Para denunciar algo que no es una emergencia.",
+      "en": "To report something that is not an emergency."
+    },
+    "telefono": "101",
+    "web": "https://www.police.uk/",
+    "correo": null,
+    "horario": null,
+    "nota": null,
+    "verificado": null,
+    "emergencia": false,
+    "orden": 7
+  },
+  {
+    "id": "int.accessnow",
+    "pais": "int",
+    "nombre": {
+      "es": "Access Now: línea de ayuda en seguridad digital",
+      "en": "Access Now Digital Security Helpline"
+    },
+    "para": {
+      "es": "Para periodistas, activistas y organizaciones de la sociedad civil.",
+      "en": "For journalists, activists and civil society organisations."
+    },
+    "telefono": null,
+    "web": "https://www.accessnow.org/help/",
+    "correo": null,
+    "horario": null,
+    "nota": null,
+    "verificado": null,
+    "emergencia": false,
+    "orden": 1
+  },
+  {
+    "id": "int.stopncii",
+    "pais": "int",
+    "nombre": {
+      "es": "StopNCII.org",
+      "en": "StopNCII.org"
+    },
+    "para": {
+      "es": "Ayuda a frenar la difusión de imágenes íntimas en las plataformas que participan.",
+      "en": "Helps stop intimate images spreading on participating platforms."
+    },
+    "telefono": null,
+    "web": "https://stopncii.org/",
+    "correo": null,
+    "horario": null,
+    "nota": null,
+    "verificado": null,
+    "emergencia": false,
+    "orden": 2
+  }
+]

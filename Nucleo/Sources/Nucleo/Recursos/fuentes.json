@@ -1,0 +1,123 @@
+[
+  {
+    "id": "eff",
+    "organizacion": "Electronic Frontier Foundation",
+    "titulo": {
+      "es": "Autoprotección digital contra la vigilancia",
+      "en": "Surveillance Self-Defense"
+    },
+    "url": "https://ssd.eff.org/",
+    "licencia": "CC BY (sin leer el texto de la licencia)",
+    "consultada": "2026-12-24"
+  },
+  {
+    "id": "cr",
+    "organizacion": "Consumer Reports",
+    "titulo": {
+      "es": "Security Planner",
+      "en": "Security Planner"
+    },
+    "url": "https://securityplanner.consumerreports.org/",
+    "licencia": "Sin confirmar",
+    "consultada": "2026-12-24"
+  },
+  {
+    "id": "an",
+    "organizacion": "Access Now",
+    "titulo": {
+      "es": "Línea de ayuda en seguridad digital",
+      "en": "Digital Security Helpline"
+    },
+    "url": "https://www.accessnow.org/help/",
+    "licencia": "Sin confirmar",
+    "consultada": "2026-12-24"
+  },
+  {
+    "id": "fpf",
+    "organizacion": "Freedom of the Press Foundation",
+    "titulo": {
+      "es": "Guías de seguridad digital",
+      "en": "Digital security guides"
+    },
+    "url": "https://freedom.press/digisec/",
+    "licencia": "Sin confirmar (se cree CC BY 4.0)",
+    "consultada": "2026-12-24"
+  },
+  {
+    "id": "apple",
+    "organizacion": "Apple",
+    "titulo": {
+      "es": "Manual de uso de seguridad personal",
+      "en": "Personal Safety User Guide"
+    },
+    "url": "https://support.apple.com/guide/personal-safety/",
+    "licencia": "Todos los derechos reservados",
+    "consultada": "2026-12-24"
+  },
+  {
+    "id": "incibe",
+    "organizacion": "INCIBE",
+    "titulo": {
+      "es": "Línea de ayuda en ciberseguridad",
+      "en": "Cybersecurity helpline"
+    },
+    "url": "https://www.incibe.es/linea-de-ayuda-en-ciberseguridad",
+    "licencia": "Sin confirmar",
+    "consultada": "2026-12-24"
+  },
+  {
+    "id": "ncsc",
+    "organizacion": "National Cyber Security Centre",
+    "titulo": {
+      "es": "Consejos del NCSC del Reino Unido",
+      "en": "UK NCSC guidance"
+    },
+    "url": "https://www.ncsc.gov.uk/",
+    "licencia": "Sin confirmar (se cree Open Government Licence v3.0)",
+    "consultada": "2026-12-24"
+  },
+  {
+    "id": "refuge",
+    "organizacion": "Refuge",
+    "titulo": {
+      "es": "Refuge Tech Safety",
+      "en": "Refuge Tech Safety"
+    },
+    "url": "https://refugetechsafety.org/",
+    "licencia": "Sin confirmar",
+    "consultada": "2026-12-24"
+  },
+  {
+    "id": "aepd",
+    "organizacion": "Agencia Española de Protección de Datos",
+    "titulo": {
+      "es": "Canal prioritario",
+      "en": "Priority channel"
+    },
+    "url": "https://www.aepd.es/canalprioritario",
+    "licencia": "Sin confirmar",
+    "consultada": "2026-12-24"
+  },
+  {
+    "id": "cpj",
+    "organizacion": "Committee to Protect Journalists",
+    "titulo": {
+      "es": "Recursos de seguridad para periodistas",
+      "en": "Safety resources for journalists"
+    },
+    "url": "https://cpj.org/",
+    "licencia": "Sin confirmar",
+    "consultada": "2026-12-24"
+  },
+  {
+    "id": "amnesty",
+    "organizacion": "Amnesty International Security Lab",
+    "titulo": {
+      "es": "Recursos digitales",
+      "en": "Digital resources"
+    },
+    "url": "https://securitylab.amnesty.org/digital-resources/",
+    "licencia": "Sin confirmar",
+    "consultada": "2026-12-24"
+  }
+]
