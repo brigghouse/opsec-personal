@@ -41,16 +41,33 @@ final class RecorridoUITests: XCTestCase {
     }
 
     private func pulsar(_ app: XCUIApplication, _ id: String, file: StaticString = #filePath, line: UInt = #line) {
-        buscar(app, id, file: file, line: line).tap()
+        let elemento = buscar(app, id, file: file, line: line)
+        capturar(app, "antes de \(id)")
+        elemento.tap()
     }
 
+    /// Cambia de pestaña y comprueba que ha cambiado: un simulador recién arrancado puede
+    /// tragarse el primer toque.
     private func pestana(_ app: XCUIApplication, _ nombre: String) {
         let enBarra = app.tabBars.buttons[nombre]
-        if enBarra.waitForExistence(timeout: 10) {
-            enBarra.tap()
-        } else {
+        guard enBarra.waitForExistence(timeout: 10) else {
             app.buttons[nombre].firstMatch.tap()
+            return
         }
+        for _ in 0..<4 {
+            enBarra.tap()
+            let elegida = XCTNSPredicateExpectation(predicate: NSPredicate(format: "isSelected == true"), object: enBarra)
+            if XCTWaiter().wait(for: [elegida], timeout: 8) == .completed { break }
+        }
+        XCTAssertTrue(enBarra.isSelected, "No se abre la pestaña «\(nombre)»")
+        capturar(app, nombre)
+    }
+
+    private func capturar(_ app: XCUIApplication, _ nombre: String) {
+        let captura = XCTAttachment(screenshot: app.screenshot())
+        captura.name = nombre
+        captura.lifetime = .keepAlways
+        add(captura)
     }
 
     /// Mantiene pulsado el botón de borrado hasta que se completa.
