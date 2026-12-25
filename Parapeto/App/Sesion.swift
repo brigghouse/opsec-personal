@@ -54,10 +54,6 @@ final class Sesion {
     var flujo: Flujo?
 
     init(_ dependencias: Dependencias) {
-        self.dependencias = dependencias
-        self.idioma = dependencias.idioma
-        self.catalogo = try? Catalogo.cargar()
-
         var inicial = Estado.inicial(pais: Pais.desde(region: dependencias.region))
         var problema: ProblemaDatos?
         do {
@@ -70,10 +66,15 @@ final class Sesion {
         } catch {
             problema = .ilegibles
         }
+
+        // Primero las propiedades sin valor inicial; después, las demás.
+        self.dependencias = dependencias
+        self.idioma = dependencias.idioma
         self.estado = inicial
-        self.problemaDatos = problema
         // Sin código en el dispositivo no hay con qué desbloquear: no se bloquea.
         self.bloqueada = problema == nil && inicial.ajustes.bloqueo && dependencias.autenticador.disponible
+        self.problemaDatos = problema
+        self.catalogo = try? Catalogo.cargar()
         refrescarDetectadas()
         recalcular()
     }
