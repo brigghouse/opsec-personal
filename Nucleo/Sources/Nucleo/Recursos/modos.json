@@ -25,7 +25,19 @@
             "medida": "viajes.derechos"
           },
           {
+            "medida": "viajes.copia"
+          },
+          {
+            "medida": "viajes.minimo"
+          },
+          {
             "medida": "iphone.codigo"
+          },
+          {
+            "medida": "iphone.previsualizaciones"
+          },
+          {
+            "medida": "iphone.pantalla-bloqueada"
           },
           {
             "propio": {
@@ -54,6 +66,12 @@
         },
         "elementos": [
           {
+            "medida": "viajes.apagado"
+          },
+          {
+            "medida": "iphone.biometria-urgencia"
+          },
+          {
             "propio": {
               "id": "frontera.calma",
               "titulo": {
@@ -61,8 +79,8 @@
                 "en": "Stay calm and ask"
               },
               "detalle": {
-                "es": "Pregunta si lo que te piden es obligatorio. No discutas. Si retienen el dispositivo, pide un justificante.",
-                "en": "Ask whether what you are being asked is compulsory. Do not argue. If the device is held, ask for a receipt."
+                "es": "Pregunta con educación si lo que te piden es obligatorio y qué ocurre si no lo haces. No discutas ni te resistas físicamente. Si retienen el dispositivo, pide un justificante y el nombre o número del agente.",
+                "en": "Ask politely whether what you are being asked is compulsory and what happens if you do not comply. Do not argue or physically resist. If the device is held, ask for a receipt and the name or number of the officer."
               },
               "fuentes": [
                 "eff",
@@ -80,6 +98,9 @@
         },
         "elementos": [
           {
+            "medida": "viajes.vuelta"
+          },
+          {
             "propio": {
               "id": "frontera.retenido",
               "titulo": {
@@ -87,14 +108,655 @@
                 "en": "If the phone was out of your sight"
               },
               "detalle": {
-                "es": "Cambia tus contraseñas desde otro dispositivo. Si haces trabajo sensible, pide ayuda especializada: en Ayuda tienes a quién acudir.",
-                "en": "Change your passwords from another device. If you do sensitive work, ask for specialist help: Help lists who to contact."
+                "es": "Cambia tus contraseñas desde otro dispositivo y revisa las sesiones abiertas. Si haces trabajo sensible, no lo uses para nada delicado hasta pedir ayuda especializada: en Ayuda tienes a quién acudir.",
+                "en": "Change your passwords from another device and review open sessions. If you do sensitive work, do not use it for anything sensitive until you have asked for specialist help: Help lists who to contact."
               },
               "fuentes": [
                 "eff",
                 "an"
               ]
             }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "manifestacion",
+    "titulo": {
+      "es": "Manifestación",
+      "en": "Protest"
+    },
+    "resumen": {
+      "es": "Prepara el teléfono antes de ir, lleva lo justo durante y revisa lo que publicas después.",
+      "en": "Prepare the phone before going, carry only what you need during it and review what you post afterwards."
+    },
+    "aviso": {
+      "es": "Esto protege tu privacidad y la de quienes te rodean. No es una guía para evitar a la policía ni asesoría jurídica. Infórmate de las normas del lugar.",
+      "en": "This protects your privacy and that of the people around you. It is not a guide to avoiding the police, nor legal advice. Find out the local rules."
+    },
+    "fases": [
+      {
+        "id": "antes",
+        "titulo": {
+          "es": "Antes",
+          "en": "Before"
+        },
+        "elementos": [
+          {
+            "medida": "iphone.codigo"
+          },
+          {
+            "medida": "iphone.biometria-urgencia"
+          },
+          {
+            "medida": "iphone.previsualizaciones"
+          },
+          {
+            "medida": "iphone.pantalla-bloqueada"
+          },
+          {
+            "medida": "com.signal"
+          },
+          {
+            "medida": "com.mensajes-temporales"
+          },
+          {
+            "medida": "viajes.contacto"
+          },
+          {
+            "propio": {
+              "id": "manifestacion.bateria",
+              "titulo": {
+                "es": "Sal con la batería llena",
+                "en": "Leave with a full battery"
+              },
+              "detalle": {
+                "es": "Carga el iPhone al máximo y lleva una batería externa con su cable. Un teléfono apagado no sirve para avisar a nadie ni para grabar.",
+                "en": "Charge the iPhone fully and take a power bank with its cable. A dead phone is no use for contacting anyone or for filming."
+              },
+              "fuentes": [
+                "eff",
+                "fpf"
+              ]
+            }
+          },
+          {
+            "propio": {
+              "id": "manifestacion.papel",
+              "titulo": {
+                "es": "Apunta un teléfono fuera del móvil",
+                "en": "Write a phone number down off the phone"
+              },
+              "detalle": {
+                "es": "Escribe en papel, o en el brazo con rotulador, el teléfono de tu persona de contacto o de asistencia legal. Si pierdes el móvil o te lo retienen, lo seguirás teniendo.",
+                "en": "Write on paper, or on your arm in marker, the number of your contact person or of legal support. If you lose the phone or it is held, you will still have it."
+              },
+              "fuentes": [
+                "eff",
+                "amnesty"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "durante",
+        "titulo": {
+          "es": "Durante",
+          "en": "During"
+        },
+        "elementos": [
+          {
+            "propio": {
+              "id": "manifestacion.avion",
+              "titulo": {
+                "es": "Usa el modo avión cuando no necesites red",
+                "en": "Use Airplane Mode when you do not need a signal"
+              },
+              "detalle": {
+                "es": "Con el modo avión el teléfono deja de registrarse en las antenas cercanas. Comprueba en el centro de control que wifi y Bluetooth también quedan apagados. Reduce el rastro de ubicación, no lo elimina.",
+                "en": "In Airplane Mode the phone stops registering with nearby masts. Check in Control Centre that Wi-Fi and Bluetooth are off too. It reduces your location trail; it does not remove it."
+              },
+              "fuentes": [
+                "eff",
+                "fpf"
+              ]
+            }
+          },
+          {
+            "propio": {
+              "id": "manifestacion.camara",
+              "titulo": {
+                "es": "Abre la cámara sin desbloquear",
+                "en": "Open the camera without unlocking"
+              },
+              "detalle": {
+                "es": "Desde la pantalla de bloqueo, desliza hacia la izquierda para abrir la cámara. Puedes grabar y, si alguien te quita el teléfono en ese momento, sigue bloqueado.",
+                "en": "From the Lock Screen, swipe left to open the camera. You can film and, if someone takes the phone at that moment, it is still locked."
+              },
+              "fuentes": [
+                "eff",
+                "apple"
+              ]
+            }
+          },
+          {
+            "propio": {
+              "id": "manifestacion.caras",
+              "titulo": {
+                "es": "Cuida a quién retratas",
+                "en": "Take care over who you capture"
+              },
+              "detalle": {
+                "es": "Graba planos generales o lo que quieras documentar, y evita primeros planos de caras, tatuajes o ropa reconocible de otras personas: una imagen puede traerles problemas a ellas.",
+                "en": "Film wide shots or whatever you want to document, and avoid close-ups of other people's faces, tattoos or recognisable clothing: an image can cause trouble for them."
+              },
+              "fuentes": [
+                "eff",
+                "amnesty"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "despues",
+        "titulo": {
+          "es": "Después",
+          "en": "Afterwards"
+        },
+        "elementos": [
+          {
+            "medida": "redes.ubicacion"
+          },
+          {
+            "propio": {
+              "id": "manifestacion.revisar-fotos",
+              "titulo": {
+                "es": "Revisa las fotos antes de publicarlas",
+                "en": "Review photos before posting them"
+              },
+              "detalle": {
+                "es": "Mira si se reconoce a alguien que no ha dado permiso y recorta o difumina. Quita la ubicación al compartir. Un difuminado suave a veces se puede revertir: mejor tapar con un bloque opaco.",
+                "en": "Check whether anyone who has not agreed can be recognised, and crop or blur. Remove the location when sharing. A light blur can sometimes be reversed: covering with a solid block is better."
+              },
+              "fuentes": [
+                "eff",
+                "fpf"
+              ]
+            }
+          },
+          {
+            "propio": {
+              "id": "manifestacion.retenido",
+              "titulo": {
+                "es": "Si el teléfono estuvo fuera de tu vista",
+                "en": "If the phone was out of your sight"
+              },
+              "detalle": {
+                "es": "Cambia tus contraseñas desde otro dispositivo y revisa las sesiones abiertas. Si haces trabajo sensible, no lo uses para nada delicado hasta pedir ayuda especializada: en Ayuda tienes a quién acudir.",
+                "en": "Change your passwords from another device and review open sessions. If you do sensitive work, do not use it for anything sensitive until you have asked for specialist help: Help lists who to contact."
+              },
+              "fuentes": [
+                "eff",
+                "amnesty"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "viaje-trabajo",
+    "titulo": {
+      "es": "Viaje de trabajo",
+      "en": "Work trip"
+    },
+    "resumen": {
+      "es": "Lo que conviene dejar listo antes, cuidar durante el viaje y repasar a la vuelta.",
+      "en": "What to get ready beforehand, look after during the trip and go over on your return."
+    },
+    "aviso": {
+      "es": "Si tu empresa tiene normas para viajar con dispositivos, van primero.",
+      "en": "If your employer has rules for travelling with devices, they come first."
+    },
+    "fases": [
+      {
+        "id": "antes",
+        "titulo": {
+          "es": "Antes",
+          "en": "Before"
+        },
+        "elementos": [
+          {
+            "medida": "iphone.actualizaciones"
+          },
+          {
+            "medida": "viajes.copia"
+          },
+          {
+            "medida": "iphone.buscar"
+          },
+          {
+            "medida": "iphone.robo"
+          },
+          {
+            "medida": "cuentas.2fa-app"
+          },
+          {
+            "medida": "viajes.contacto"
+          },
+          {
+            "propio": {
+              "id": "viaje-trabajo.politica",
+              "titulo": {
+                "es": "Pregunta qué puedes llevar",
+                "en": "Ask what you may take"
+              },
+              "detalle": {
+                "es": "Consulta a tu empresa si puedes viajar a ese destino con tu equipo habitual, si hay dispositivos de préstamo y a quién avisar si pierdes uno o te lo retienen. Apunta ese contacto en papel.",
+                "en": "Ask your employer whether you may travel to that destination with your usual equipment, whether loan devices exist and who to tell if one is lost or held. Write that contact down on paper."
+              },
+              "fuentes": [
+                "ncsc",
+                "cpj"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "durante",
+        "titulo": {
+          "es": "Durante",
+          "en": "During"
+        },
+        "elementos": [
+          {
+            "medida": "viajes.wifi"
+          },
+          {
+            "medida": "viajes.carga"
+          },
+          {
+            "propio": {
+              "id": "viaje-trabajo.hotel",
+              "titulo": {
+                "es": "Lleva el dispositivo contigo",
+                "en": "Keep the device with you"
+              },
+              "detalle": {
+                "es": "La caja fuerte de la habitación la puede abrir el personal del hotel. Si el teléfono o el portátil tienen datos de trabajo, llévalos encima en vez de dejarlos en la habitación.",
+                "en": "The room safe can be opened by hotel staff. If the phone or laptop holds work data, carry it with you rather than leaving it in the room."
+              },
+              "fuentes": [
+                "ncsc",
+                "fpf"
+              ]
+            }
+          },
+          {
+            "propio": {
+              "id": "viaje-trabajo.pantalla",
+              "titulo": {
+                "es": "Cuida quién ve tu pantalla",
+                "en": "Mind who can see your screen"
+              },
+              "detalle": {
+                "es": "En trenes, aviones y salas de espera, quien se sienta al lado o detrás lee tu pantalla sin esfuerzo. Deja lo delicado para un sitio sin miradas, baja el brillo y no dictes contraseñas ni datos de clientes.",
+                "en": "On trains, planes and in lounges, whoever sits beside or behind you can read your screen with no effort. Leave sensitive work for somewhere unobserved, lower the brightness and do not say passwords or client details aloud."
+              },
+              "fuentes": [
+                "ncsc",
+                "fpf"
+              ]
+            }
+          },
+          {
+            "propio": {
+              "id": "viaje-trabajo.airdrop",
+              "titulo": {
+                "es": "Limita AirDrop",
+                "en": "Restrict AirDrop"
+              },
+              "detalle": {
+                "es": "Abre Ajustes > General > AirDrop y elige «Solo contactos» o desactiva la recepción. Así nadie cercano puede enviarte archivos ni ver el nombre de tu iPhone en su lista.",
+                "en": "Open Settings > General > AirDrop and choose Contacts Only or turn receiving off. That way nobody nearby can send you files or see your iPhone name in their list."
+              },
+              "fuentes": [
+                "apple",
+                "ncsc"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "vuelta",
+        "titulo": {
+          "es": "A la vuelta",
+          "en": "On your return"
+        },
+        "elementos": [
+          {
+            "medida": "viajes.vuelta"
+          },
+          {
+            "medida": "cuentas.sesiones"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ruptura",
+    "titulo": {
+      "es": "Ruptura con una pareja que controla",
+      "en": "Leaving a controlling partner"
+    },
+    "resumen": {
+      "es": "Primero lo que no se nota, después cortar accesos cuando sea seguro, y al final recuperar tu espacio.",
+      "en": "First the things that go unnoticed, then cutting access when it is safe, and finally reclaiming your space."
+    },
+    "aviso": {
+      "es": "Si esa persona puede ver este teléfono, quizá vea también esta app. Si crees que corres peligro, habla antes con un servicio especializado: te ayudan a hacer un plan. Cortar accesos de golpe puede notarse; elige tú el momento.",
+      "en": "If that person can see this phone, they may see this app too. If you think you are in danger, speak to a specialist service first: they help you make a plan. Cutting access all at once may be noticed; you choose the moment."
+    },
+    "fases": [
+      {
+        "id": "preparate",
+        "titulo": {
+          "es": "Prepárate (no se nota)",
+          "en": "Prepare (goes unnoticed)"
+        },
+        "elementos": [
+          {
+            "propio": {
+              "id": "ruptura.dispositivo",
+              "titulo": {
+                "es": "Si dudas de este teléfono, usa otro",
+                "en": "If you doubt this phone, use another"
+              },
+              "detalle": {
+                "es": "Si esa persona conoce tu código, tuvo el teléfono en sus manos o parece saber lo que haces, busca ayuda desde otro dispositivo: el de alguien de confianza, uno de una biblioteca o del trabajo.",
+                "en": "If that person knows your passcode, has had the phone in their hands or seems to know what you do, seek help from another device: a trusted person's, one at a library or at work."
+              },
+              "fuentes": [
+                "refuge",
+                "apple"
+              ]
+            }
+          },
+          {
+            "propio": {
+              "id": "ruptura.ayuda",
+              "titulo": {
+                "es": "Habla con un servicio especializado",
+                "en": "Speak to a specialist service"
+              },
+              "detalle": {
+                "es": "Los servicios de apoyo ayudan a preparar un plan de seguridad antes de hacer cambios que se notan. En Ayuda tienes los contactos. La llamada queda en el registro del teléfono y la web en el historial.",
+                "en": "Support services help you prepare a safety plan before making changes that will be noticed. Help lists the contacts. The call stays in the phone's call log and the website in the browsing history."
+              },
+              "fuentes": [
+                "refuge"
+              ]
+            }
+          },
+          {
+            "medida": "huella.evidencias"
+          },
+          {
+            "medida": "iphone.revisar-compartido"
+          },
+          {
+            "medida": "iphone.rastreadores"
+          },
+          {
+            "medida": "cuentas.sesiones"
+          },
+          {
+            "medida": "iphone.dispositivos-cuenta"
+          },
+          {
+            "medida": "iphone.previsualizaciones"
+          }
+        ]
+      },
+      {
+        "id": "corta",
+        "titulo": {
+          "es": "Corta accesos (se nota)",
+          "en": "Cut access (will be noticed)"
+        },
+        "elementos": [
+          {
+            "medida": "iphone.cortar-compartido"
+          },
+          {
+            "medida": "iphone.codigo"
+          },
+          {
+            "medida": "cuentas.contrasenas-cambiar"
+          },
+          {
+            "medida": "cuentas.recuperacion-correo"
+          },
+          {
+            "medida": "cuentas.apple-recuperacion"
+          },
+          {
+            "medida": "com.whatsapp-privacidad"
+          },
+          {
+            "propio": {
+              "id": "ruptura.compartidas",
+              "titulo": {
+                "es": "Separa las cuentas compartidas",
+                "en": "Separate shared accounts"
+              },
+              "detalle": {
+                "es": "Haz la lista de lo que compartís: En familia de Apple, plan de móvil, banco, plataformas de vídeo y música, domótica, coche conectado, seguros. Sepáralas una a una, empezando por las que muestran ubicación o gastos.",
+                "en": "List what you share: Apple Family Sharing, mobile plan, bank, video and music services, smart home, connected car, insurance. Separate them one by one, starting with those that reveal location or spending."
+              },
+              "fuentes": [
+                "refuge",
+                "apple"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "despues",
+        "titulo": {
+          "es": "Después",
+          "en": "Afterwards"
+        },
+        "elementos": [
+          {
+            "medida": "redes.privada"
+          },
+          {
+            "medida": "redes.ubicacion"
+          },
+          {
+            "medida": "huella.entorno"
+          },
+          {
+            "medida": "iphone.permisos"
+          },
+          {
+            "medida": "cuentas.sim"
+          },
+          {
+            "propio": {
+              "id": "ruptura.rutinas",
+              "titulo": {
+                "es": "Revisa qué lugares y horarios conoce",
+                "en": "Review which places and times they know"
+              },
+              "detalle": {
+                "es": "Piensa qué sabe de tus rutinas: gimnasio, trabajo, colegio, trayectos. Cambia lo que puedas y avisa en esos sitios de que no den información sobre ti.",
+                "en": "Think about what they know of your routines: gym, work, school, routes. Change what you can and tell those places not to give out information about you."
+              },
+              "fuentes": [
+                "refuge"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "doxxing",
+    "titulo": {
+      "es": "Han publicado mis datos",
+      "en": "My details have been published"
+    },
+    "resumen": {
+      "es": "Qué hacer en las primeras horas, cómo pedir la retirada y cómo vigilar después.",
+      "en": "What to do in the first hours, how to ask for removal and how to keep watch afterwards."
+    },
+    "aviso": {
+      "es": "Si hay amenazas o temes por tu seguridad, llama a emergencias. Guardar pruebas antes de pedir la retirada te servirá si denuncias.",
+      "en": "If there are threats or you fear for your safety, call the emergency services. Saving evidence before asking for removal will help if you report it."
+    },
+    "fases": [
+      {
+        "id": "primeras-horas",
+        "titulo": {
+          "es": "Primeras horas",
+          "en": "First hours"
+        },
+        "elementos": [
+          {
+            "propio": {
+              "id": "doxxing.riesgo",
+              "titulo": {
+                "es": "Valora si hay peligro físico",
+                "en": "Assess whether there is physical danger"
+              },
+              "detalle": {
+                "es": "Si han publicado tu dirección junto con amenazas, o alguien anima a presentarse en tu casa, llama a emergencias y plantéate dormir en otro sitio unos días. En Ayuda tienes más contactos.",
+                "en": "If your address has been published alongside threats, or someone is urging others to turn up at your home, call the emergency services and consider staying elsewhere for a few days. Help lists more contacts."
+              },
+              "fuentes": [
+                "an",
+                "cpj"
+              ]
+            }
+          },
+          {
+            "medida": "redes.bloqueo-documentar"
+          },
+          {
+            "propio": {
+              "id": "doxxing.no-responder",
+              "titulo": {
+                "es": "No contestes ni negocies",
+                "en": "Do not reply or negotiate"
+              },
+              "detalle": {
+                "es": "Responder suele dar más alcance a la publicación y más material a quien te ataca. No pagues ni aceptes condiciones. Guarda pruebas, denuncia y bloquea.",
+                "en": "Replying usually gives the post more reach and your attacker more material. Do not pay or accept conditions. Save evidence, report and block."
+              },
+              "fuentes": [
+                "an",
+                "incibe"
+              ]
+            }
+          },
+          {
+            "propio": {
+              "id": "doxxing.avisar",
+              "titulo": {
+                "es": "Avisa a alguien de confianza",
+                "en": "Tell someone you trust"
+              },
+              "detalle": {
+                "es": "Cuéntaselo a una persona cercana que pueda ayudarte a documentar y a denunciar. Si pueden llamar a tu trabajo o a tu familia, avísales tú antes para que no den más datos.",
+                "en": "Tell someone close who can help you document and report. If your workplace or family might be contacted, warn them first so they give out nothing more."
+              },
+              "fuentes": [
+                "an",
+                "cpj"
+              ]
+            }
+          },
+          {
+            "medida": "redes.privada"
+          },
+          {
+            "medida": "cuentas.2fa-correo"
+          },
+          {
+            "medida": "cuentas.sesiones"
+          }
+        ]
+      },
+      {
+        "id": "estos-dias",
+        "titulo": {
+          "es": "Estos días",
+          "en": "These days"
+        },
+        "elementos": [
+          {
+            "propio": {
+              "id": "doxxing.plataforma",
+              "titulo": {
+                "es": "Denuncia la publicación en la plataforma",
+                "en": "Report the post on the platform"
+              },
+              "detalle": {
+                "es": "La mayoría de las plataformas prohíben publicar datos privados de otra persona. Usa su formulario de denuncia, elige el motivo de información privada o acoso y adjunta las direcciones exactas.",
+                "en": "Most platforms forbid publishing another person's private details. Use their report form, choose private information or harassment as the reason and attach the exact addresses."
+              },
+              "fuentes": [
+                "an",
+                "aepd"
+              ]
+            }
+          },
+          {
+            "medida": "huella.google-retirar"
+          },
+          {
+            "medida": "huella.imagenes-intimas"
+          },
+          {
+            "medida": "huella.domicilio"
+          },
+          {
+            "medida": "cuentas.sim"
+          },
+          {
+            "medida": "redes.etiquetas"
+          }
+        ]
+      },
+      {
+        "id": "despues",
+        "titulo": {
+          "es": "Después",
+          "en": "Afterwards"
+        },
+        "elementos": [
+          {
+            "medida": "huella.buscarte"
+          },
+          {
+            "medida": "huella.alertas"
+          },
+          {
+            "medida": "redes.antiguas"
+          },
+          {
+            "medida": "huella.entorno"
           }
         ]
       }
