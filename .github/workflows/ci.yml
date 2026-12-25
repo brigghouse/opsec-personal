@@ -27,10 +27,12 @@ jobs:
         with:
           persist-credentials: false
 
+      # --completo: el catálogo del plan está entero (65 medidas, cinco modos, recursos).
       - name: Validar el contenido
         run: |
-          python3 herramientas/validar_contenido.py
+          python3 herramientas/validar_contenido.py --completo
           python3 herramientas/pruebas/probar_validador.py
+          python3 herramientas/pruebas/probar_perfiles.py
 
       - name: Pruebas del paquete Nucleo
         run: |
@@ -47,11 +49,11 @@ jobs:
           persist-credentials: false
 
       # Lo más barato primero: si el contenido está mal, no hace falta compilar.
-      # Cuando el catálogo esté entero (tarea T10), añadir --completo a la primera orden.
       - name: Validar el contenido
         run: |
-          python3 herramientas/validar_contenido.py
+          python3 herramientas/validar_contenido.py --completo
           python3 herramientas/pruebas/probar_validador.py
+          python3 herramientas/pruebas/probar_perfiles.py
 
       - name: Versiones
         run: |

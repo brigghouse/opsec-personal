@@ -22,14 +22,14 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import validar_contenido as validador  # noqa: E402
 
 
-def validar(carpeta: Path) -> tuple[int, str]:
+def validar(carpeta: Path, completo: bool = False) -> tuple[int, str]:
     salida = io.StringIO()
     with redirect_stdout(salida):
-        codigo = validador.main(["--dir", str(carpeta)])
+        codigo = validador.main(["--dir", str(carpeta)] + (["--completo"] if completo else []))
     return codigo, salida.getvalue()
 
 
-def caso(nombre: str, fichero: str, estropear, esperado: str) -> bool:
+def caso(nombre: str, fichero: str, estropear, esperado: str, completo: bool = False) -> bool:
     """Copia el contenido real, aplica `estropear` al JSON de `fichero` y espera un fallo."""
     with tempfile.TemporaryDirectory() as temporal:
         carpeta = Path(temporal) / "Recursos"
@@ -38,7 +38,7 @@ def caso(nombre: str, fichero: str, estropear, esperado: str) -> bool:
         dato = json.loads(ruta.read_text(encoding="utf-8"))
         estropear(dato)
         ruta.write_text(json.dumps(dato, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
-        codigo, salida = validar(carpeta)
+        codigo, salida = validar(carpeta, completo)
     bien = codigo != 0 and esperado in salida
     print(f"{'ok   ' if bien else 'FALLO'}  {nombre}")
     if not bien:
@@ -87,12 +87,40 @@ def telefono_con_espacios(dato):
     dato[1]["telefono"] = "0 16"
 
 
+def sin_una_medida_de_viajes(dato):
+    quitar = next(m for m in dato["medidas"] if m["id"] == "viajes.carga")
+    dato["medidas"].remove(quitar)
+
+
+def sin_un_modo(dato):
+    dato[:] = [modo for modo in dato if modo["id"] != "doxxing"]
+
+
+def modo_con_dos_fases(dato):
+    del dato[0]["fases"][2]
+
+
+def sin_un_recurso(dato):
+    dato[:] = [recurso for recurso in dato if recurso["id"] != "int.stopncii"]
+
+
+def fuente_inexistente_en_propio(dato):
+    propio = next(e["propio"] for f in dato[0]["fases"] for e in f["elementos"] if "propio" in e)
+    propio["fuentes"] = ["no-existe"]
+
+
+def paso_largo(dato):
+    dato["medidas"][0]["pasos"][0]["en"] = "Open " + "Settings and then " * 12
+
+
 def main() -> int:
-    codigo, salida = validar(validador.CARPETA)
-    resultados = [codigo == 0]
-    print(f"{'ok   ' if codigo == 0 else 'FALLO'}  el contenido real es válido")
-    if codigo != 0:
-        print(salida)
+    resultados = []
+    for completo in (False, True):
+        codigo, salida = validar(validador.CARPETA, completo)
+        resultados.append(codigo == 0)
+        print(f"{'ok   ' if codigo == 0 else 'FALLO'}  el contenido real es válido{' con --completo' if completo else ''}")
+        if codigo != 0:
+            print(salida)
 
     resultados += [
         caso("id duplicado", "medidas.json", id_duplicado, "id repetido «iphone.codigo»"),
@@ -105,6 +133,14 @@ def main() -> int:
         caso("dirección fuera de la lista blanca", "fuentes.json", dominio_ajeno, "fuera de la lista blanca"),
         caso("modo con medida inexistente", "modos.json", medida_inexistente_en_modo, "medida inexistente «iphone.no-existe»"),
         caso("teléfono con espacios", "recursos.json", telefono_con_espacios, "solo dígitos"),
+        caso("fuente inexistente en un propio", "modos.json", fuente_inexistente_en_propio, "fuente inexistente «no-existe»"),
+        caso("paso demasiado largo", "medidas.json", paso_largo, "el máximo es 200"),
+        # Lo que solo se exige con --completo (catálogo entero del plan).
+        caso("--completo: falta una medida de viajes", "medidas.json", sin_una_medida_de_viajes,
+             "el área «viajes» tiene 7 medidas; el mínimo es 8", completo=True),
+        caso("--completo: falta un modo", "modos.json", sin_un_modo, "falta el modo «doxxing»", completo=True),
+        caso("--completo: modo con dos fases", "modos.json", modo_con_dos_fases, "cada modo tiene tres fases", completo=True),
+        caso("--completo: falta un recurso", "recursos.json", sin_un_recurso, "falta el recurso «int.stopncii»", completo=True),
     ]
     fallos = resultados.count(False)
     print(f"{len(resultados) - fallos} de {len(resultados)} pruebas del validador pasan.")
