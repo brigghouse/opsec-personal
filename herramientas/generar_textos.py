@@ -45,7 +45,7 @@ TEXTOS = {
     "pais.es": ("España", "Spain"),
     "pais.gb": ("Reino Unido", "United Kingdom"),
     "pais.otro": ("Otro", "Other"),
-    "coste.1": ("Apenas se nota", "Barely noticeable"),
+    "coste.1": ("Cuesta poco", "Low effort"),
     "coste.2": ("Cambia un hábito", "Changes a habit"),
     "coste.3": ("Molesta de verdad", "A real nuisance"),
     "coste.1.a11y": ("Coste bajo", "Low cost"),
@@ -91,10 +91,8 @@ TEXTOS = {
     # P1 · Bienvenida
     "bienvenida.1.titulo": ("Un plan a tu medida", "A plan that fits you"),
     "bienvenida.1.texto": (
-        "Siete preguntas sobre lo que quieres proteger y de quién. Con eso, Parapeto ordena lo que puedes "
-        "hacer hoy en tu iPhone y lo que puede esperar.",
-        "Seven questions about what you want to protect, and from whom. From those, Parapeto sorts what "
-        "you can do on your iPhone today and what can wait.",
+        "Unas pocas preguntas sobre lo que quieres proteger y de quién. Con eso, Parapeto ordena lo que puedes hacer hoy en tu iPhone y lo que puede esperar.",
+        "A few questions about what you want to protect, and from whom. From those, Parapeto sorts what you can do on your iPhone today and what can wait.",
     ),
     "bienvenida.2.titulo": ("Lo que no hace", "What it does not do"),
     "bienvenida.2.limite.1": (
@@ -156,7 +154,7 @@ TEXTOS = {
     "plan.progreso.a11y": ("%1$lld de %2$lld medidas hechas", "%1$lld of %2$lld measures done"),
     "plan.hechas": ("medidas hechas", "measures done"),
     "plan.nivel.a11y": ("Abre tu perfil", "Opens your profile"),
-    "plan.se-nota": ("Se nota", "Noticeable"),
+    "plan.se-nota": ("Otros pueden notarlo", "Others may notice"),
     "plan.hecha-hace": ("Hecha %@", "Done %@"),
     "plan.filtro-vacio": ("No hay medidas de esta área en tu plan.", "No measures from this area in your plan."),
     "plan.fallo-guardar": (
@@ -165,8 +163,8 @@ TEXTOS = {
     ),
     "plan.vacio.titulo": ("Todavía no hay muro", "No wall yet"),
     "plan.vacio.texto": (
-        "Responde siete preguntas y aquí aparecerá tu plan, ordenado.",
-        "Answer seven questions and your plan will appear here, in order.",
+        "Responde unas pocas preguntas y aquí aparecerá tu plan, ordenado.",
+        "Answer a few questions and your plan will appear here, in order.",
     ),
     "plan.vacio.seguir": ("Seguir donde lo dejaste", "Pick up where you left off"),
     "plan.logro.titulo": ("Tu muro está en pie", "Your wall is standing"),
@@ -185,8 +183,8 @@ TEXTOS = {
     "medida.pasos": ("Pasos", "Steps"),
     "medida.paso.a11y": ("Paso %1$lld. %2$@", "Step %1$lld. %2$@"),
     "medida.version": (
-        "Comprobado en iOS %@. En otras versiones los nombres pueden cambiar un poco.",
-        "Checked on iOS %@. Names may differ slightly in other versions.",
+        "Los nombres pueden cambiar un poco según tu versión de iOS o de la app.",
+        "Names may differ slightly depending on your version of iOS or the app.",
     ),
     "medida.comprobar": ("Cómo comprobarlo", "How to check"),
     "medida.saber-mas": ("Para saber más", "Learn more"),
@@ -285,7 +283,10 @@ TEXTOS = {
     "ajustes.limites": ("Límites de Parapeto", "Limits of Parapeto"),
     "ajustes.fuentes": ("Fuentes y licencias", "Sources and licences"),
     "ajustes.version": ("Versión", "Version"),
-    "ajustes.version.valor": ("%1$@ (%2$@) · pasos para iOS %3$@", "%1$@ (%2$@) · steps for iOS %3$@"),
+    "ajustes.version.valor": (
+        "%1$@ (%2$@)",
+        "%1$@ (%2$@)",
+    ),
     "limites.pasos": (
         "Los pasos están escritos para una versión concreta de iOS y no todos se han podido comprobar en "
         "un iPhone. Si un nombre no coincide, busca el más parecido.",
@@ -460,8 +461,29 @@ def catalogo():
     return json.dumps(datos, ensure_ascii=False, indent=2, separators=(",", " : ")) + "\n"
 
 
+def huecos_y_argumentos():
+    """Cada T("clave", …) pasa tantos argumentos como huecos tiene el texto. Un hueco de más
+    no da error al compilar: lee memoria ajena y cierra la app al abrir la pantalla."""
+    fallos = []
+    for fichero in sorted(CODIGO.rglob("*.swift")):
+        codigo = fichero.read_text(encoding="utf-8")
+        for llamada in re.finditer(r'\bT\("([^"\\]+)"', codigo):
+            if llamada[1] not in TEXTOS:
+                continue
+            posicion, nivel, argumentos = llamada.end(), 1, 0
+            while nivel and posicion < len(codigo):
+                letra = codigo[posicion]
+                nivel += (letra in "([") - (letra in ")]")
+                argumentos += letra == "," and nivel == 1
+                posicion += 1
+            huecos = len(re.findall(r"%(?:\d\$)?(?:lld|@)", TEXTOS[llamada[1]][0]))
+            if huecos != argumentos:
+                fallos.append(f"{fichero.name}: «{llamada[1]}» tiene {huecos} huecos y recibe {argumentos} argumentos")
+    return fallos
+
+
 def main():
-    fallos = problemas()
+    fallos = problemas() + huecos_y_argumentos()
     if fallos:
         for fallo in fallos:
             print("ERROR:", fallo)

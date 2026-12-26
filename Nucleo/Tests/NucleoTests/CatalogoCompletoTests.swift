@@ -100,7 +100,7 @@ final class CatalogoCompletoTests: XCTestCase {
             XCTAssertEqual(catalogo.medida(id)?.visible, true, id)
         }
         for medida in catalogo.medidas where medida.visible {
-            XCTAssertNotNil(medida.aviso ?? (medida.id == "cuentas.google-avanzada" ? medida.costeTexto : nil), medida.id)
+            XCTAssertNotNil(medida.aviso, medida.id)
         }
         let plan = planDe(PerfilDePrueba.b)
         XCTAssertFalse((plan.empieza + plan.despues).contains { seNota.contains($0.id) })

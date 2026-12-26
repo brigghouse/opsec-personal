@@ -1870,7 +1870,10 @@
         "es": "Algunas apps que no son de Google dejan de poder acceder a tu correo, y recuperar la cuenta tarda días.",
         "en": "Some non-Google apps can no longer access your mail, and recovering the account takes days."
       },
-      "aviso": null,
+      "aviso": {
+        "es": "Al inscribirte se cierra la sesión en todos los dispositivos: quien use tu cuenta lo notará. Hazlo cuando sea seguro para ti.",
+        "en": "Enrolling signs you out on every device: anyone using your account will notice. Do it when it is safe for you."
+      },
       "coste": 3,
       "impacto": 3,
       "minutos": 20,
@@ -2682,8 +2685,8 @@
       "id": "redes.bloqueo-documentar",
       "area": "redes",
       "titulo": {
-        "es": "Ante el acoso: guarda pruebas, bloquea y denuncia",
-        "en": "Facing harassment: save evidence, block and report"
+        "es": "Ante el acoso: guarda pruebas antes de bloquear",
+        "en": "Facing harassment: save evidence before you block"
       },
       "porque": {
         "es": "Si bloqueas primero, puedes perder de vista los mensajes que necesitarás para denunciar. Guardar las pruebas antes te deja opciones abiertas con la plataforma y con la policía.",

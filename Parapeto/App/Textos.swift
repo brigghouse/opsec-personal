@@ -13,6 +13,12 @@ func T(_ clave: String, _ argumentos: CVarArg...) -> String {
 
 /// Nombres y frases que dependen de un valor del núcleo.
 enum Nombres {
+    /// «0808 200 0247» en vez de once cifras seguidas; los números cortos quedan igual.
+    static func telefono(_ telefono: String) -> String {
+        guard telefono.count == 11 else { return telefono }
+        return "\(telefono.prefix(4)) \(telefono.dropFirst(4).prefix(3)) \(telefono.suffix(4))"
+    }
+
     static func area(_ area: Area) -> String {
         T("area.\(area.rawValue)")
     }

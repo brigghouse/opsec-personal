@@ -330,13 +330,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ (%2$@) · steps for iOS %3$@"
+            "value" : "%1$@ (%2$@)"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ (%2$@) · pasos para iOS %3$@"
+            "value" : "%1$@ (%2$@)"
           }
         }
       }
@@ -636,13 +636,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Seven questions about what you want to protect, and from whom. From those, Parapeto sorts what you can do on your iPhone today and what can wait."
+            "value" : "A few questions about what you want to protect, and from whom. From those, Parapeto sorts what you can do on your iPhone today and what can wait."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Siete preguntas sobre lo que quieres proteger y de quién. Con eso, Parapeto ordena lo que puedes hacer hoy en tu iPhone y lo que puede esperar."
+            "value" : "Unas pocas preguntas sobre lo que quieres proteger y de quién. Con eso, Parapeto ordena lo que puedes hacer hoy en tu iPhone y lo que puede esperar."
           }
         }
       }
@@ -1248,13 +1248,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Barely noticeable"
+            "value" : "Low effort"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apenas se nota"
+            "value" : "Cuesta poco"
           }
         }
       }
@@ -2183,13 +2183,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Checked on iOS %@. Names may differ slightly in other versions."
+            "value" : "Names may differ slightly depending on your version of iOS or the app."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Comprobado en iOS %@. En otras versiones los nombres pueden cambiar un poco."
+            "value" : "Los nombres pueden cambiar un poco según tu versión de iOS o de la app."
           }
         }
       }
@@ -2880,13 +2880,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Noticeable"
+            "value" : "Others may notice"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Se nota"
+            "value" : "Otros pueden notarlo"
           }
         }
       }
@@ -2914,13 +2914,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Answer seven questions and your plan will appear here, in order."
+            "value" : "Answer a few questions and your plan will appear here, in order."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Responde siete preguntas y aquí aparecerá tu plan, ordenado."
+            "value" : "Responde unas pocas preguntas y aquí aparecerá tu plan, ordenado."
           }
         }
       }

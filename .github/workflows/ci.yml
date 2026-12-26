@@ -33,6 +33,7 @@ jobs:
           python3 herramientas/validar_contenido.py --completo
           python3 herramientas/pruebas/probar_validador.py
           python3 herramientas/pruebas/probar_perfiles.py
+          python3 herramientas/generar_textos.py --comprobar
 
       - name: Pruebas del paquete Nucleo
         run: |
@@ -54,6 +55,7 @@ jobs:
           python3 herramientas/validar_contenido.py --completo
           python3 herramientas/pruebas/probar_validador.py
           python3 herramientas/pruebas/probar_perfiles.py
+          python3 herramientas/generar_textos.py --comprobar
 
       - name: Versiones
         run: |

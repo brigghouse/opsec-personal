@@ -5,6 +5,7 @@ import Nucleo
 /// la lista debe delatar el tema a quien mire la pantalla de reojo.
 struct ModosView: View {
     @Environment(Sesion.self) private var sesion
+    @Environment(\.dynamicTypeSize) private var tipo
 
     var body: some View {
         ScrollView {
@@ -37,7 +38,11 @@ struct ModosView: View {
     private func fila(_ modo: Modo, volteada: Bool) -> some View {
         let activo = sesion.estado.modoActivo(modo.id) != nil
         return NavigationLink(value: Ruta.modo(modo.id)) {
-            HStack(alignment: .top, spacing: Tema.Hueco.s) {
+            // Con la letra más grande, el símbolo va encima: al lado, parte las palabras.
+            let disposicion = tipo.isAccessibilitySize
+                ? AnyLayout(VStackLayout(alignment: .leading, spacing: Tema.Hueco.xs))
+                : AnyLayout(HStackLayout(alignment: .top, spacing: Tema.Hueco.s))
+            disposicion {
                 Image(systemName: Nombres.simbolo(modo: modo.id))
                     .font(.system(size: 24))
                     .foregroundStyle(Tema.Tinte.tinta2)
@@ -58,12 +63,15 @@ struct ModosView: View {
                             .foregroundStyle(Tema.Tinte.lumbre)
                     }
                 }
-                Spacer(minLength: Tema.Hueco.xs)
-                Image(systemName: "chevron.right")
-                    .font(Tema.Letra.nota)
-                    .foregroundStyle(Tema.Tinte.tinta3)
-                    .accessibilityHidden(true)
+                if !tipo.isAccessibilitySize {
+                    Spacer(minLength: Tema.Hueco.xs)
+                    Image(systemName: "chevron.right")
+                        .font(Tema.Letra.nota)
+                        .foregroundStyle(Tema.Tinte.tinta3)
+                        .accessibilityHidden(true)
+                }
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
             .sobrePiedra(volteada: volteada)
             .contentShape(Piedra(volteada: volteada))
         }

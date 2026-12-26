@@ -46,7 +46,7 @@ struct FilaRecurso: View {
             }
             FilaAdaptable {
                 if let telefono = recurso.telefonoVisible {
-                    BotonSecundario(T("ayuda.llamar", telefono), simbolo: "phone") {
+                    BotonSecundario(T("ayuda.llamar", Nombres.telefono(telefono)), simbolo: "phone") {
                         alSalir(.llamada(telefono))
                     }
                     .accessibilityIdentifier("ayuda.llamar.\(recurso.id)")
@@ -75,7 +75,7 @@ struct ConfirmaSalida: ViewModifier {
     private var titulo: String {
         guard let salida else { return "" }
         switch salida {
-        case .llamada(let telefono): return T("salida.llamada.titulo", telefono)
+        case .llamada(let telefono): return T("salida.llamada.titulo", Nombres.telefono(telefono))
         case .enlace: return T("salida.enlace.titulo")
         }
     }

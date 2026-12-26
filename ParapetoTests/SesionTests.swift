@@ -251,6 +251,18 @@ final class SesionTests: XCTestCase {
 
     // MARK: Textos
 
+    func testTelefonosLargosEnGrupos() {
+        XCTAssertEqual(Nombres.telefono("08082000247"), "0808 200 0247")
+        XCTAssertEqual(Nombres.telefono("016"), "016")
+    }
+
+    /// Cada texto con huecos recibe los argumentos que su código le pasa: uno de más en el
+    /// texto lee memoria ajena y cierra la app.
+    func testHuecosDeLosTextos() {
+        XCTAssertEqual(T("ajustes.version.valor", "1.0", "7"), "1.0 (7)")
+        XCTAssertFalse(T("medida.version").contains("%"))
+    }
+
     func testTextosDeLaInterfaz() {
         let borrado = T("borrado.texto")
         XCTAssertNotEqual(borrado, "borrado.texto", "Falta el catálogo de textos")

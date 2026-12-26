@@ -89,10 +89,16 @@ struct FilaMedida: View {
     }
 
     private var datosBase: some View {
-        HStack(spacing: Tema.Hueco.xs) {
-            Text(Nombres.area(area))
-            Text(verbatim: "·")
-            Text(Nombres.minutos(minutos))
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: Tema.Hueco.xs) {
+                Text(Nombres.area(area))
+                Text(verbatim: "·")
+                Text(Nombres.minutos(minutos))
+            }
+            VStack(alignment: .leading, spacing: Tema.Hueco.xxs) {
+                Text(Nombres.area(area))
+                Text(Nombres.minutos(minutos))
+            }
         }
     }
 
