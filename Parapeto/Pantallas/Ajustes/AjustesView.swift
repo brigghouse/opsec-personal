@@ -230,7 +230,8 @@ struct PrivacidadView: View {
     }
 }
 
-/// Acerca de · Fuentes y licencias: las guías citadas, con su licencia tal como se conoce.
+/// Acerca de · Fuentes y licencias: las guías citadas. Solo se enlazan; las notas internas
+/// sobre licencias (`fuentes.json`) no se enseñan: están a medio confirmar y solo en español.
 struct FuentesView: View {
     @Environment(Sesion.self) private var sesion
     @State private var salida: Salida?
@@ -245,7 +246,7 @@ struct FuentesView: View {
                             FilaFuente(fuente: fuente, idioma: sesion.idioma, volteada: indice % 2 == 1) {
                                 salida = .enlace(fuente.url)
                             }
-                            Text(T("fuentes.licencia", fuente.licencia, fuente.consultada))
+                            Text(T("fuentes.licencia", fuente.consultada))
                                 .font(Tema.Letra.pie)
                                 .foregroundStyle(Tema.Tinte.tinta3)
                                 .sinTruncar()

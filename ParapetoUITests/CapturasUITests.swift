@@ -7,11 +7,6 @@ import XCTest
 final class CapturasUITests: XCTestCase {
     override func setUp() async throws {
         continueAfterFailure = false
-        XCUIDevice.shared.appearance = .light
-    }
-
-    override func tearDown() async throws {
-        XCUIDevice.shared.appearance = .light
     }
 
     private func lanzar(_ perfil: String, idioma: String = "es", extra: [String] = []) -> XCUIApplication {
@@ -32,6 +27,17 @@ final class CapturasUITests: XCTestCase {
         captura.name = nombre
         captura.lifetime = .keepAlways
         add(captura)
+    }
+
+    /// Luminosidad media de la pantalla, de 0 (negro) a 1 (blanco).
+    private func luminosidad(_ app: XCUIApplication) -> Double {
+        guard let imagen = app.screenshot().image.cgImage else { return 1 }
+        var pixel: [UInt8] = [0]
+        let contexto = CGContext(data: &pixel, width: 1, height: 1, bitsPerComponent: 8, bytesPerRow: 1,
+                                 space: CGColorSpaceCreateDeviceGray(), bitmapInfo: CGImageAlphaInfo.none.rawValue)
+        contexto?.interpolationQuality = .medium
+        contexto?.draw(imagen, in: CGRect(x: 0, y: 0, width: 1, height: 1))
+        return Double(pixel[0]) / 255
     }
 
     private func recorrer(_ app: XCUIApplication, _ nombre: String, pantallas: Int) {
@@ -140,9 +146,9 @@ final class CapturasUITests: XCTestCase {
     }
 
     func testCapturasOscuro() {
-        XCUIDevice.shared.appearance = .dark
-        let app = lanzar("B")
+        let app = lanzar("B", extra: ["-pruebas-oscuro"])
         XCTAssertTrue(elemento(app, "plan.hilada").waitForExistence(timeout: 30))
+        XCTAssertLessThan(luminosidad(app), 0.4, "La captura no está en modo oscuro")
         recorrer(app, "oscuro plan", pantallas: 3)
         pestana(app, 1)
         capturar(app, "oscuro modos")

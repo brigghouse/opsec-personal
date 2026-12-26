@@ -10,6 +10,8 @@ struct BorradoView: View {
     @Environment(\.accessibilityVoiceOverEnabled) private var vozActiva
     @Environment(\.accessibilitySwitchControlEnabled) private var controlPorBoton
 
+    @Environment(\.dynamicTypeSize) private var tipo
+
     private static let piedrasTotales = 7
 
     @State private var progreso: CGFloat = 0
@@ -65,7 +67,7 @@ struct BorradoView: View {
             .padding(.bottom, Tema.Hueco.m)
         }
         .background(Tema.Tinte.suelo)
-        .presentationDetents([.medium, .large])
+        .presentationDetents(tipo.isAccessibilitySize ? [.large] : [.medium, .large])
         .presentationDragIndicator(.visible)
         .sensoryFeedback(.warning, trigger: golpe)
         .confirmationDialog(T("borrado.titulo"), isPresented: $confirmando, titleVisibility: .visible) {

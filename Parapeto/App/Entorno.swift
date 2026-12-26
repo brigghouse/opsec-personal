@@ -6,7 +6,7 @@ import Nucleo
 /// Argumentos para pruebas de interfaz (sección 12 del plan):
 /// `-pruebas-memoria` (nada toca el disco ni sale de la app), `-pruebas-perfil A|B|C|D`
 /// (precarga un perfil de la sección 6.5), `-pruebas-autenticador ok|falla|una-vez`,
-/// `-pruebas-pais es|gb|otro`,
+/// `-pruebas-pais es|gb|otro`, `-pruebas-oscuro`,
 /// `-pruebas-bloqueo` (arranca con el bloqueo activado) y `-pruebas-fecha <ISO 8601>`.
 @MainActor
 enum Entorno {

@@ -14,6 +14,7 @@ struct ParapetoApp: App {
             RaizView()
                 .environment(sesion)
                 .tint(Tema.Tinte.lumbre)
+                .preferredColorScheme(Entorno.argumentosDePrueba.contains("-pruebas-oscuro") ? .dark : nil)
         }
     }
 }

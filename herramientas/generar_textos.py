@@ -342,7 +342,7 @@ TEXTOS = {
         "Parapeto is not affiliated with or endorsed by these organisations. The text is our own; the "
         "guides cited belong to their authors.",
     ),
-    "fuentes.licencia": ("Licencia: %1$@. Consultada el %2$@.", "Licence: %1$@. Consulted on %2$@."),
+    "fuentes.licencia": ("Consultada el %@.", "Consulted on %@."),
     "recordatorio.cuerpo": ("Tienes una revisión pendiente.", "You have a review pending."),
 
     # P9 · Bloqueo, borrado y estados de datos (DISENO 9)

@@ -88,13 +88,17 @@ struct FilaMedida: View {
         return partes.joined(separator: ". ")
     }
 
+    private var baseEnLinea: some View {
+        HStack(spacing: Tema.Hueco.xs) {
+            Text(Nombres.area(area))
+            Text(verbatim: "·")
+            Text(Nombres.minutos(minutos))
+        }
+    }
+
     private var datosBase: some View {
         ViewThatFits(in: .horizontal) {
-            HStack(spacing: Tema.Hueco.xs) {
-                Text(Nombres.area(area))
-                Text(verbatim: "·")
-                Text(Nombres.minutos(minutos))
-            }
+            baseEnLinea
             VStack(alignment: .leading, spacing: Tema.Hueco.xxs) {
                 Text(Nombres.area(area))
                 Text(Nombres.minutos(minutos))
@@ -125,7 +129,7 @@ struct FilaMedida: View {
         VStack(alignment: .leading, spacing: Tema.Hueco.xxs) {
             ViewThatFits(in: .horizontal) {
                 HStack(spacing: Tema.Hueco.xs) {
-                    datosBase
+                    baseEnLinea
                     Text(verbatim: "·")
                     datosCoste
                 }

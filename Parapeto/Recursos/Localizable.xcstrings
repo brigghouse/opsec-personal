@@ -1809,13 +1809,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Licence: %1$@. Consulted on %2$@."
+            "value" : "Consulted on %@."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Licencia: %1$@. Consultada el %2$@."
+            "value" : "Consultada el %@."
           }
         }
       }
