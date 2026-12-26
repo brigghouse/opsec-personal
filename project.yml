@@ -51,6 +51,7 @@ targets:
           UIApplicationSupportsMultipleScenes: false
     settings:
       base:
+        TARGETED_DEVICE_FAMILY: "1"
         PRODUCT_BUNDLE_IDENTIFIER: com.brighouse.parapeto
         PRODUCT_NAME: Parapeto
         SUPPORTS_MACCATALYST: NO
@@ -68,6 +69,7 @@ targets:
       path: ParapetoTests/Info.plist
     settings:
       base:
+        TARGETED_DEVICE_FAMILY: "1"
         PRODUCT_BUNDLE_IDENTIFIER: com.brighouse.parapeto.tests
 
   ParapetoUITests:
@@ -81,6 +83,7 @@ targets:
       path: ParapetoUITests/Info.plist
     settings:
       base:
+        TARGETED_DEVICE_FAMILY: "1"
         PRODUCT_BUNDLE_IDENTIFIER: com.brighouse.parapeto.uitests
         TEST_TARGET_NAME: Parapeto
 
