@@ -1537,13 +1537,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "App icon: based on “castle-turret” by Phosphor Icons, MIT licence."
+            "value" : "App icon: based on “castle-turret” by Phosphor Icons, MIT licence, © 2023 Phosphor Icons."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Icono de la app: a partir de «castle-turret», de Phosphor Icons, licencia MIT."
+            "value" : "Icono de la app: a partir de «castle-turret», de Phosphor Icons, licencia MIT, © 2023 Phosphor Icons."
           }
         }
       }

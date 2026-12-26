@@ -395,7 +395,7 @@ TEXTOS = {
     "modo.tamano": ("%1$lld fases, %2$lld tareas", "%1$lld phases, %2$lld tasks"),
     "ayuda.otros-paises": ("Otros países", "Other countries"),
     "borrado.pregunta": ("¿Borrar todo?", "Erase everything?"),
-    "fuentes.icono": ("Icono de la app: a partir de «castle-turret», de Phosphor Icons, licencia MIT.", "App icon: based on “castle-turret” by Phosphor Icons, MIT licence."),
+    "fuentes.icono": ("Icono de la app: a partir de «castle-turret», de Phosphor Icons, licencia MIT, © 2023 Phosphor Icons.", "App icon: based on “castle-turret” by Phosphor Icons, MIT licence, © 2023 Phosphor Icons."),
 }
 
 # Claves que el código forma con un valor: prefijo → sufijos que deben existir.
