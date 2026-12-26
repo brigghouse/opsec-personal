@@ -1,209 +1,173 @@
 import SwiftUI
 import Nucleo
 
-/// P2 · Cuestionario: una pregunta por pantalla y, al final, «¿Qué usas?». Las respuestas
-/// se guardan según se marcan: se puede salir y volver.
+/// P2 · Preguntas: cuatro pantallas (cinco si preocupa alguien cercano). Las respuestas se
+/// guardan según se marcan: se puede salir y volver. Lo que se salta toma su valor por defecto.
 struct CuestionarioView: View {
     @Environment(Sesion.self) private var sesion
-    @Environment(\.accessibilityReduceMotion) private var reducir
-    @State private var paso = 0
+    @State private var camino: [Int] = []
     @State private var colocado = false
-    @State private var haciaAtras = false
+
+    private static let grupos = [
+        ["activos"], ["adversarios"], ["acceso"], ["consecuencia", "probabilidad"], ["esfuerzo", "contexto"]
+    ]
+
+    private func calcularPaginas(_ cuestionario: Cuestionario) -> [[Pregunta]] {
+        let preguntas = FlujoCuestionario.preguntas(cuestionario, respuestas: sesion.estado.respuestas)
+        return Self.grupos
+            .map { grupo in preguntas.filter { grupo.contains($0.id) } }
+            .filter { !$0.isEmpty }
+    }
 
     var body: some View {
         if let cuestionario = sesion.catalogo?.cuestionario {
-            let preguntas = FlujoCuestionario.preguntas(cuestionario, respuestas: sesion.estado.respuestas)
-            let actual = min(paso, preguntas.count)
-            pantalla(cuestionario: cuestionario, preguntas: preguntas, paso: actual)
-                .onAppear {
-                    guard !colocado else { return }
-                    colocado = true
-                    if sesion.respuestasCompletas {
-                        paso = 0
-                    } else {
-                        paso = FlujoCuestionario.primeraSinResponder(cuestionario, respuestas: sesion.estado.respuestas)
-                            ?? preguntas.count
+            let paginas = calcularPaginas(cuestionario)
+            NavigationStack(path: $camino) {
+                pagina(0, de: paginas, cuestionario: cuestionario)
+                    .toolbar {
+                        ToolbarItem(placement: .topBarLeading) {
+                            Button(T("comun.cerrar"), systemImage: "xmark") {
+                                sesion.cerrarFlujo()
+                            }
+                            .accessibilityIdentifier("cuestionario.cerrar")
+                        }
                     }
-                }
+                    .navigationDestination(for: Int.self) { indice in
+                        pagina(indice, de: paginas, cuestionario: cuestionario)
+                    }
+            }
+            .onAppear { retomar(paginas) }
         } else {
             ErrorCatalogoView()
         }
     }
 
-    private func mover(a nuevo: Int) {
-        haciaAtras = nuevo < paso
-        withAnimation(Tema.Gesto.si(reducir, Tema.Gesto.aparecer)) {
-            paso = nuevo
-        }
-    }
-
-    private var transicion: AnyTransition {
-        if reducir { return .opacity }
-        return .asymmetric(
-            insertion: .move(edge: haciaAtras ? .leading : .trailing).combined(with: .opacity),
-            removal: .move(edge: haciaAtras ? .trailing : .leading).combined(with: .opacity)
-        )
+    /// La primera vez, por la primera pantalla sin responder. Al cambiar respuestas, desde el principio.
+    private func retomar(_ paginas: [[Pregunta]]) {
+        guard !colocado else { return }
+        colocado = true
+        guard !sesion.respuestasCompletas else { return }
+        let elegidas = sesion.estado.respuestas?.elegidas ?? [:]
+        let primera = paginas.firstIndex { $0.contains { elegidas[$0.id] == nil } } ?? paginas.count - 1
+        if primera > 0 { camino = Array(1...primera) }
     }
 
     @ViewBuilder
-    private func pantalla(cuestionario: Cuestionario, preguntas: [Pregunta], paso: Int) -> some View {
-        let enUso = paso >= preguntas.count
-        let pregunta: Pregunta? = enUso ? nil : preguntas[paso]
-        let cumple = pregunta.map { FlujoCuestionario.cumpleMinimo($0, respuestas: sesion.estado.respuestas) } ?? true
-
-        PantallaConPie {
-            HStack {
-                if paso == 0 {
-                    BotonTexto(T("comun.cerrar"), simbolo: "xmark") {
-                        sesion.cerrarFlujo()
-                    }
-                    .accessibilityIdentifier("cuestionario.cerrar")
-                } else {
-                    BotonTexto(T("comun.atras"), simbolo: "chevron.left") {
-                        mover(a: paso - 1)
-                    }
-                    .accessibilityIdentifier("cuestionario.atras")
-                }
-                Spacer()
-                BotonTexto(T("comun.saltar")) {
-                    if let pregunta {
-                        sesion.saltar(pregunta)
-                        mover(a: paso + 1)
-                    } else {
-                        sesion.vaciarUso()
+    private func pagina(_ indice: Int, de paginas: [[Pregunta]], cuestionario: Cuestionario) -> some View {
+        if paginas.indices.contains(indice) {
+            let preguntas = paginas[indice]
+            let ultima = indice == paginas.count - 1
+            let respondida = preguntas.contains {
+                !FlujoCuestionario.elegidas($0, respuestas: sesion.estado.respuestas).isEmpty
+            }
+            List {
+                ForEach(preguntas) { seccion($0) }
+                if ultima { seccionUso(cuestionario) }
+            }
+            .listStyle(.insetGrouped)
+            .navigationBarTitleDisplayMode(.inline)
+            .pieFijo {
+                BotonPrincipal(ultima ? T("cuestionario.crear") : (respondida ? T("comun.siguiente") : T("comun.saltar"))) {
+                    preguntas.forEach { sesion.darPorVista($0) }
+                    if ultima {
                         sesion.terminarCuestionario()
+                    } else {
+                        camino.append(indice + 1)
                     }
                 }
-                .accessibilityIdentifier("cuestionario.saltar")
-            }
-            .frame(minHeight: Tema.Forma.tactilMinimo)
-
-            if let pregunta {
-                HStack(spacing: Tema.Hueco.s) {
-                    Hilada(total: preguntas.count, hechas: paso, porHilada: max(1, preguntas.count), alto: 10, actual: paso)
-                    Text(T("plan.progreso", paso + 1, preguntas.count))
-                        .font(Tema.Letra.dato)
-                        .foregroundStyle(Tema.Tinte.tinta3)
-                        .fixedSize()
-                }
-                .padding(.top, Tema.Hueco.xs)
-                .accessibilityElement(children: .ignore)
-                .accessibilityLabel(T("cuestionario.progreso.a11y", paso + 1, preguntas.count))
-
-                cuerpoPregunta(pregunta)
-                    .id(pregunta.id)
-                    .transition(transicion)
-            } else {
-                cuerpoUso(cuestionario)
-                    .id("usa")
-                    .transition(transicion)
-            }
-        } pie: {
-            BotonPrincipal(enUso ? T("cuestionario.ver-perfil") : T("comun.siguiente")) {
-                if let pregunta {
-                    sesion.darPorVista(pregunta)
-                    mover(a: paso + 1)
-                } else {
-                    sesion.terminarCuestionario()
-                }
-            }
-            .disabled(!cumple)
-            .accessibilityIdentifier("cuestionario.siguiente")
-            if !cumple {
-                Text(T("cuestionario.minimo"))
-                    .font(Tema.Letra.pie)
-                    .foregroundStyle(Tema.Tinte.tinta3)
+                .accessibilityIdentifier("cuestionario.siguiente")
             }
         }
     }
 
-    private func indicacion(_ pregunta: Pregunta) -> String {
-        switch pregunta.tipo {
-        case .unica:
-            return T("cuestionario.elige.una")
-        case .multiple:
-            if let maximo = pregunta.maximo {
-                return maximo == 4 ? T("cuestionario.elige.hasta-cuatro") : T("cuestionario.elige.hasta", maximo)
-            }
-            return T("cuestionario.elige.varias")
-        }
+    // MARK: Preguntas
+
+    private func indicacion(_ pregunta: Pregunta) -> String? {
+        guard pregunta.tipo == .multiple else { return nil }
+        guard let maximo = pregunta.maximo else { return T("cuestionario.elige.varias") }
+        return T("cuestionario.elige.hasta", maximo)
     }
 
-    @ViewBuilder
-    private func cuerpoPregunta(_ pregunta: Pregunta) -> some View {
-        let titulo = sesion.texto(pregunta.titulo)
-        let elegidas = FlujoCuestionario.elegidas(pregunta, respuestas: sesion.estado.respuestas)
-        let lleno = FlujoCuestionario.maximoAlcanzado(pregunta, respuestas: sesion.estado.respuestas)
-        let tipoA11y = pregunta.tipo == .unica ? T("cuestionario.unica.a11y") : T("cuestionario.varias.a11y")
-        let etiqueta: String = titulo + " " + tipoA11y
-
-        VStack(alignment: .leading, spacing: 0) {
+    private func cabecera(_ titulo: String, _ indicacion: String?, id: String) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
             Text(titulo)
-                .font(titulo.count > 48 ? Tema.Letra.titulo : Tema.Letra.titular)
-                .foregroundStyle(Tema.Tinte.tinta)
-                .sinTruncar()
-                .padding(.top, Tema.Hueco.l)
-                .accessibilityLabel(etiqueta)
+                .font(.title2.bold())
+                .foregroundStyle(Color.primary)
                 .accessibilityAddTraits(.isHeader)
-                .accessibilityIdentifier("cuestionario.pregunta.\(pregunta.id)")
-            Text(indicacion(pregunta))
-                .font(Tema.Letra.nota)
-                .foregroundStyle(Tema.Tinte.tinta2)
-                .sinTruncar()
-                .padding(.top, Tema.Hueco.xs)
-
-            VStack(spacing: Tema.Hueco.junta) {
-                ForEach(Array(pregunta.opciones.enumerated()), id: \.element.id) { indice, opcion in
-                    let marcada = elegidas.contains(opcion.id)
-                    OpcionCuestionario(
-                        texto: sesion.texto(opcion.texto),
-                        multiple: pregunta.tipo == .multiple,
-                        seleccionada: marcada,
-                        atenuada: lleno && !marcada && !opcion.excluyente,
-                        volteada: indice % 2 == 1
-                    ) {
-                        sesion.alternar(opcion.id, en: pregunta)
-                    }
-                    .padding(.top, opcion.excluyente ? Tema.Hueco.junta : 0)
-                    .accessibilityIdentifier("cuestionario.opcion.\(opcion.id)")
-                }
+                .accessibilityIdentifier("cuestionario.pregunta.\(id)")
+            if let indicacion {
+                Text(indicacion)
+                    .font(.subheadline)
+                    .foregroundStyle(Color.secondary)
             }
-            .padding(.top, Tema.Hueco.margen)
+        }
+        .textCase(nil)
+        .padding(.bottom, 6)
+        .listRowInsets(EdgeInsets(top: 12, leading: 4, bottom: 6, trailing: 4))
+    }
+
+    private func seccion(_ pregunta: Pregunta) -> some View {
+        let respuestas = sesion.estado.respuestas
+        let marcadas = FlujoCuestionario.elegidas(pregunta, respuestas: respuestas)
+        // El esfuerzo tiene un valor razonable: se enseña ya marcado.
+        let elegidas = marcadas.isEmpty && pregunta.id == Cuestionario.Id.esfuerzo ? pregunta.porDefecto : marcadas
+        let lleno = FlujoCuestionario.maximoAlcanzado(pregunta, respuestas: respuestas)
+
+        return Section {
+            ForEach(pregunta.opciones) { opcion in
+                let elegida = elegidas.contains(opcion.id)
+                FilaOpcion(
+                    texto: sesion.texto(opcion.texto),
+                    elegida: elegida,
+                    disponible: elegida || !lleno || opcion.excluyente
+                ) {
+                    sesion.alternar(opcion.id, en: pregunta)
+                }
+                .accessibilityIdentifier("cuestionario.opcion.\(opcion.id)")
+            }
+        } header: {
+            cabecera(sesion.texto(pregunta.titulo), indicacion(pregunta), id: pregunta.id)
         }
     }
 
-    @ViewBuilder
-    private func cuerpoUso(_ cuestionario: Cuestionario) -> some View {
+    private func seccionUso(_ cuestionario: Cuestionario) -> some View {
         let usadas = sesion.estado.respuestas?.usa ?? []
-
-        VStack(alignment: .leading, spacing: 0) {
-            Text(T("cuestionario.uso.titulo"))
-                .font(Tema.Letra.titular)
-                .foregroundStyle(Tema.Tinte.tinta)
-                .sinTruncar()
-                .padding(.top, Tema.Hueco.l)
-                .accessibilityAddTraits(.isHeader)
-                .accessibilityIdentifier("cuestionario.pregunta.usa")
-            Text(T("cuestionario.uso.texto"))
-                .font(Tema.Letra.nota)
-                .foregroundStyle(Tema.Tinte.tinta2)
-                .sinTruncar()
-                .padding(.top, Tema.Hueco.xs)
-
-            VStack(spacing: Tema.Hueco.junta) {
-                ForEach(Array(cuestionario.usa.enumerated()), id: \.element.id) { indice, opcion in
-                    OpcionCuestionario(
-                        texto: sesion.texto(opcion.texto),
-                        multiple: true,
-                        seleccionada: usadas.contains(opcion.id),
-                        volteada: indice % 2 == 1
-                    ) {
-                        sesion.alternarUso(opcion.id)
-                    }
-                    .accessibilityIdentifier("cuestionario.uso.\(opcion.id)")
+        return Section {
+            ForEach(cuestionario.usa) { opcion in
+                FilaOpcion(texto: sesion.texto(opcion.texto), elegida: usadas.contains(opcion.id)) {
+                    sesion.alternarUso(opcion.id)
                 }
+                .accessibilityIdentifier("cuestionario.uso.\(opcion.id)")
             }
-            .padding(.top, Tema.Hueco.margen)
+        } header: {
+            cabecera(T("cuestionario.uso.titulo"), T("cuestionario.uso.texto"), id: "usa")
         }
+    }
+}
+
+/// Una opción, con la marca de selección de las listas del sistema.
+private struct FilaOpcion: View {
+    let texto: String
+    let elegida: Bool
+    var disponible = true
+    let accion: () -> Void
+
+    var body: some View {
+        Button(action: accion) {
+            HStack(spacing: 12) {
+                Text(texto)
+                    .foregroundStyle(disponible ? Color.primary : Color.secondary)
+                    .multilineTextAlignment(.leading)
+                Spacer(minLength: 0)
+                Image(systemName: "checkmark")
+                    .fontWeight(.semibold)
+                    .foregroundStyle(Color.marca)
+                    .opacity(elegida ? 1 : 0)
+                    .accessibilityHidden(true)
+            }
+            .contentShape(Rectangle())
+        }
+        .disabled(!disponible)
+        .accessibilityAddTraits(elegida ? .isSelected : [])
     }
 }

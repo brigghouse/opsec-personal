@@ -1,305 +1,240 @@
 import SwiftUI
 import Nucleo
 
-/// Un tramo con las medidas que pasan el filtro.
-private struct TramoVisible: Identifiable {
-    let tramo: Tramo
-    let lista: [MedidaPlan]
-
-    var id: String { tramo.rawValue }
-}
-
-/// P4 · Plan: el nivel, el muro de progreso, los modos activos, el filtro y los tramos.
+/// P4 · Plan: lo hecho por áreas y las tareas en orden. Los anillos filtran por área.
 struct PlanView: View {
     @Environment(Sesion.self) private var sesion
-    @Environment(\.accessibilityReduceMotion) private var reducir
+    @Environment(\.dynamicTypeSize) private var tipo
     @State private var filtro: Area?
-    @State private var abiertos: Set<Tramo> = []
+    @State private var desplegados: Set<Tramo> = []
 
-    private static let plegables: Set<Tramo> = [.masAdelante, .hechas, .descartadas]
+    /// Los que se leen enteros en esta pantalla, en orden. El resto va en su propia lista.
+    private static let enPantalla: [Tramo] = [.empieza, .tocaRevisar, .despues, .conCuidado]
+    private static let aparte: [Tramo] = [.masAdelante, .hechas, .descartadas]
+    /// Tareas que se ven de un tramo largo antes de «Mostrar más».
+    private static let visibles = 5
 
     var body: some View {
-        ScrollView {
-            LazyVStack(alignment: .leading, spacing: 0) {
-                if let catalogo = sesion.catalogo, let plan = sesion.plan, let perfil = sesion.perfil {
-                    cabecera(plan: plan, perfil: perfil)
-                        .padding(.horizontal, Tema.Hueco.margen)
-                    if sesion.falloGuardado {
-                        Aviso(simbolo: "exclamationmark.circle", texto: T("plan.fallo-guardar"), clase: .error)
-                            .padding(.top, Tema.Hueco.m)
-                            .padding(.horizontal, Tema.Hueco.margen)
-                    }
-                    modosActivos(catalogo)
-                        .padding(.horizontal, Tema.Hueco.margen)
-                    if todoHecho(plan) {
-                        logro
-                            .padding(.horizontal, Tema.Hueco.margen)
-                    }
-                    FiltroArea(seleccion: $filtro, areas: Area.allCases)
-                        .padding(.top, Tema.Hueco.margen)
-                    tramos(plan)
-                        .padding(.horizontal, Tema.Hueco.margen)
-                } else if sesion.catalogo == nil {
-                    ErrorCatalogoView()
-                } else {
-                    vacio
-                        .padding(.horizontal, Tema.Hueco.margen)
-                }
+        Group {
+            if let catalogo = sesion.catalogo, let plan = sesion.plan, let perfil = sesion.perfil {
+                lista(plan: plan, perfil: perfil, catalogo: catalogo)
+            } else if sesion.catalogo == nil {
+                ErrorCatalogoView()
+            } else {
+                vacio
             }
-            .padding(.bottom, Tema.Hueco.l)
         }
-        .background(Tema.Tinte.suelo)
         .navigationTitle(T("pestana.plan"))
         .navigationBarTitleDisplayMode(.large)
     }
 
-    private func todoHecho(_ plan: Plan) -> Bool {
-        plan.empieza.isEmpty && plan.despues.isEmpty && plan.conCuidado.isEmpty
-            && plan.tocaRevisar.isEmpty && !plan.hechas.isEmpty
+    private func lista(plan: Plan, perfil: Perfil, catalogo: Catalogo) -> some View {
+        List {
+            if sesion.falloGuardado {
+                Section {
+                    Label(T("plan.fallo-guardar"), systemImage: "exclamationmark.circle")
+                        .foregroundStyle(.red)
+                }
+            }
+            resumen(plan: plan, perfil: perfil)
+            modosActivos(catalogo)
+            if todoHecho(plan) {
+                logro
+            }
+            tramos(plan)
+            aparte(plan)
+        }
+        .listStyle(.insetGrouped)
     }
 
-    // MARK: Cabecera
+    private func medidas(_ plan: Plan, en tramo: Tramo) -> [MedidaPlan] {
+        plan.medidas(en: tramo).filter { filtro == nil || $0.medida.area == filtro }
+    }
 
-    @ViewBuilder
-    private func cabecera(plan: Plan, perfil: Perfil) -> some View {
-        let progreso = T("plan.progreso.a11y", plan.hechasCuenta, plan.totalCuenta)
+    // MARK: Resumen
 
-        VStack(alignment: .leading, spacing: 0) {
+    private func resumen(plan: Plan, perfil: Perfil) -> some View {
+        let cuenta = filtro.map { plan.cuenta(en: $0) } ?? (hechas: plan.hechasCuenta, total: plan.totalCuenta)
+        let detalle = filtro.map { T("plan.hechas-en", Nombres.area($0)) } ?? T("plan.hechas")
+
+        return Section {
+            VStack(alignment: .leading, spacing: 16) {
+                VStack(alignment: .leading, spacing: 0) {
+                    Text(T("plan.progreso", cuenta.hechas, cuenta.total))
+                        .font(.title2.bold())
+                        .monospacedDigit()
+                        .contentTransition(.numericText())
+                    Text(detalle)
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                }
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel(T("plan.progreso", cuenta.hechas, cuenta.total) + " " + detalle)
+                .accessibilityIdentifier("plan.progreso")
+                anillos(plan)
+            }
+            .padding(.vertical, 6)
+
             NavigationLink(value: Ruta.perfil) {
-                HStack(spacing: Tema.Hueco.s) {
-                    NivelMuro(nivel: perfil.riesgo, alto: 8)
-                    Text(Nombres.nivel(perfil.riesgo))
-                        .font(Tema.Letra.subtitulo)
-                        .foregroundStyle(Tema.Tinte.tinta)
-                    Image(systemName: "chevron.right")
-                        .font(Tema.Letra.nota)
-                        .foregroundStyle(Tema.Tinte.tinta3)
-                        .accessibilityHidden(true)
-                    Spacer(minLength: 0)
-                }
-                .frame(minHeight: Tema.Forma.tactilMinimo)
-                .contentShape(Rectangle())
+                LabeledContent(T("perfil.titulo"), value: Nombres.nivel(perfil.riesgo))
             }
-            .buttonStyle(EstiloFila())
-            .accessibilityHint(T("plan.nivel.a11y"))
             .accessibilityIdentifier("plan.nivel")
-
-            VStack(alignment: .leading, spacing: Tema.Hueco.xs) {
-                Hilada(total: plan.totalCuenta, hechas: plan.hechasCuenta)
-                    .animation(Tema.Gesto.si(reducir, Tema.Gesto.asentar), value: plan.hechasCuenta)
-                HStack(alignment: .firstTextBaseline, spacing: Tema.Hueco.junta) {
-                    Text(T("plan.progreso", plan.hechasCuenta, plan.totalCuenta))
-                        .font(Tema.Letra.numero)
-                        .foregroundStyle(Tema.Tinte.tinta)
-                    Text(T("plan.hechas"))
-                        .font(Tema.Letra.nota)
-                        .foregroundStyle(Tema.Tinte.tinta2)
-                }
-            }
-            .padding(.top, Tema.Hueco.s)
-            .accessibilityElement(children: .ignore)
-            .accessibilityLabel(progreso)
-            .accessibilityIdentifier("plan.hilada")
         }
     }
 
-    // MARK: Modos activos
+    private func anillos(_ plan: Plan) -> some View {
+        let areas = Area.allCases.filter { plan.cuenta(en: $0).total > 0 }
+        let columnas = Array(repeating: GridItem(.flexible(), spacing: 0), count: tipo.isAccessibilitySize ? 3 : 6)
+
+        return LazyVGrid(columns: columnas, spacing: 12) {
+            ForEach(areas, id: \.self) { area in
+                let cuenta = plan.cuenta(en: area)
+                Button {
+                    withAnimation { filtro = filtro == area ? nil : area }
+                } label: {
+                    AnilloArea(area: area, hechas: cuenta.hechas, total: cuenta.total, elegida: filtro == area)
+                        .frame(maxWidth: .infinity, minHeight: 44)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.borderless)
+                .accessibilityLabel(Nombres.area(area))
+                .accessibilityValue(T("plan.progreso.a11y", cuenta.hechas, cuenta.total))
+                .accessibilityHint(T("plan.filtrar.a11y"))
+                .accessibilityAddTraits(filtro == area ? .isSelected : [])
+                .accessibilityIdentifier("plan.filtro.\(area.rawValue)")
+            }
+        }
+    }
+
+    // MARK: Situaciones activas
 
     @ViewBuilder
     private func modosActivos(_ catalogo: Catalogo) -> some View {
         let activos = sesion.estado.modosActivos.compactMap { catalogo.modo($0.modo) }
         if !activos.isEmpty {
-            VStack(spacing: Tema.Hueco.junta) {
-                ForEach(Array(activos.enumerated()), id: \.element.id) { indice, modo in
-                    let progreso = Modos.progreso(de: modo, catalogo: catalogo, estado: sesion.estado)
-                    let detalle = T("modo.progreso", progreso.fase, progreso.fases, progreso.hechos, progreso.total)
+            Section {
+                ForEach(activos) { modo in
                     NavigationLink(value: Ruta.modo(modo.id)) {
-                        HStack(spacing: Tema.Hueco.s) {
-                            Image(systemName: Nombres.simbolo(modo: modo.id))
-                                .font(Tema.Letra.subtitulo)
-                                .foregroundStyle(Tema.Tinte.tinta2)
-                                .frame(width: 28)
-                                .accessibilityHidden(true)
-                            VStack(alignment: .leading, spacing: Tema.Hueco.xxs) {
-                                Text(sesion.texto(modo.titulo))
-                                    .font(Tema.Letra.subtitulo)
-                                    .foregroundStyle(Tema.Tinte.tinta)
-                                    .sinTruncar()
-                                Text(detalle)
-                                    .font(Tema.Letra.dato)
-                                    .foregroundStyle(Tema.Tinte.tinta2)
-                                    .sinTruncar()
-                            }
-                            Spacer(minLength: Tema.Hueco.xs)
-                            Image(systemName: "chevron.right")
-                                .font(Tema.Letra.nota)
-                                .foregroundStyle(Tema.Tinte.tinta3)
-                                .accessibilityHidden(true)
-                        }
-                        .sobrePiedra(Tema.Tinte.lumbreSuave, volteada: indice % 2 == 1)
-                        .contentShape(Piedra(volteada: indice % 2 == 1))
+                        FilaModo(modo: modo, catalogo: catalogo)
                     }
-                    .buttonStyle(EstiloFila())
                     .accessibilityIdentifier("plan.modo.\(modo.id)")
                 }
             }
-            .padding(.top, Tema.Hueco.m)
         }
     }
 
     // MARK: Tramos
 
-    private func marca(_ elemento: MedidaPlan, en tramo: Tramo) -> MarcaClase {
-        switch tramo {
-        case .hechas, .tocaRevisar:
-            return .hecha
-        case .descartadas:
-            return .noAplica
-        default:
-            if case .some(.pospuesta) = elemento.exclusion { return .pospuesta }
-            return elemento.detectada ? .detectada : .pendiente
-        }
-    }
+    @ViewBuilder
+    private func tramos(_ plan: Plan) -> some View {
+        ForEach(Self.enPantalla, id: \.self) { tramo in
+            let lista = medidas(plan, en: tramo)
+            if !lista.isEmpty {
+                let entero = tramo == .empieza || desplegados.contains(tramo) || lista.count <= Self.visibles + 1
+                let minutos = lista.reduce(0) { $0 + $1.medida.minutos }
 
-    private func extras(_ elemento: MedidaPlan, en tramo: Tramo) -> [DatoFila] {
-        var datos: [DatoFila] = []
-        if elemento.detectada, tramo != .hechas, tramo != .descartadas {
-            datos.append(DatoFila(simbolo: "iphone", texto: T("estado.detectada")))
-        }
-        switch tramo {
-        case .conCuidado:
-            datos.append(DatoFila(simbolo: "eye", texto: T("plan.se-nota")))
-        case .tocaRevisar:
-            if let fecha = sesion.situacion(elemento.id)?.fechaCambio {
-                let hace = fecha.formatted(.relative(presentation: .named))
-                datos.append(DatoFila(simbolo: nil, texto: T("plan.hecha-hace", hace)))
+                Section {
+                    if tramo == .conCuidado {
+                        FilaAviso(T("aviso.conCuidado"), simbolo: "eye")
+                            .accessibilityIdentifier("plan.aviso.conCuidado")
+                    }
+                    ForEach(entero ? lista : Array(lista.prefix(Self.visibles))) { elemento in
+                        FilaPlan(elemento: elemento, tramo: tramo)
+                    }
+                    if !entero {
+                        Button(T("plan.mostrar-mas", lista.count - Self.visibles)) {
+                            withAnimation { _ = desplegados.insert(tramo) }
+                        }
+                        .accessibilityIdentifier("plan.mas.\(tramo.rawValue)")
+                    }
+                } header: {
+                    CabeceraSeccion(
+                        titulo: Nombres.tramo(tramo),
+                        dato: tramo == .empieza ? Nombres.minutos(minutos) : "\(lista.count)",
+                        datoAccesible: tramo == .empieza
+                            ? T("medida.minutos.a11y", minutos)
+                            : T("tramo.recuento.a11y", lista.count)
+                    )
+                    .accessibilityIdentifier("plan.tramo.\(tramo.rawValue)")
+                }
+                .headerProminence(.increased)
             }
-        case .masAdelante:
-            if let exclusion = elemento.exclusion {
-                datos.append(DatoFila(simbolo: nil, texto: Nombres.exclusion(exclusion)))
-            }
-        default:
-            break
         }
-        return datos
     }
 
     @ViewBuilder
-    private func tramos(_ plan: Plan) -> some View {
-        let visibles: [TramoVisible] = Tramo.allCases.compactMap { tramo in
-            let lista = plan.medidas(en: tramo).filter { filtro == nil || $0.medida.area == filtro }
-            return lista.isEmpty ? nil : TramoVisible(tramo: tramo, lista: lista)
-        }
-
-        if visibles.isEmpty {
-            Text(T("plan.filtro-vacio"))
-                .font(Tema.Letra.cuerpo)
-                .foregroundStyle(Tema.Tinte.tinta2)
-                .sinTruncar()
-                .padding(.top, Tema.Hueco.l)
-        }
-        ForEach(visibles) { visible in
-            let tramo = visible.tramo
-            let lista = visible.lista
-            let plegable = Self.plegables.contains(tramo)
-            let abierto = !plegable || abiertos.contains(tramo)
-            let alPulsar: (() -> Void)? = plegable ? { alternar(tramo) } : nil
-
-            CabeceraTramo(
-                titulo: Nombres.tramo(tramo),
-                recuento: lista.count,
-                conPunto: tramo == .empieza,
-                abierto: plegable ? abierto : nil,
-                alPulsar: alPulsar
-            )
-            .padding(.top, Tema.Hueco.l)
-            .padding(.bottom, Tema.Hueco.xs)
-            .accessibilityIdentifier("plan.tramo.\(tramo.rawValue)")
-
-            if abierto {
-                if tramo == .conCuidado {
-                    Aviso(simbolo: "eye", texto: T("aviso.conCuidado"))
-                        .padding(.bottom, Tema.Hueco.junta)
-                }
-                ForEach(Array(lista.enumerated()), id: \.element.id) { indice, elemento in
-                    let fila = FilaMedida(
-                        titulo: sesion.texto(elemento.medida.titulo),
-                        marca: marca(elemento, en: tramo),
-                        area: elemento.medida.area,
-                        minutos: elemento.medida.minutos,
-                        coste: elemento.medida.coste,
-                        extras: extras(elemento, en: tramo),
-                        volteada: indice % 2 == 1
-                    )
-                    NavigationLink(value: Ruta.medida(elemento.id)) {
-                        fila
+    private func aparte(_ plan: Plan) -> some View {
+        let conAlgo = Self.aparte.filter { !medidas(plan, en: $0).isEmpty }
+        if !conAlgo.isEmpty {
+            Section {
+                ForEach(conAlgo, id: \.self) { tramo in
+                    NavigationLink(value: Ruta.tareas(tramo, filtro)) {
+                        LabeledContent(Nombres.tramo(tramo), value: "\(medidas(plan, en: tramo).count)")
                     }
-                    .buttonStyle(EstiloFila())
-                    .accessibilityLabel(fila.etiquetaAccesible)
-                    .accessibilityIdentifier("plan.fila.\(elemento.id)")
-                    .padding(.bottom, Tema.Hueco.junta)
+                    .accessibilityIdentifier("plan.tramo.\(tramo.rawValue)")
                 }
-            }
-        }
-    }
-
-    private func alternar(_ tramo: Tramo) {
-        withAnimation(Tema.Gesto.si(reducir, Tema.Gesto.plegar)) {
-            if abiertos.contains(tramo) {
-                abiertos.remove(tramo)
-            } else {
-                abiertos.insert(tramo)
             }
         }
     }
 
     // MARK: Estados
 
-    /// Todo hecho: la marca y una frase. Debajo siguen los tramos plegados.
-    private var logro: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            Abrigo(lado: 96)
-            Text(T("plan.logro.titulo"))
-                .font(Tema.Letra.titulo)
-                .foregroundStyle(Tema.Tinte.tinta)
-                .sinTruncar()
-                .padding(.top, Tema.Hueco.m)
-                .accessibilityAddTraits(.isHeader)
-            Text(T("plan.logro.texto"))
-                .font(Tema.Letra.cuerpo)
-                .foregroundStyle(Tema.Tinte.tinta2)
-                .sinTruncar()
-                .padding(.top, Tema.Hueco.xs)
-            BotonSecundario(T("plan.logro.revisar")) {
-                sesion.empezarCuestionario()
-            }
-            .padding(.top, Tema.Hueco.m)
-            .accessibilityIdentifier("plan.revisar")
-        }
-        .padding(.top, Tema.Hueco.l)
+    private func todoHecho(_ plan: Plan) -> Bool {
+        plan.empieza.isEmpty && plan.despues.isEmpty && plan.conCuidado.isEmpty
+            && plan.tocaRevisar.isEmpty && !plan.hechas.isEmpty
     }
 
-    /// Sin cuestionario, o con el cuestionario a medias.
+    private var logro: some View {
+        Section {
+            VStack(alignment: .leading, spacing: 4) {
+                Text(T("plan.logro.titulo"))
+                    .font(.headline)
+                Text(T("plan.logro.texto"))
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+            }
+            Button(T("plan.logro.revisar")) {
+                sesion.empezarCuestionario()
+            }
+            .accessibilityIdentifier("plan.revisar")
+        }
+    }
+
+    /// Sin preguntas respondidas, o a medias.
     private var vacio: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            Hilada(total: 12, hechas: 0)
-            Text(T("plan.vacio.titulo"))
-                .font(Tema.Letra.titulo)
-                .foregroundStyle(Tema.Tinte.tinta)
-                .sinTruncar()
-                .padding(.top, Tema.Hueco.l)
-                .accessibilityAddTraits(.isHeader)
+        ContentUnavailableView {
+            Label(T("plan.vacio.titulo"), systemImage: "checklist")
+        } description: {
             Text(T("plan.vacio.texto"))
-                .font(Tema.Letra.cuerpo)
-                .foregroundStyle(Tema.Tinte.tinta2)
-                .sinTruncar()
-                .padding(.top, Tema.Hueco.xs)
+        } actions: {
             BotonPrincipal(sesion.cuestionarioEmpezado ? T("plan.vacio.seguir") : T("bienvenida.empezar")) {
                 sesion.empezarCuestionario()
             }
-            .padding(.top, Tema.Hueco.l)
+            .fixedSize()
             .accessibilityIdentifier("plan.empezar")
         }
-        .padding(.top, Tema.Hueco.m)
+    }
+}
+
+/// Un tramo entero en su propia pantalla: «Más adelante», «Hechas» o «No me aplican».
+struct TareasView: View {
+    let tramo: Tramo
+    let area: Area?
+
+    @Environment(Sesion.self) private var sesion
+
+    var body: some View {
+        let lista = (sesion.plan?.medidas(en: tramo) ?? []).filter { area == nil || $0.medida.area == area }
+        List(lista) { elemento in
+            FilaPlan(elemento: elemento, tramo: tramo)
+        }
+        .listStyle(.insetGrouped)
+        .overlay {
+            if lista.isEmpty {
+                ContentUnavailableView(T("tareas.vacio"), systemImage: "checklist")
+            }
+        }
+        .navigationTitle(Nombres.tramo(tramo))
+        .navigationBarTitleDisplayMode(.inline)
     }
 }

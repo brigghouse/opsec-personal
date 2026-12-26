@@ -5,7 +5,6 @@ struct ParapetoApp: App {
     @State private var sesion: Sesion
 
     init() {
-        Tema.aplicarAparienciaUIKit()
         _sesion = State(initialValue: Sesion(Entorno.dependencias()))
     }
 
@@ -13,7 +12,7 @@ struct ParapetoApp: App {
         WindowGroup {
             RaizView()
                 .environment(sesion)
-                .tint(Tema.Tinte.lumbre)
+                .tint(Color.marca)
                 .preferredColorScheme(Entorno.argumentosDePrueba.contains("-pruebas-oscuro") ? .dark : nil)
         }
     }

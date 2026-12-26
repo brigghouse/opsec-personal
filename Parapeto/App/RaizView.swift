@@ -1,11 +1,21 @@
 import SwiftUI
 import Nucleo
 
+/// Las cuatro pestañas.
+enum Pestana: Hashable {
+    case plan
+    case situaciones
+    case ayuda
+    case ajustes
+}
+
 /// Destinos de navegación compartidos por las cuatro pestañas.
 enum Ruta: Hashable {
     case medida(String)
+    case tareas(Tramo, Area?)
     case modo(String)
     case perfil
+    case ayuda(AmbitoRecurso)
     case limites
     case rastro
     case privacidad
@@ -17,13 +27,25 @@ extension View {
         navigationDestination(for: Ruta.self) { ruta in
             switch ruta {
             case .medida(let id): MedidaView(idMedida: id)
+            case .tareas(let tramo, let area): TareasView(tramo: tramo, area: area)
             case .modo(let id): ModoDetalleView(idModo: id)
             case .perfil: PerfilView(enFlujo: false)
+            case .ayuda(let ambito): AyudaAmbitoView(ambito: ambito)
             case .limites: LimitesView()
             case .rastro: RastroView()
             case .privacidad: PrivacidadView()
             case .fuentes: FuentesView()
             }
+        }
+    }
+}
+
+/// «Ayuda» como hoja, con su propia navegación.
+struct HojaAyuda: View {
+    var body: some View {
+        NavigationStack {
+            AyudaView(comoHoja: true)
+                .destinosParapeto()
         }
     }
 }
@@ -37,7 +59,6 @@ struct RaizView: View {
 
     var body: some View {
         contenido
-            .background(Tema.Tinte.suelo)
             .onChange(of: fase) { _, nueva in
                 switch nueva {
                 case .active:
@@ -82,39 +103,35 @@ struct RaizView: View {
 
 /// Las cuatro pestañas tras la bienvenida.
 struct PestanasView: View {
-    @State private var pestana = 0
+    @Environment(Sesion.self) private var sesion
+
+    private func camino(_ pestana: Pestana) -> Binding<[Ruta]> {
+        Binding(
+            get: { sesion.caminos[pestana] ?? [] },
+            set: { sesion.caminos[pestana] = $0 }
+        )
+    }
+
+    private func pila<Raiz: View>(_ pestana: Pestana, @ViewBuilder raiz: () -> Raiz) -> some View {
+        NavigationStack(path: camino(pestana)) {
+            raiz().destinosParapeto()
+        }
+        .tag(pestana)
+    }
 
     var body: some View {
-        TabView(selection: $pestana) {
-            NavigationStack {
-                PlanView()
-                    .destinosParapeto()
-            }
-            .tabItem { Label(T("pestana.plan"), systemImage: "rectangle.stack") }
-            .tag(0)
-
-            NavigationStack {
-                ModosView()
-                    .destinosParapeto()
-            }
-            .tabItem { Label(T("pestana.modos"), systemImage: "signpost.right") }
-            .tag(1)
-
-            NavigationStack {
-                AyudaView(comoHoja: false)
-                    .destinosParapeto()
-            }
-            .tabItem { Label(T("pestana.ayuda"), systemImage: "lifepreserver") }
-            .tag(2)
-
-            NavigationStack {
-                AjustesView()
-                    .destinosParapeto()
-            }
-            .tabItem { Label(T("pestana.ajustes"), systemImage: "gearshape") }
-            .tag(3)
+        @Bindable var sesion = sesion
+        TabView(selection: $sesion.pestana) {
+            pila(.plan) { PlanView() }
+                .tabItem { Label(T("pestana.plan"), systemImage: "checklist") }
+            pila(.situaciones) { ModosView() }
+                .tabItem { Label(T("pestana.modos"), systemImage: "signpost.right") }
+            pila(.ayuda) { AyudaView(comoHoja: false) }
+                .tabItem { Label(T("pestana.ayuda"), systemImage: "phone") }
+            pila(.ajustes) { AjustesView() }
+                .tabItem { Label(T("pestana.ajustes"), systemImage: "gearshape") }
         }
-        .tint(Tema.Tinte.lumbre)
+        .sensoryFeedback(.success, trigger: sesion.completadas)
     }
 }
 
@@ -123,15 +140,13 @@ struct ErrorCatalogoView: View {
     @Environment(Sesion.self) private var sesion
 
     var body: some View {
-        VStack(alignment: .leading, spacing: Tema.Hueco.m) {
-            Aviso(simbolo: "exclamationmark.circle", texto: T("error.catalogo"), clase: .error)
-            BotonSecundario(T("comun.reintentar")) {
+        ContentUnavailableView {
+            Label(T("error.catalogo"), systemImage: "exclamationmark.triangle")
+        } actions: {
+            Button(T("comun.reintentar")) {
                 sesion.reintentarCatalogo()
             }
             .accessibilityIdentifier("error.reintentar")
         }
-        .padding(Tema.Hueco.margen)
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
-        .background(Tema.Tinte.suelo)
     }
 }

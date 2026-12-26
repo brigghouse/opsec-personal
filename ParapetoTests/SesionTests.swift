@@ -67,7 +67,7 @@ final class SesionTests: XCTestCase {
     func testActivarYTerminarModo() throws {
         let banco = BancoDePruebas(perfil: "A")
         let modo = try XCTUnwrap(banco.primerModo)
-        banco.sesion.activar(modo: modo, fechaEvento: nil)
+        banco.sesion.activar(modo: modo)
         XCTAssertEqual(banco.modosActivos, [modo])
         banco.sesion.terminar(modo: modo)
         XCTAssertEqual(banco.modosActivos, [])
@@ -247,6 +247,24 @@ final class SesionTests: XCTestCase {
         XCTAssertTrue(banco.sesion.borrarTodo())
         XCTAssertFalse(banco.hayPlan)
         XCTAssertFalse(banco.bienvenidaVista)
+    }
+
+    /// Los pasos tachados viven en memoria y se van al marcar la medida o al borrar.
+    func testPasosTachados() throws {
+        let banco = BancoDePruebas(perfil: "A")
+        let primera = try XCTUnwrap(banco.ids(en: "empieza").first)
+        banco.sesion.alternarPaso(0, de: primera)
+        banco.sesion.alternarPaso(1, de: primera)
+        banco.sesion.alternarPaso(0, de: primera)
+        XCTAssertEqual(banco.sesion.pasosVistos[primera], [1])
+        banco.marcarHecha(primera)
+        XCTAssertNil(banco.sesion.pasosVistos[primera])
+
+        banco.sesion.alternarPaso(0, de: primera)
+        banco.sesion.caminos[.plan] = [.medida(primera)]
+        XCTAssertTrue(banco.sesion.borrarTodo())
+        XCTAssertTrue(banco.sesion.pasosVistos.isEmpty)
+        XCTAssertTrue(banco.sesion.caminos.isEmpty, "Tras borrar no queda rastro de por dónde iba")
     }
 
     // MARK: Textos

@@ -52,6 +52,14 @@ final class Sesion {
     private(set) var avisoBorrado = false
     private(set) var permisoRecordatorioDenegado = false
     var flujo: Flujo?
+    /// Dónde está la persona. Vive aquí, y no en las vistas, para volver al mismo paso después
+    /// de ir a los Ajustes del iPhone con el bloqueo activado. Nunca se guarda.
+    var pestana: Pestana = .plan
+    var caminos: [Pestana: [Ruta]] = [:]
+    /// Sube cada vez que se completa algo: dispara la vibración.
+    private(set) var completadas = 0
+    /// Pasos tachados mientras se sigue una medida. Solo en memoria.
+    private(set) var pasosVistos: [String: Set<Int>] = [:]
 
     init(_ dependencias: Dependencias) {
         var inicial = Estado.inicial(pais: Pais.desde(region: dependencias.region))
@@ -197,21 +205,12 @@ final class Sesion {
         }
     }
 
-    /// Deja constancia de que la pregunta se vio aunque quede vacía («Siguiente» sin marcar nada).
+    /// Deja constancia de que la pregunta se vio. Si queda vacía, valen sus opciones por defecto.
     func darPorVista(_ pregunta: Pregunta) {
         conRespuestas { respuestas in
             if respuestas.elegidas[pregunta.id] == nil {
                 respuestas.elegidas[pregunta.id] = []
             }
-        }
-    }
-
-    /// «Saltar»: la pregunta queda sin respuesta y valen sus opciones por defecto.
-    func saltar(_ pregunta: Pregunta) {
-        guard let cuestionario = catalogo?.cuestionario else { return }
-        conRespuestas { respuestas in
-            respuestas.elegidas[pregunta.id] = []
-            FlujoCuestionario.limpiar(&respuestas, cuestionario: cuestionario)
         }
     }
 
@@ -223,10 +222,6 @@ final class Sesion {
                 respuestas.usa.append(idOpcion)
             }
         }
-    }
-
-    func vaciarUso() {
-        conRespuestas { $0.usa = [] }
     }
 
     func terminarCuestionario() {
@@ -242,25 +237,28 @@ final class Sesion {
 
     func marcar(_ idMedida: String, _ situacion: Situacion, dias: Int? = nil) {
         let fecha = dependencias.reloj()
+        if situacion != .pospuesta { pasosVistos[idMedida] = nil }
+        if situacion == .hecha { completadas += 1 }
         cambiar { $0.marcar(idMedida, situacion, ahora: fecha, dias: dias) }
     }
 
+    func alternarPaso(_ indice: Int, de idMedida: String) {
+        pasosVistos[idMedida, default: []].formSymmetricDifference([indice])
+    }
+
     func alternarPropio(_ id: String) {
+        if !estado.propios.contains(id) { completadas += 1 }
         cambiar { $0.alternarPropio(id) }
     }
 
-    func activar(modo idModo: String, fechaEvento: Date?) {
+    func activar(modo idModo: String) {
         let fecha = dependencias.reloj()
-        cambiar { $0.activar(modo: idModo, ahora: fecha, fechaEvento: fechaEvento) }
+        cambiar { $0.activar(modo: idModo, ahora: fecha) }
     }
 
     func terminar(modo idModo: String) {
         let fecha = dependencias.reloj()
         cambiar { $0.terminar(modo: idModo, ahora: fecha) }
-    }
-
-    func fijarFechaEvento(_ fecha: Date?, modo idModo: String) {
-        cambiar { $0.fijarFechaEvento(fecha, modo: idModo) }
     }
 
     func darAvisoRupturaPorVisto() {
@@ -392,6 +390,9 @@ final class Sesion {
         falloGuardado = false
         permisoRecordatorioDenegado = false
         flujo = nil
+        pestana = .plan
+        caminos = [:]
+        pasosVistos = [:]
         avisoBorrado = true
         recalcular()
         return true

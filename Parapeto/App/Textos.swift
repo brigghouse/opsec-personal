@@ -27,17 +27,17 @@ enum Nombres {
         switch area {
         case .iphone: return "iphone"
         case .cuentas: return "key"
-        case .comunicaciones: return "bubble.left.and.bubble.right"
+        case .comunicaciones: return "bubble.left"
         case .redes: return "person.2"
-        case .viajes: return "suitcase"
+        case .viajes: return "airplane"
         case .huella: return "magnifyingglass"
         }
     }
 
     static func simbolo(modo id: String) -> String {
         switch id {
-        case "frontera": return "arrow.left.arrow.right"
-        case "manifestacion": return "person.3"
+        case "frontera": return "globe"
+        case "manifestacion": return "megaphone"
         case "viaje-trabajo": return "briefcase"
         case "ruptura": return "arrow.triangle.branch"
         case "doxxing": return "at"
@@ -71,6 +71,14 @@ enum Nombres {
 
     static func minutos(_ minutos: Int) -> String {
         T("medida.minutos", minutos)
+    }
+
+    /// «10 min, cambia un hábito, detectado»: datos de una fila en una sola línea.
+    static func enLinea(_ partes: [String]) -> String {
+        partes.enumerated().map { indice, parte -> String in
+            indice == 0 ? parte : String(parte.prefix(1)).lowercased() + String(parte.dropFirst())
+        }
+        .joined(separator: ", ")
     }
 
     /// «25 dic» / «25 Dec».

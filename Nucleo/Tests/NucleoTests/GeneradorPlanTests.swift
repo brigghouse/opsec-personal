@@ -51,6 +51,20 @@ final class GeneradorPlanTests: XCTestCase {
         XCTAssertEqual(ids(generar(perfil(), medidas).empieza), ["a.mucho", "a.medio", "a.poco"])
     }
 
+    /// Lo que cuenta un área sigue las reglas del total: ni descartadas ni las que piden otro iOS.
+    func testCuentaPorArea() {
+        let medidas = [medida("a.uno"), medida("a.dos"), medida("a.tres"), medida("a.futura", iosMin: "99.0")]
+        let plan = generar(perfil(), medidas, estado: [
+            "a.uno": EstadoMedida(situacion: .hecha, fechaCambio: instante),
+            "a.dos": EstadoMedida(situacion: .noAplica, fechaCambio: instante)
+        ])
+        let areas = Area.allCases.map { plan.cuenta(en: $0) }
+        XCTAssertEqual(areas.map(\.hechas).reduce(0, +), plan.hechasCuenta)
+        XCTAssertEqual(areas.map(\.total).reduce(0, +), plan.totalCuenta)
+        XCTAssertEqual(plan.cuenta(en: medidas[0].area).hechas, 1)
+        XCTAssertEqual(plan.cuenta(en: medidas[0].area).total, 2)
+    }
+
     // MARK: Tramos
 
     func testNoAplicablesNoAparecen() {

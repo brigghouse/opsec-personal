@@ -60,6 +60,18 @@ final class CapturasUITests: XCTestCase {
         buscado.tap()
     }
 
+    /// Una tarea del plan, desplegando los tramos largos si hace falta.
+    private func abrirTarea(_ app: XCUIApplication, _ id: String) {
+        let fila = elemento(app, "plan.fila.\(id)")
+        for _ in 0..<14 {
+            if fila.exists, fila.isHittable { break }
+            let mas = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'plan.mas.'")).firstMatch
+            if mas.exists, mas.isHittable { mas.tap() } else { app.swipeUp() }
+        }
+        XCTAssertTrue(fila.exists, "No aparece «\(id)»")
+        fila.tap()
+    }
+
     private func pestana(_ app: XCUIApplication, _ numero: Int) {
         let boton = app.tabBars.buttons.element(boundBy: numero)
         XCTAssertTrue(boton.waitForExistence(timeout: 30))
@@ -92,9 +104,9 @@ final class CapturasUITests: XCTestCase {
 
     func testCapturasMedidas() {
         let app = lanzar("B")
-        XCTAssertTrue(elemento(app, "plan.hilada").waitForExistence(timeout: 30))
+        XCTAssertTrue(elemento(app, "plan.progreso").waitForExistence(timeout: 30))
         for medida in ["iphone.revisar-compartido", "huella.evidencias", "iphone.codigo"] {
-            abrir(app, "plan.fila.\(medida)")
+            abrirTarea(app, medida)
             XCTAssertTrue(elemento(app, "medida.titulo").waitForExistence(timeout: 10))
             recorrer(app, medida, pantallas: 3)
             volver(app)
@@ -103,14 +115,14 @@ final class CapturasUITests: XCTestCase {
 
     func testCapturasInglesReinoUnido() {
         let app = lanzar("D", idioma: "en", extra: ["-pruebas-pais", "gb"])
-        XCTAssertTrue(elemento(app, "plan.hilada").waitForExistence(timeout: 30))
+        XCTAssertTrue(elemento(app, "plan.progreso").waitForExistence(timeout: 30))
         recorrer(app, "en plan", pantallas: 2)
         pestana(app, 1)
         capturar(app, "en modos")
         pestana(app, 2)
         XCTAssertTrue(app.buttons["Call 999"].waitForExistence(timeout: 10), "En el Reino Unido, el 999 va primero")
-        recorrer(app, "en ayuda", pantallas: 4)
-        abrir(app, "ayuda.web.int.accessnow", desplazar: 6)
+        recorrer(app, "en ayuda", pantallas: 3)
+        abrir(app, "ayuda.web.int.accessnow", desplazar: 12)
         XCTAssertTrue(app.buttons["Open"].waitForExistence(timeout: 10), "No se avisa antes de abrir una web")
         capturar(app, "en salida")
         app.terminate()
@@ -131,6 +143,48 @@ final class CapturasUITests: XCTestCase {
         capturar(ajustes, "en ajustes")
     }
 
+    /// Bienvenida, preguntas con alguien cercano, perfil con su aviso y el mismo paso al volver.
+    func testCapturasPreguntas() {
+        let app = XCUIApplication()
+        app.launchArguments += ["-pruebas-memoria", "-pruebas-autenticador", "ok",
+                                "-AppleLanguages", "(es)", "-AppleLocale", "es_ES"]
+        app.launch()
+        XCTAssertTrue(elemento(app, "bienvenida.siguiente").waitForExistence(timeout: 60))
+        capturar(app, "bienvenida")
+        abrir(app, "bienvenida.siguiente")
+        for (opcion, nombre) in [("ubicacion", "p activos"), ("conocido", "p adversarios"), ("ahora", "p acceso"),
+                                 ("peligro", "p consecuencia"), ("algunos", "p esfuerzo")] {
+            abrir(app, "cuestionario.opcion.\(opcion)", desplazar: 3)
+            capturar(app, nombre)
+            abrir(app, "cuestionario.siguiente")
+        }
+        XCTAssertTrue(elemento(app, "perfil.nivel").waitForExistence(timeout: 20))
+        capturar(app, "p perfil")
+        XCTAssertTrue(elemento(app, "perfil.ayuda").exists, "Falta el aviso con la ayuda")
+        abrir(app, "perfil.ver-plan")
+        XCTAssertTrue(elemento(app, "plan.progreso").waitForExistence(timeout: 20))
+        capturar(app, "p plan")
+        elemento(app, "plan.filtro.cuentas").tap()
+        capturar(app, "p plan cuentas")
+    }
+
+    /// Pasos tachados y tarea hecha.
+    func testCapturasPasos() {
+        let app = lanzar("A")
+        XCTAssertTrue(elemento(app, "plan.progreso").waitForExistence(timeout: 30))
+        app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'plan.fila.' AND NOT identifier ENDSWITH '.marca'"))
+            .firstMatch.tap()
+        abrir(app, "medida.paso.1", desplazar: 3)
+        abrir(app, "medida.paso.2", desplazar: 3)
+        capturar(app, "pasos")
+        abrir(app, "medida.hecha")
+        XCTAssertTrue(elemento(app, "medida.estado").waitForExistence(timeout: 10))
+        capturar(app, "pasos hecha")
+        volver(app)
+        abrir(app, "plan.tramo.hechas")
+        capturar(app, "hechas")
+    }
+
     // MARK: Ficha de la App Store
 
     /// Solo con `CAPTURAS_TIENDA=1` (flujo `capturas`). Perfil A, el del robo o el descuido: la
@@ -138,9 +192,9 @@ final class CapturasUITests: XCTestCase {
     private func capturasTienda(_ idioma: String) throws {
         try XCTSkipUnless(ProcessInfo.processInfo.environment["CAPTURAS_TIENDA"] == "1", "Solo en el flujo «capturas»")
         let plan = lanzar("A", idioma: idioma)
-        XCTAssertTrue(elemento(plan, "plan.hilada").waitForExistence(timeout: 60))
+        XCTAssertTrue(elemento(plan, "plan.progreso").waitForExistence(timeout: 60))
         capturar(plan, "tienda-\(idioma)-1-plan")
-        plan.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'plan.fila.'")).firstMatch.tap()
+        plan.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'plan.fila.' AND NOT identifier ENDSWITH '.marca'")).firstMatch.tap()
         XCTAssertTrue(elemento(plan, "medida.titulo").waitForExistence(timeout: 20))
         capturar(plan, "tienda-\(idioma)-2-medida")
         pestana(plan, 1)
@@ -157,11 +211,9 @@ final class CapturasUITests: XCTestCase {
         nueva.launchArguments = ["-pruebas-memoria", "-AppleLanguages", "(\(idioma))",
                                  "-AppleLocale", idioma == "es" ? "es_ES" : "en_GB"]
         nueva.launch()
-        for _ in 0..<3 {
-            let siguiente = elemento(nueva, "bienvenida.siguiente")
-            XCTAssertTrue(siguiente.waitForExistence(timeout: 60))
-            siguiente.tap()
-        }
+        let empezar = elemento(nueva, "bienvenida.siguiente")
+        XCTAssertTrue(empezar.waitForExistence(timeout: 60))
+        empezar.tap()
         XCTAssertTrue(elemento(nueva, "cuestionario.opcion.cuentas").waitForExistence(timeout: 20))
         elemento(nueva, "cuestionario.opcion.cuentas").tap()
         capturar(nueva, "tienda-\(idioma)-3-preguntas")
@@ -172,15 +224,15 @@ final class CapturasUITests: XCTestCase {
 
     func testCapturasLetraGrande() {
         let app = lanzar("B", extra: ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
-        XCTAssertTrue(elemento(app, "plan.hilada").waitForExistence(timeout: 30))
+        XCTAssertTrue(elemento(app, "plan.progreso").waitForExistence(timeout: 30))
         recorrer(app, "grande plan", pantallas: 3)
         for (numero, nombre) in [(1, "grande modos"), (2, "grande ayuda"), (3, "grande ajustes")] {
             pestana(app, numero)
             recorrer(app, nombre, pantallas: 3)
         }
         abrir(app, "ajustes.borrar")
-        XCTAssertTrue(elemento(app, "borrado.mantener").waitForExistence(timeout: 10))
-        recorrer(app, "grande borrado", pantallas: 2)
+        XCTAssertTrue(app.alerts.firstMatch.waitForExistence(timeout: 10))
+        capturar(app, "grande borrado")
         app.terminate()
 
         let modo = lanzar("B", extra: ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
@@ -192,7 +244,7 @@ final class CapturasUITests: XCTestCase {
 
     func testCapturasOscuro() {
         let app = lanzar("B", extra: ["-pruebas-oscuro"])
-        XCTAssertTrue(elemento(app, "plan.hilada").waitForExistence(timeout: 30))
+        XCTAssertTrue(elemento(app, "plan.progreso").waitForExistence(timeout: 30))
         XCTAssertLessThan(luminosidad(app), 0.4, "La captura no está en modo oscuro")
         recorrer(app, "oscuro plan", pantallas: 3)
         pestana(app, 1)
@@ -203,7 +255,7 @@ final class CapturasUITests: XCTestCase {
         recorrer(app, "oscuro ayuda", pantallas: 2)
         pestana(app, 3)
         abrir(app, "ajustes.borrar")
-        XCTAssertTrue(elemento(app, "borrado.mantener").waitForExistence(timeout: 10))
+        XCTAssertTrue(app.alerts.firstMatch.waitForExistence(timeout: 10))
         capturar(app, "oscuro borrado")
     }
 
@@ -211,7 +263,7 @@ final class CapturasUITests: XCTestCase {
     /// hoja se ven detrás del bloqueo.
     func testElBloqueoCierraLasHojas() {
         let app = lanzar("B", extra: ["-pruebas-bloqueo", "-pruebas-autenticador", "una-vez"])
-        XCTAssertTrue(elemento(app, "plan.hilada").waitForExistence(timeout: 30), "El primer desbloqueo falla")
+        XCTAssertTrue(elemento(app, "plan.progreso").waitForExistence(timeout: 30), "El primer desbloqueo falla")
         abrir(app, "plan.nivel", desplazar: 2)
         abrir(app, "perfil.ayuda", desplazar: 4)
         XCTAssertTrue(elemento(app, "ayuda.emergencia").waitForExistence(timeout: 10))

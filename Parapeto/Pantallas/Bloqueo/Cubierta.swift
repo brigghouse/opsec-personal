@@ -1,42 +1,31 @@
 import SwiftUI
 import UIKit
 
-/// La marca y el nombre, en el mismo sitio en Bloqueo y en Cubierta: al bloquearse no hay
-/// salto. `bajo` ocupa una zona de alto reservado, esté llena o vacía.
-struct MarcaCentrada<Bajo: View>: View {
-    var conLumbre = true
-    private let bajo: Bajo
-
-    init(conLumbre: Bool = true, @ViewBuilder bajo: () -> Bajo) {
-        self.conLumbre = conLumbre
-        self.bajo = bajo()
-    }
-
+/// La torre y el nombre, en el mismo sitio en Bloqueo y en Cubierta: al bloquearse no hay
+/// salto. En gris: nada que llame la atención.
+struct MarcaCentrada: View {
     var body: some View {
-        VStack(spacing: 0) {
-            Spacer(minLength: 0)
-            Abrigo(lado: 120, conLumbre: conLumbre)
+        VStack(spacing: 16) {
+            Image("torre")
+                .resizable()
+                .scaledToFit()
+                .frame(height: 64)
+                .foregroundStyle(Color(.tertiaryLabel))
+                .accessibilityHidden(true)
             Text(verbatim: "Parapeto")
-                .font(Tema.Letra.titular)
-                .foregroundStyle(Tema.Tinte.tinta)
-                .padding(.top, Tema.Hueco.margen)
+                .font(.title2.bold())
                 .accessibilityAddTraits(.isHeader)
-            VStack(spacing: Tema.Hueco.s) {
-                bajo
-            }
-            .frame(maxWidth: .infinity, minHeight: 170, alignment: .top)
-            Spacer(minLength: 0)
         }
-        .padding(.horizontal, Tema.Hueco.margen)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(Tema.Tinte.suelo)
+        .background(Color(.systemBackground))
     }
 }
 
 /// Cubierta de privacidad (P10): opaca, sin desenfoque, sin nada del contenido.
 struct CubiertaView: View {
     var body: some View {
-        MarcaCentrada { EmptyView() }
+        MarcaCentrada()
+            .ignoresSafeArea()
             .accessibilityIdentifier("cubierta")
     }
 }
@@ -54,7 +43,7 @@ final class VentanaCubierta {
         let nueva = UIWindow(windowScene: escena)
         nueva.windowLevel = UIWindow.Level(rawValue: UIWindow.Level.alert.rawValue + 1)
         let anfitrion = UIHostingController(rootView: CubiertaView())
-        anfitrion.view.backgroundColor = UIColor(named: "suelo")
+        anfitrion.view.backgroundColor = .systemBackground
         nueva.rootViewController = anfitrion
         nueva.isHidden = false
         ventana = nueva

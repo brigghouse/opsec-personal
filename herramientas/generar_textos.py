@@ -23,16 +23,14 @@ CODIGO = RAIZ / "Parapeto"
 TEXTOS = {
     # Pestañas y comunes (DISENO 12)
     "pestana.plan": ("Plan", "Plan"),
-    "pestana.modos": ("Modos", "Situations"),
+    "pestana.modos": ("Situaciones", "Situations"),
     "pestana.ayuda": ("Ayuda", "Help"),
     "pestana.ajustes": ("Ajustes", "Settings"),
     "comun.cancelar": ("Cancelar", "Cancel"),
     "comun.cerrar": ("Cerrar", "Close"),
-    "comun.atras": ("Atrás", "Back"),
     "comun.saltar": ("Saltar", "Skip"),
     "comun.siguiente": ("Siguiente", "Next"),
     "comun.reintentar": ("Reintentar", "Try again"),
-    "area.todas": ("Todas", "All"),
     "area.iphone": ("iPhone", "iPhone"),
     "area.cuentas": ("Cuentas", "Accounts"),
     "area.comunicaciones": ("Comunicaciones", "Messaging"),
@@ -61,8 +59,8 @@ TEXTOS = {
     "tramo.tocaRevisar": ("Toca revisar", "Due for review"),
     "tramo.masAdelante": ("Más adelante", "Later"),
     "tramo.hechas": ("Hechas", "Done"),
-    "tramo.descartadas": ("Descartadas", "Not for me"),
-    "tramo.recuento.a11y": ("%lld medidas", "%lld measures"),
+    "tramo.descartadas": ("No me aplican", "Not for me"),
+    "tramo.recuento.a11y": ("%lld tareas", "%lld tasks"),
     "tramo.abierto.a11y": ("Abierto", "Expanded"),
     "tramo.plegado.a11y": ("Plegado", "Collapsed"),
     "estado.hecha": ("Hecha", "Done"),
@@ -70,7 +68,6 @@ TEXTOS = {
     "estado.noAplica": ("No me aplica", "Not for me"),
     "estado.pospuesta": ("Pospuesta", "Postponed"),
     "estado.detectada": ("Detectado", "Detected"),
-    "estado.detectada.a11y": ("Detectada en este iPhone", "Detected on this iPhone"),
     "exclusion.ios": ("Requiere iOS %@", "Needs iOS %@"),
     "exclusion.coste": ("Supera el esfuerzo que elegiste", "More effort than you chose"),
     "exclusion.pospuesta": ("Pospuesta hasta el %@", "Postponed until %@"),
@@ -89,12 +86,6 @@ TEXTOS = {
     "error.catalogo": ("No se ha podido cargar el contenido.", "The content could not be loaded."),
 
     # P1 · Bienvenida
-    "bienvenida.1.titulo": ("Un plan a tu medida", "A plan that fits you"),
-    "bienvenida.1.texto": (
-        "Unas pocas preguntas sobre lo que quieres proteger y de quién. Con eso, Parapeto ordena lo que puedes hacer hoy en tu iPhone y lo que puede esperar.",
-        "A few questions about what you want to protect, and from whom. From those, Parapeto sorts what you can do on your iPhone today and what can wait.",
-    ),
-    "bienvenida.2.titulo": ("Lo que no hace", "What it does not do"),
     "bienvenida.2.limite.1": (
         "No analiza tu teléfono ni detecta programas espía.",
         "It does not scan your phone or detect spyware.",
@@ -107,14 +98,7 @@ TEXTOS = {
         "No promete que nadie pueda encontrarte: reduce riesgos, no los elimina.",
         "It does not promise that nobody can find you: it reduces risks, it does not remove them.",
     ),
-    "bienvenida.3.titulo": ("Se queda en este iPhone", "It stays on this iPhone"),
-    "bienvenida.3.linea.1": ("Sin cuenta y sin conexión.", "No account and no connection."),
-    "bienvenida.3.linea.2": (
-        "Tus respuestas no salen del teléfono ni entran en la copia de seguridad.",
-        "Your answers never leave the phone or go into its backup.",
-    ),
-    "bienvenida.3.linea.3": ("Puedes borrarlo todo en dos segundos.", "You can erase everything in two seconds."),
-    "bienvenida.3.rastro": (
+    "bienvenida.rastro.texto": (
         "La app no pasa inadvertida: queda en tu historial de compras y, si compartes compras con En "
         "Familia, el grupo puede verla. Si alguien controla tu teléfono, quizá sea mejor usar otro.",
         "The app does not go unnoticed: it stays in your purchase history and, if you share purchases "
@@ -124,28 +108,18 @@ TEXTOS = {
     "bienvenida.empezar": ("Empezar", "Start"),
     "bienvenida.ayuda": ("Necesito ayuda ahora", "I need help now"),
     "bienvenida.borrado": ("Se ha borrado todo.", "Everything has been erased."),
-    "bienvenida.pagina.a11y": ("Página %1$lld de %2$lld", "Page %1$lld of %2$lld"),
 
     # P2 · Cuestionario
-    "cuestionario.elige.una": ("Elige una", "Choose one"),
-    "cuestionario.elige.hasta-cuatro": ("Elige hasta cuatro", "Choose up to four"),
     "cuestionario.elige.hasta": ("Elige hasta %lld", "Choose up to %lld"),
     "cuestionario.elige.varias": ("Elige las que quieras", "Choose any that apply"),
-    "cuestionario.minimo": ("Elige al menos una.", "Choose at least one."),
-    "cuestionario.ver-perfil": ("Ver mi perfil", "See my profile"),
     "cuestionario.uso.titulo": ("¿Qué usas?", "What do you use?"),
     "cuestionario.uso.texto": (
         "Solo sirve para no proponerte pasos de apps que no tienes.",
         "Only used to avoid suggesting steps for apps you do not have.",
     ),
-    "cuestionario.progreso.a11y": ("Pregunta %1$lld de %2$lld", "Question %1$lld of %2$lld"),
-    "cuestionario.unica.a11y": ("Respuesta única", "Single answer"),
-    "cuestionario.varias.a11y": ("Varias respuestas", "Multiple answers"),
-    "cuestionario.maximo.a11y": ("Máximo alcanzado", "Maximum reached"),
 
     # P3 · Perfil
     "perfil.titulo": ("Tu perfil", "Your profile"),
-    "perfil.esfuerzo": ("Esfuerzo que aceptas", "Effort you accept"),
     "perfil.sin-causas": (
         "Con tus respuestas, lo básico basta para empezar.",
         "From your answers, the basics are enough to start with.",
@@ -158,27 +132,19 @@ TEXTOS = {
 
     # P4 · Plan
     "plan.progreso": ("%1$lld de %2$lld", "%1$lld of %2$lld"),
-    "plan.progreso.a11y": ("%1$lld de %2$lld medidas hechas", "%1$lld of %2$lld measures done"),
-    "plan.hechas": ("medidas hechas", "measures done"),
-    "plan.nivel.a11y": ("Abre tu perfil", "Opens your profile"),
+    "plan.progreso.a11y": ("%1$lld de %2$lld tareas hechas", "%1$lld of %2$lld tasks done"),
+    "plan.hechas": ("tareas hechas", "tasks done"),
     "plan.se-nota": ("Otros pueden notarlo", "Others may notice"),
     "plan.hecha-hace": ("Hecha %@", "Done %@"),
-    "plan.filtro-vacio": ("No hay medidas de esta área en tu plan.", "No measures from this area in your plan."),
     "plan.fallo-guardar": (
         "No se ha podido guardar el último cambio. Lo intentaremos otra vez.",
         "The last change could not be saved. We will try again.",
     ),
-    "plan.vacio.titulo": ("Todavía no hay muro", "No wall yet"),
-    "plan.vacio.texto": (
-        "Responde unas pocas preguntas y aquí aparecerá tu plan, ordenado.",
-        "Answer a few questions and your plan will appear here, in order.",
-    ),
+    "plan.vacio.titulo": ("Aún no hay plan", "No plan yet"),
+    "plan.vacio.texto": ("Responde unas preguntas y aquí verás tus tareas.", "Answer a few questions to see your tasks here."),
     "plan.vacio.seguir": ("Seguir donde lo dejaste", "Pick up where you left off"),
-    "plan.logro.titulo": ("Tu muro está en pie", "Your wall is standing"),
-    "plan.logro.texto": (
-        "Has hecho todo lo que hoy te proponíamos. Vuelve cuando cambie algo en tu vida.",
-        "You have done everything suggested for now. Come back when something in your life changes.",
-    ),
+    "plan.logro.titulo": ("Todo hecho", "All done"),
+    "plan.logro.texto": ("Vuelve cuando cambie algo en tu vida.", "Come back when something in your life changes."),
     "plan.logro.revisar": ("Revisar respuestas", "Review answers"),
 
     # P5 · Medida
@@ -197,11 +163,8 @@ TEXTOS = {
     "medida.saber-mas": ("Para saber más", "Learn more"),
     "medida.hecha": ("Marcar como hecha", "Mark as done"),
     "medida.posponer": ("Posponer", "Postpone"),
-    "medida.posponer.7": ("7 días", "7 days"),
-    "medida.posponer.30": ("30 días", "30 days"),
     "medida.deshacer": ("Deshacer", "Undo"),
     "medida.estado.hecha": ("Hecha el %@", "Done on %@"),
-    "medida.estado.noAplica": ("Marcada como «No me aplica».", "Marked as “Not for me”."),
     "medida.detectado.codigo": (
         "Detectado en este iPhone. Vemos que hay código, no su longitud.",
         "Detected on this iPhone. We can see a passcode is set, not how long it is.",
@@ -213,20 +176,10 @@ TEXTOS = {
     "fuente.abrir.a11y": ("Se abre en el navegador, tras confirmar", "Opens in the browser, after you confirm"),
 
     # P6 · Modos
-    "modos.texto": (
-        "Listas por fases para un momento concreto. Actívalas cuando las necesites.",
-        "Step-by-step lists for a specific moment. Turn them on when you need them.",
-    ),
-    "modo.activo": ("Activo", "Active"),
-    "modo.activar": ("Activar", "Turn on"),
-    "modo.terminar": ("Terminar", "Finish"),
-    "modo.fase": ("Fase %lld", "Phase %lld"),
-    "modo.progreso": ("Fase %1$lld de %2$lld · %3$lld de %4$lld", "Phase %1$lld of %2$lld · %3$lld of %4$lld"),
-    "modo.fecha": ("Fecha (opcional)", "Date (optional)"),
-    "modo.fecha.poner": ("Añadir", "Add"),
-    "modo.fecha.quitar": ("Quitar la fecha", "Remove the date"),
-    "modo.propio.marcar.a11y": ("Toca dos veces para marcarla como hecha", "Double tap to mark it as done"),
-    "modo.propio.desmarcar.a11y": ("Toca dos veces para desmarcarla", "Double tap to unmark it"),
+    "modos.texto": ("Listas por fases para un momento concreto.", "Step-by-step lists for a specific moment."),
+    "modo.activar": ("Fijar en el plan", "Pin to plan"),
+    "modo.terminar": ("Quitar del plan", "Unpin from plan"),
+    "modo.progreso": ("Fase %1$lld de %2$lld, %3$lld de %4$lld tareas", "Phase %1$lld of %2$lld, %3$lld of %4$lld tasks"),
     "ruptura.antes.titulo": ("Antes de seguir", "Before you go on"),
     "ruptura.antes.ayuda": ("Ver ayuda", "See help"),
     "ruptura.antes.seguir": ("Seguir", "Continue"),
@@ -267,7 +220,6 @@ TEXTOS = {
     "ajustes.bloqueo.touchid": ("Pedir Touch ID al abrir", "Ask for Touch ID on opening"),
     "ajustes.bloqueo.codigo": ("Pedir el código al abrir", "Ask for the passcode on opening"),
     "ajustes.bloqueo.sin-codigo": ("Pon primero un código en tu iPhone", "Set a passcode on your iPhone first"),
-    "ajustes.revision": ("Revisión", "Review"),
     "ajustes.recordatorio": ("Recordatorio", "Reminder"),
     "ajustes.recordatorio.no": ("No", "Off"),
     "ajustes.recordatorio.dias": ("Cada %lld días", "Every %lld days"),
@@ -279,18 +231,16 @@ TEXTOS = {
         "Las notificaciones de Parapeto están desactivadas en los ajustes del iPhone.",
         "Notifications for Parapeto are turned off in the iPhone settings.",
     ),
-    "ajustes.tu-plan": ("Tu plan", "Your plan"),
     "ajustes.pais": ("País", "Country"),
     "ajustes.rehacer": ("Rehacer el cuestionario", "Redo the questions"),
     "ajustes.copia": (
         "Tus datos no entran en la copia de seguridad: no pasan a un iPhone nuevo.",
         "Your data is not included in the backup: it does not move to a new iPhone.",
     ),
-    "ajustes.acerca": ("Acerca de", "About"),
     "ajustes.limites": ("Límites de Parapeto", "Limits of Parapeto"),
     "ajustes.rastro": ("Qué rastro deja la app", "Traces this app leaves"),
-    "ajustes.politica": ("Política de privacidad (web)", "Privacy policy (website)"),
-    "ajustes.soporte": ("Soporte (web)", "Support (website)"),
+    "ajustes.politica": ("Política de privacidad", "Privacy policy"),
+    "ajustes.soporte": ("Soporte", "Support"),
     "ajustes.fuentes": ("Fuentes y licencias", "Sources and licences"),
     "ajustes.version": ("Versión", "Version"),
     "ajustes.version.valor": (
@@ -410,15 +360,6 @@ TEXTOS = {
         "Stops someone who picks up your unlocked phone from opening Parapeto. It does not protect against "
         "someone who knows the iPhone passcode.",
     ),
-    "bloqueo.oferta.titulo": (
-        "¿Quieres que Parapeto pida %@ al abrirse?",
-        "Do you want Parapeto to ask for %@ when it opens?",
-    ),
-    "bloqueo.oferta.faceid": ("Face ID", "Face ID"),
-    "bloqueo.oferta.touchid": ("Touch ID", "Touch ID"),
-    "bloqueo.oferta.codigo": ("el código", "the passcode"),
-    "bloqueo.oferta.activar": ("Activar", "Turn on"),
-    "bloqueo.oferta.ahora-no": ("Ahora no", "Not now"),
     "borrado.titulo": ("Borrar todo", "Erase everything"),
     # Texto corregido de DISENO 9.2: sin la palabra que el validador de contenido prohíbe.
     "borrado.texto": (
@@ -427,8 +368,6 @@ TEXTOS = {
         "This erases your answers, plan and progress from this iPhone. It cannot be undone. It cannot "
         "ensure that a forensic analysis of the device could not recover traces.",
     ),
-    "borrado.mantener": ("Mantén pulsado para borrar", "Hold to erase"),
-    "borrado.cuenta": ("Borrando en %lld…", "Erasing in %lld…"),
     "borrado.error": ("No se ha podido borrar todo. Inténtalo otra vez.", "Not everything could be erased. Try again."),
     "datos.version-nueva": ("Estos datos son de una versión más nueva", "This data is from a newer version"),
     "datos.ilegibles": ("No se han podido leer tus datos", "Your data could not be read"),
@@ -437,6 +376,26 @@ TEXTOS = {
         "You can update the app, or erase and start again.",
     ),
     "datos.borrar": ("Borrar y empezar", "Erase and start again"),
+    "bienvenida.titulo": ("Un plan para tu iPhone y tus cuentas", "A plan for your iPhone and accounts"),
+    "bienvenida.plan.titulo": ("Qué hacer hoy", "What to do today"),
+    "bienvenida.plan.texto": ("Unas preguntas y tendrás tus tareas en orden.", "A few questions and you will have your tasks in order."),
+    "bienvenida.datos.titulo": ("Se queda en este iPhone", "It stays on this iPhone"),
+    "bienvenida.datos.texto": ("Sin cuenta y sin conexión. Tus respuestas no salen del teléfono ni entran en la copia de seguridad.", "No account and no connection. Your answers never leave the phone or go into its backup."),
+    "bienvenida.rastro.titulo": ("Se ve que está instalada", "Others can see it is installed"),
+    "bienvenida.limites.titulo": ("Lo que no hace", "What it does not do"),
+    "cuestionario.crear": ("Crear mi plan", "Make my plan"),
+    "plan.hechas-en": ("tareas hechas en %@", "tasks done in %@"),
+    "plan.filtrar.a11y": ("Muestra solo esta área", "Shows this area only"),
+    "plan.mostrar-mas": ("Mostrar %lld más", "Show %lld more"),
+    "tareas.vacio": ("No hay tareas", "No tasks"),
+    "tarea.marcar.a11y": ("Marca la tarea como hecha", "Marks the task as done"),
+    "tarea.desmarcar.a11y": ("La devuelve a tareas pendientes", "Moves it back to tasks to do"),
+    "medida.posponer.dias": ("Posponer %lld días", "Postpone %lld days"),
+    "medida.mas": ("Más opciones", "More options"),
+    "modo.tamano": ("%1$lld fases, %2$lld tareas", "%1$lld phases, %2$lld tasks"),
+    "ayuda.otros-paises": ("Otros países", "Other countries"),
+    "borrado.pregunta": ("¿Borrar todo?", "Erase everything?"),
+    "fuentes.icono": ("Icono de la app: a partir de «castle-turret», de Phosphor Icons, licencia MIT.", "App icon: based on “castle-turret” by Phosphor Icons, MIT licence."),
 }
 
 # Claves que el código forma con un valor: prefijo → sufijos que deben existir.
@@ -449,10 +408,8 @@ DINAMICAS = {
     "rastro.": ["1", "2", "3", "4", "5", "6", "7"],
     "privacidad.": ["1", "2", "3", "4", "5", "6"],
     "bienvenida.2.limite.": ["1", "2", "3"],
-    "bienvenida.3.linea.": ["1", "2", "3"],
 }
 DINAMICAS_SUELTAS = [
-    "bienvenida.1.titulo", "bienvenida.2.titulo", "bienvenida.3.titulo",
     "coste.1", "coste.2", "coste.3", "coste.1.a11y", "coste.2.a11y", "coste.3.a11y",
     "nivel.1", "nivel.2", "nivel.3", "nivel.4",
 ]

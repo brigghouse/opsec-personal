@@ -99,6 +99,16 @@ public struct Plan: Sendable, Equatable {
         }
     }
 
+    /// Hechas y total de un área, con las mismas reglas que el progreso del plan.
+    public func cuenta(en area: Area) -> (hechas: Int, total: Int) {
+        func de(_ lista: [MedidaPlan]) -> [MedidaPlan] { lista.filter { $0.medida.area == area } }
+        let parcial = Plan(
+            empieza: de(empieza), despues: de(despues), conCuidado: de(conCuidado), masAdelante: de(masAdelante),
+            tocaRevisar: de(tocaRevisar), hechas: de(hechas), descartadas: de(descartadas)
+        )
+        return (parcial.hechasCuenta, parcial.totalCuenta)
+    }
+
     /// Todas las medidas del plan, tramo a tramo.
     public var todas: [MedidaPlan] {
         Tramo.allCases.flatMap { medidas(en: $0) }

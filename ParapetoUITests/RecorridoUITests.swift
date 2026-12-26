@@ -70,11 +70,14 @@ final class RecorridoUITests: XCTestCase {
         add(captura)
     }
 
-    /// Mantiene pulsado el botón de borrado hasta que se completa.
-    private func mantenerBorrado(_ app: XCUIApplication) {
-        let texto = buscar(app, "borrado.texto")
-        XCTAssertTrue(texto.label.contains("No asegura"), "El borrado lleva el texto corregido: «\(texto.label)»")
-        buscar(app, "borrado.mantener").press(forDuration: 3.0)
+    /// Confirma «Borrar todo» en el aviso del sistema, que dice lo que no puede asegurar.
+    private func confirmarBorrado(_ app: XCUIApplication) {
+        let aviso = app.alerts.firstMatch
+        XCTAssertTrue(aviso.waitForExistence(timeout: 10), "No se pide confirmación antes de borrar")
+        let limite = aviso.staticTexts.containing(NSPredicate(format: "label CONTAINS 'No asegura'")).firstMatch
+        XCTAssertTrue(limite.exists, "El aviso no dice lo que el borrado no asegura")
+        capturar(app, "borrado")
+        aviso.buttons["Borrar todo"].tap()
     }
 
     // MARK: Recorrido principal
@@ -83,28 +86,23 @@ final class RecorridoUITests: XCTestCase {
     func testRecorridoPrincipal() {
         let app = lanzar()
 
-        // Bienvenida: tres páginas.
-        for _ in 0..<3 {
-            pulsar(app, "bienvenida.siguiente")
-        }
+        // Bienvenida: una pantalla, con el rastro que deja la app a la vista.
+        XCTAssertTrue(elemento(app, "bienvenida.rastro").waitForExistence(timeout: 30))
+        pulsar(app, "bienvenida.siguiente")
 
-        // Cuestionario: perfil A del plan. P3 no se pregunta.
-        let respuestas: [(pregunta: String, opcion: String?)] = [
-            ("activos", "cuentas"),
-            ("adversarios", "oportunista"),
-            ("consecuencia", "perdida"),
-            ("probabilidad", "prevenir"),
-            ("esfuerzo", "minimo"),
-            ("contexto", nil),
-            ("usa", nil),
+        // Preguntas: perfil A del plan, en cuatro pantallas. P3 no se pregunta.
+        let respuestas: [(pregunta: String, opciones: [String])] = [
+            ("activos", ["cuentas"]),
+            ("adversarios", ["oportunista"]),
+            ("consecuencia", ["perdida", "prevenir"]),
+            ("esfuerzo", ["minimo"]),
         ]
         for respuesta in respuestas {
             XCTAssertTrue(
                 elemento(app, "cuestionario.pregunta.\(respuesta.pregunta)").waitForExistence(timeout: 20),
                 "No aparece la pregunta «\(respuesta.pregunta)»"
             )
-            if let opcion = respuesta.opcion {
-                XCTAssertFalse(elemento(app, "cuestionario.siguiente").isEnabled, "Sin respuesta no se avanza")
+            for opcion in respuesta.opciones {
                 pulsar(app, "cuestionario.opcion.\(opcion)")
             }
             pulsar(app, "cuestionario.siguiente")
@@ -117,11 +115,11 @@ final class RecorridoUITests: XCTestCase {
             elemento(app, "plan.tramo.empieza").waitForExistence(timeout: 20),
             "El plan no tiene «Empieza por aquí»"
         )
-        let muro = elemento(app, "plan.hilada")
+        let muro = elemento(app, "plan.progreso")
         XCTAssertTrue(muro.label.hasPrefix("0 de "), "Progreso inicial inesperado: «\(muro.label)»")
 
         // Marcar la primera medida.
-        let fila = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'plan.fila.'")).firstMatch
+        let fila = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'plan.fila.' AND NOT identifier ENDSWITH '.marca'")).firstMatch
         XCTAssertTrue(fila.waitForExistence(timeout: 10))
         fila.tap()
         XCTAssertTrue(elemento(app, "medida.titulo").waitForExistence(timeout: 20))
@@ -134,19 +132,19 @@ final class RecorridoUITests: XCTestCase {
         // Borrado rápido desde Ajustes: vuelve a la Bienvenida.
         pestana(app, "Ajustes")
         pulsar(app, "ajustes.borrar")
-        mantenerBorrado(app)
+        confirmarBorrado(app)
         XCTAssertTrue(
             elemento(app, "bienvenida.borrado").waitForExistence(timeout: 20),
             "Tras borrar no se ve la Bienvenida"
         )
-        XCTAssertFalse(elemento(app, "plan.hilada").exists)
+        XCTAssertFalse(elemento(app, "plan.progreso").exists)
     }
 
     // MARK: Plan
 
     func testPerfilBMuestraConCuidado() {
         let app = lanzar(["-pruebas-perfil", "B"])
-        XCTAssertTrue(elemento(app, "plan.hilada").waitForExistence(timeout: 30))
+        XCTAssertTrue(elemento(app, "plan.progreso").waitForExistence(timeout: 30))
         buscar(app, "plan.tramo.conCuidado")
     }
 
@@ -154,8 +152,8 @@ final class RecorridoUITests: XCTestCase {
 
     func testActivarModo() {
         let app = lanzar(["-pruebas-perfil", "A"])
-        XCTAssertTrue(elemento(app, "plan.hilada").waitForExistence(timeout: 30))
-        pestana(app, "Modos")
+        XCTAssertTrue(elemento(app, "plan.progreso").waitForExistence(timeout: 30))
+        pestana(app, "Situaciones")
         pulsar(app, "modo.frontera")
         pulsar(app, "modo.frontera.activar")
         XCTAssertTrue(elemento(app, "modo.frontera.terminar").waitForExistence(timeout: 10))
@@ -170,7 +168,7 @@ final class RecorridoUITests: XCTestCase {
 
     func testConfirmacionLlamada() {
         let app = lanzar(["-pruebas-perfil", "A"])
-        XCTAssertTrue(elemento(app, "plan.hilada").waitForExistence(timeout: 30))
+        XCTAssertTrue(elemento(app, "plan.progreso").waitForExistence(timeout: 30))
         pestana(app, "Ayuda")
         pulsar(app, "ayuda.emergencia")
         XCTAssertTrue(app.buttons["Llamar"].waitForExistence(timeout: 10), "No se pide confirmación antes de llamar")
@@ -183,14 +181,14 @@ final class RecorridoUITests: XCTestCase {
     func testBorradoDesdeBloqueo() {
         let app = lanzar(["-pruebas-perfil", "B", "-pruebas-bloqueo", "-pruebas-autenticador", "falla"])
         XCTAssertTrue(elemento(app, "bloqueo.desbloquear").waitForExistence(timeout: 30))
-        XCTAssertFalse(elemento(app, "plan.hilada").exists, "El plan se ve estando bloqueada")
+        XCTAssertFalse(elemento(app, "plan.progreso").exists, "El plan se ve estando bloqueada")
         XCTAssertFalse(app.tabBars.firstMatch.exists)
 
         pulsar(app, "bloqueo.desbloquear")
-        XCTAssertFalse(elemento(app, "plan.hilada").waitForExistence(timeout: 2))
+        XCTAssertFalse(elemento(app, "plan.progreso").waitForExistence(timeout: 2))
 
         pulsar(app, "bloqueo.borrar")
-        mantenerBorrado(app)
+        confirmarBorrado(app)
         XCTAssertTrue(elemento(app, "bienvenida.siguiente").waitForExistence(timeout: 20))
         XCTAssertTrue(elemento(app, "bienvenida.borrado").exists)
     }

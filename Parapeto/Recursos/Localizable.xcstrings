@@ -1,23 +1,6 @@
 {
   "sourceLanguage" : "es",
   "strings" : {
-    "ajustes.acerca" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "About"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Acerca de"
-          }
-        }
-      }
-    },
     "ajustes.bloqueo.codigo" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -160,13 +143,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Privacy policy (website)"
+            "value" : "Privacy policy"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Política de privacidad (web)"
+            "value" : "Política de privacidad"
           }
         }
       }
@@ -307,53 +290,19 @@
         }
       }
     },
-    "ajustes.revision" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Review"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Revisión"
-          }
-        }
-      }
-    },
     "ajustes.soporte" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Support (website)"
+            "value" : "Support"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Soporte (web)"
-          }
-        }
-      }
-    },
-    "ajustes.tu-plan" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Your plan"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tu plan"
+            "value" : "Soporte"
           }
         }
       }
@@ -528,23 +477,6 @@
         }
       }
     },
-    "area.todas" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "All"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Todas"
-          }
-        }
-      }
-    },
     "area.viajes" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -647,6 +579,23 @@
         }
       }
     },
+    "ayuda.otros-paises" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Other countries"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otros países"
+          }
+        }
+      }
+    },
     "ayuda.peligro" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -677,40 +626,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Consulta el teléfono y el horario en su web."
-          }
-        }
-      }
-    },
-    "bienvenida.1.texto" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "A few questions about what you want to protect, and from whom. From those, Parapeto sorts what you can do on your iPhone today and what can wait."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Unas pocas preguntas sobre lo que quieres proteger y de quién. Con eso, Parapeto ordena lo que puedes hacer hoy en tu iPhone y lo que puede esperar."
-          }
-        }
-      }
-    },
-    "bienvenida.1.titulo" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "A plan that fits you"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Un plan a tu medida"
           }
         }
       }
@@ -766,108 +681,6 @@
         }
       }
     },
-    "bienvenida.2.titulo" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "What it does not do"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lo que no hace"
-          }
-        }
-      }
-    },
-    "bienvenida.3.linea.1" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No account and no connection."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sin cuenta y sin conexión."
-          }
-        }
-      }
-    },
-    "bienvenida.3.linea.2" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Your answers never leave the phone or go into its backup."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tus respuestas no salen del teléfono ni entran en la copia de seguridad."
-          }
-        }
-      }
-    },
-    "bienvenida.3.linea.3" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "You can erase everything in two seconds."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Puedes borrarlo todo en dos segundos."
-          }
-        }
-      }
-    },
-    "bienvenida.3.rastro" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The app does not go unnoticed: it stays in your purchase history and, if you share purchases with Family Sharing, the group can see it. If someone controls your phone, it may be better to use another one."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La app no pasa inadvertida: queda en tu historial de compras y, si compartes compras con En Familia, el grupo puede verla. Si alguien controla tu teléfono, quizá sea mejor usar otro."
-          }
-        }
-      }
-    },
-    "bienvenida.3.titulo" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "It stays on this iPhone"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Se queda en este iPhone"
-          }
-        }
-      }
-    },
     "bienvenida.ayuda" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -902,6 +715,40 @@
         }
       }
     },
+    "bienvenida.datos.texto" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No account and no connection. Your answers never leave the phone or go into its backup."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin cuenta y sin conexión. Tus respuestas no salen del teléfono ni entran en la copia de seguridad."
+          }
+        }
+      }
+    },
+    "bienvenida.datos.titulo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It stays on this iPhone"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se queda en este iPhone"
+          }
+        }
+      }
+    },
     "bienvenida.empezar" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -919,19 +766,104 @@
         }
       }
     },
-    "bienvenida.pagina.a11y" : {
+    "bienvenida.limites.titulo" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Page %1$lld of %2$lld"
+            "value" : "What it does not do"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Página %1$lld de %2$lld"
+            "value" : "Lo que no hace"
+          }
+        }
+      }
+    },
+    "bienvenida.plan.texto" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A few questions and you will have your tasks in order."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unas preguntas y tendrás tus tareas en orden."
+          }
+        }
+      }
+    },
+    "bienvenida.plan.titulo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What to do today"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Qué hacer hoy"
+          }
+        }
+      }
+    },
+    "bienvenida.rastro.texto" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The app does not go unnoticed: it stays in your purchase history and, if you share purchases with Family Sharing, the group can see it. If someone controls your phone, it may be better to use another one."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La app no pasa inadvertida: queda en tu historial de compras y, si compartes compras con En Familia, el grupo puede verla. Si alguien controla tu teléfono, quizá sea mejor usar otro."
+          }
+        }
+      }
+    },
+    "bienvenida.rastro.titulo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Others can see it is installed"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se ve que está instalada"
+          }
+        }
+      }
+    },
+    "bienvenida.titulo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A plan for your iPhone and accounts"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un plan para tu iPhone y tus cuentas"
           }
         }
       }
@@ -1004,108 +936,6 @@
         }
       }
     },
-    "bloqueo.oferta.activar" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Turn on"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Activar"
-          }
-        }
-      }
-    },
-    "bloqueo.oferta.ahora-no" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Not now"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ahora no"
-          }
-        }
-      }
-    },
-    "bloqueo.oferta.codigo" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "the passcode"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "el código"
-          }
-        }
-      }
-    },
-    "bloqueo.oferta.faceid" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Face ID"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Face ID"
-          }
-        }
-      }
-    },
-    "bloqueo.oferta.titulo" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Do you want Parapeto to ask for %@ when it opens?"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "¿Quieres que Parapeto pida %@ al abrirse?"
-          }
-        }
-      }
-    },
-    "bloqueo.oferta.touchid" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Touch ID"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Touch ID"
-          }
-        }
-      }
-    },
     "bloqueo.razon" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1119,23 +949,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Desbloquear Parapeto"
-          }
-        }
-      }
-    },
-    "borrado.cuenta" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Erasing in %lld…"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Borrando en %lld…"
           }
         }
       }
@@ -1157,19 +970,19 @@
         }
       }
     },
-    "borrado.mantener" : {
+    "borrado.pregunta" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hold to erase"
+            "value" : "Erase everything?"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mantén pulsado para borrar"
+            "value" : "¿Borrar todo?"
           }
         }
       }
@@ -1204,23 +1017,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Borrar todo"
-          }
-        }
-      }
-    },
-    "comun.atras" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Back"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Atrás"
           }
         }
       }
@@ -1412,6 +1208,23 @@
         }
       }
     },
+    "cuestionario.crear" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Make my plan"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crear mi plan"
+          }
+        }
+      }
+    },
     "cuestionario.elige.hasta" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1429,40 +1242,6 @@
         }
       }
     },
-    "cuestionario.elige.hasta-cuatro" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Choose up to four"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Elige hasta cuatro"
-          }
-        }
-      }
-    },
-    "cuestionario.elige.una" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Choose one"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Elige una"
-          }
-        }
-      }
-    },
     "cuestionario.elige.varias" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1476,74 +1255,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Elige las que quieras"
-          }
-        }
-      }
-    },
-    "cuestionario.maximo.a11y" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Maximum reached"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Máximo alcanzado"
-          }
-        }
-      }
-    },
-    "cuestionario.minimo" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Choose at least one."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Elige al menos una."
-          }
-        }
-      }
-    },
-    "cuestionario.progreso.a11y" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Question %1$lld of %2$lld"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pregunta %1$lld de %2$lld"
-          }
-        }
-      }
-    },
-    "cuestionario.unica.a11y" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Single answer"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Respuesta única"
           }
         }
       }
@@ -1578,40 +1289,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "¿Qué usas?"
-          }
-        }
-      }
-    },
-    "cuestionario.varias.a11y" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Multiple answers"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Varias respuestas"
-          }
-        }
-      }
-    },
-    "cuestionario.ver-perfil" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "See my profile"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ver mi perfil"
           }
         }
       }
@@ -1714,23 +1391,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Detectado"
-          }
-        }
-      }
-    },
-    "estado.detectada.a11y" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Detected on this iPhone"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Detectada en este iPhone"
           }
         }
       }
@@ -1867,6 +1527,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Se abre en el navegador, tras confirmar"
+          }
+        }
+      }
+    },
+    "fuentes.icono" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App icon: based on “castle-turret” by Phosphor Icons, MIT licence."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Icono de la app: a partir de «castle-turret», de Phosphor Icons, licencia MIT."
           }
         }
       }
@@ -2041,23 +1718,6 @@
         }
       }
     },
-    "medida.estado.noAplica" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Marked as “Not for me”."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Marcada como «No me aplica»."
-          }
-        }
-      }
-    },
     "medida.hecha" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2071,6 +1731,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Marcar como hecha"
+          }
+        }
+      }
+    },
+    "medida.mas" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "More options"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Más opciones"
           }
         }
       }
@@ -2194,36 +1871,19 @@
         }
       }
     },
-    "medida.posponer.30" : {
+    "medida.posponer.dias" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "30 days"
+            "value" : "Postpone %lld days"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "30 días"
-          }
-        }
-      }
-    },
-    "medida.posponer.7" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "7 days"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "7 días"
+            "value" : "Posponer %lld días"
           }
         }
       }
@@ -2268,98 +1928,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Turn on"
+            "value" : "Pin to plan"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Activar"
-          }
-        }
-      }
-    },
-    "modo.activo" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Active"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Activo"
-          }
-        }
-      }
-    },
-    "modo.fase" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Phase %lld"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fase %lld"
-          }
-        }
-      }
-    },
-    "modo.fecha" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Date (optional)"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fecha (opcional)"
-          }
-        }
-      }
-    },
-    "modo.fecha.poner" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Add"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Añadir"
-          }
-        }
-      }
-    },
-    "modo.fecha.quitar" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Remove the date"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Quitar la fecha"
+            "value" : "Fijar en el plan"
           }
         }
       }
@@ -2370,47 +1945,30 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Phase %1$lld of %2$lld · %3$lld of %4$lld"
+            "value" : "Phase %1$lld of %2$lld, %3$lld of %4$lld tasks"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fase %1$lld de %2$lld · %3$lld de %4$lld"
+            "value" : "Fase %1$lld de %2$lld, %3$lld de %4$lld tareas"
           }
         }
       }
     },
-    "modo.propio.desmarcar.a11y" : {
+    "modo.tamano" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Double tap to unmark it"
+            "value" : "%1$lld phases, %2$lld tasks"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Toca dos veces para desmarcarla"
-          }
-        }
-      }
-    },
-    "modo.propio.marcar.a11y" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Double tap to mark it as done"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Toca dos veces para marcarla como hecha"
+            "value" : "%1$lld fases, %2$lld tareas"
           }
         }
       }
@@ -2421,13 +1979,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Finish"
+            "value" : "Unpin from plan"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Terminar"
+            "value" : "Quitar del plan"
           }
         }
       }
@@ -2438,13 +1996,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Step-by-step lists for a specific moment. Turn them on when you need them."
+            "value" : "Step-by-step lists for a specific moment."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Listas por fases para un momento concreto. Actívalas cuando las necesites."
+            "value" : "Listas por fases para un momento concreto."
           }
         }
       }
@@ -2581,23 +2139,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cambiar respuestas"
-          }
-        }
-      }
-    },
-    "perfil.esfuerzo" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Effort you accept"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Esfuerzo que aceptas"
           }
         }
       }
@@ -2750,7 +2291,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Modos"
+            "value" : "Situaciones"
           }
         }
       }
@@ -2789,19 +2330,19 @@
         }
       }
     },
-    "plan.filtro-vacio" : {
+    "plan.filtrar.a11y" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No measures from this area in your plan."
+            "value" : "Shows this area only"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No hay medidas de esta área en tu plan."
+            "value" : "Muestra solo esta área"
           }
         }
       }
@@ -2829,13 +2370,30 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "measures done"
+            "value" : "tasks done"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "medidas hechas"
+            "value" : "tareas hechas"
+          }
+        }
+      }
+    },
+    "plan.hechas-en" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "tasks done in %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "tareas hechas en %@"
           }
         }
       }
@@ -2863,13 +2421,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "You have done everything suggested for now. Come back when something in your life changes."
+            "value" : "Come back when something in your life changes."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Has hecho todo lo que hoy te proponíamos. Vuelve cuando cambie algo en tu vida."
+            "value" : "Vuelve cuando cambie algo en tu vida."
           }
         }
       }
@@ -2880,30 +2438,30 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Your wall is standing"
+            "value" : "All done"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tu muro está en pie"
+            "value" : "Todo hecho"
           }
         }
       }
     },
-    "plan.nivel.a11y" : {
+    "plan.mostrar-mas" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Opens your profile"
+            "value" : "Show %lld more"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abre tu perfil"
+            "value" : "Mostrar %lld más"
           }
         }
       }
@@ -2931,13 +2489,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$lld of %2$lld measures done"
+            "value" : "%1$lld of %2$lld tasks done"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$lld de %2$lld medidas hechas"
+            "value" : "%1$lld de %2$lld tareas hechas"
           }
         }
       }
@@ -2982,13 +2540,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Answer a few questions and your plan will appear here, in order."
+            "value" : "Answer a few questions to see your tasks here."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Responde unas pocas preguntas y aquí aparecerá tu plan, ordenado."
+            "value" : "Responde unas preguntas y aquí verás tus tareas."
           }
         }
       }
@@ -2999,13 +2557,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No wall yet"
+            "value" : "No plan yet"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Todavía no hay muro"
+            "value" : "Aún no hay plan"
           }
         }
       }
@@ -3418,6 +2976,57 @@
         }
       }
     },
+    "tarea.desmarcar.a11y" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Moves it back to tasks to do"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La devuelve a tareas pendientes"
+          }
+        }
+      }
+    },
+    "tarea.marcar.a11y" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Marks the task as done"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Marca la tarea como hecha"
+          }
+        }
+      }
+    },
+    "tareas.vacio" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No tasks"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No hay tareas"
+          }
+        }
+      }
+    },
     "tramo.abierto.a11y" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3464,7 +3073,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Descartadas"
+            "value" : "No me aplican"
           }
         }
       }
@@ -3560,13 +3169,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld measures"
+            "value" : "%lld tasks"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld medidas"
+            "value" : "%lld tareas"
           }
         }
       }

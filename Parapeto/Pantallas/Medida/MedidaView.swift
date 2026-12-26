@@ -1,71 +1,56 @@
 import SwiftUI
 import Nucleo
 
-/// P5 · Medida: por qué, por qué a ti, qué cuesta, los pasos, cómo comprobarlo y las
-/// acciones. Marcar como hecha no cierra la pantalla.
+/// P5 · Medida: los pasos primero, para seguirlos mientras se va y se viene de los Ajustes
+/// del iPhone. Cada paso se tacha al tocarlo.
 struct MedidaView: View {
     let idMedida: String
 
     @Environment(Sesion.self) private var sesion
-    @Environment(\.accessibilityReduceMotion) private var reducir
     @AccessibilityFocusState private var focoEnEstado: Bool
     @State private var salida: Salida?
-    @State private var asentada = 0
 
     var body: some View {
         Group {
             if let catalogo = sesion.catalogo, let medida = catalogo.medida(idMedida) {
-                ScrollView {
-                    contenido(medida, catalogo: catalogo)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .padding(.horizontal, Tema.Hueco.margen)
-                        .padding(.top, Tema.Hueco.xs)
-                        .padding(.bottom, Tema.Hueco.xl)
+                List {
+                    cabecera(medida)
+                    avisos(medida)
+                    pasos(medida)
+                    motivos(medida, catalogo: catalogo)
+                    fuentes(medida, catalogo: catalogo)
                 }
-                .background(Tema.Tinte.suelo)
+                .listStyle(.insetGrouped)
+                .listSectionSpacing(.compact)
                 .navigationTitle(Nombres.area(medida.area))
+                .pieFijo { pie }
+                .toolbar {
+                    if pendiente {
+                        ToolbarItem(placement: .topBarTrailing) { menu }
+                    }
+                }
             } else {
                 ErrorCatalogoView()
             }
         }
         .navigationBarTitleDisplayMode(.inline)
-        .sensoryFeedback(.success, trigger: asentada)
+        .toolbar(.hidden, for: .tabBar)
         .confirmaSalida($salida) { destino in
             sesion.abrir(destino)
         }
     }
 
-    private func cabeceraApartado(_ clave: String) -> some View {
-        Text(T(clave))
-            .font(Tema.Letra.subtitulo)
-            .foregroundStyle(Tema.Tinte.tinta)
-            .sinTruncar()
-            .padding(.top, Tema.Hueco.l)
-            .padding(.bottom, Tema.Hueco.xs)
-            .accessibilityAddTraits(.isHeader)
-    }
+    // MARK: Estado
 
-    private func lectura(_ texto: String) -> some View {
-        Text(texto)
-            .font(Tema.Letra.cuerpo)
-            .lineSpacing(Tema.Letra.interlineadoLectura)
-            .foregroundStyle(Tema.Tinte.tinta)
-            .sinTruncar()
-    }
+    private var pendiente: Bool { textoEstado == nil }
 
-    private func motivos(_ medida: Medida, catalogo: Catalogo) -> [String] {
-        if let elemento = sesion.enPlan(medida.id) {
-            return Motivos.frases(para: elemento, cuestionario: catalogo.cuestionario, idioma: sesion.idioma)
-        }
-        return [sesion.texto(catalogo.cuestionario.motivoBasico)]
-    }
-
-    private func textoEstado(_ estado: EstadoMedida) -> String? {
+    private var textoEstado: String? {
+        guard let estado = sesion.situacion(idMedida) else { return nil }
         switch estado.situacion {
         case .hecha:
             return T("medida.estado.hecha", Nombres.fechaCorta(estado.fechaCambio))
         case .noAplica:
-            return T("medida.estado.noAplica")
+            return T("estado.noAplica")
         case .pospuesta:
             guard let hasta = estado.posponerHasta, hasta > sesion.ahora else { return nil }
             return T("exclusion.pospuesta", Nombres.fechaCorta(hasta))
@@ -74,118 +59,118 @@ struct MedidaView: View {
         }
     }
 
-    private func simboloEstado(_ situacion: Situacion) -> String {
-        switch situacion {
-        case .hecha: return "checkmark"
-        case .noAplica: return "minus"
-        case .pospuesta: return "clock"
-        case .pendiente: return "info.circle"
+    private var simboloEstado: String {
+        switch sesion.situacion(idMedida)?.situacion {
+        case .some(.noAplica): return "minus.circle"
+        case .some(.pospuesta): return "clock"
+        default: return "checkmark.circle.fill"
         }
     }
 
     private func marcar(_ situacion: Situacion, dias: Int? = nil) {
-        withAnimation(Tema.Gesto.si(reducir, Tema.Gesto.asentar)) {
+        withAnimation {
             sesion.marcar(idMedida, situacion, dias: dias)
         }
-        if situacion == .hecha {
-            asentada += 1
-        }
-        if situacion != .pendiente {
-            focoEnEstado = true
+        if situacion != .pendiente { focoEnEstado = true }
+    }
+
+    // MARK: Apartados
+
+    private func cabecera(_ medida: Medida) -> some View {
+        let costeA11y = T("medida.minutos.a11y", medida.minutos) + ". " + Nombres.costeAccesible(medida.coste)
+        return Section {
+            VStack(alignment: .leading, spacing: 6) {
+                Text(sesion.texto(medida.titulo))
+                    .font(.title2.bold())
+                    .accessibilityAddTraits(.isHeader)
+                    .accessibilityIdentifier("medida.titulo")
+                Text(Nombres.enLinea([Nombres.minutos(medida.minutos), Nombres.coste(medida.coste)]))
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .accessibilityLabel(costeA11y)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .listRowBackground(Color.clear)
+            .listRowInsets(EdgeInsets(top: 0, leading: 4, bottom: 8, trailing: 4))
         }
     }
 
     @ViewBuilder
-    private func contenido(_ medida: Medida, catalogo: Catalogo) -> some View {
-        let estado = sesion.situacion(medida.id)
-        let aviso = estado.flatMap { textoEstado($0) }
-        let enPlan = sesion.enPlan(medida.id)
-        let costeA11y = T("medida.minutos.a11y", medida.minutos) + ". " + Nombres.costeAccesible(medida.coste)
-
-        VStack(alignment: .leading, spacing: 0) {
-            if let estado, let aviso {
-                Aviso(simbolo: simboloEstado(estado.situacion), texto: aviso, clase: .neutro)
-                    .accessibilityElement(children: .combine)
-                    .accessibilityFocused($focoEnEstado)
-                    .accessibilityIdentifier("medida.estado")
-                    .padding(.bottom, Tema.Hueco.m)
+    private func avisos(_ medida: Medida) -> some View {
+        let exclusion = pendiente ? sesion.enPlan(medida.id)?.exclusion : nil
+        let auto = sesion.detectada(medida) ? medida.autocomprobacion : nil
+        if medida.aviso != nil || exclusion != nil || auto != nil {
+            Section {
+                if let texto = medida.aviso {
+                    FilaAviso(sesion.texto(texto), simbolo: medida.visible ? "eye" : "hand.raised")
+                        .accessibilityIdentifier("medida.aviso")
+                }
+                if let exclusion {
+                    FilaAviso(Nombres.exclusion(exclusion), simbolo: "info.circle")
+                }
+                if let auto {
+                    FilaAviso(T("medida.detectado.\(auto.rawValue)"), simbolo: "iphone")
+                        .accessibilityIdentifier("medida.detectado")
+                }
             }
+        }
+    }
 
-            Text(sesion.texto(medida.titulo))
-                .font(Tema.Letra.titulo)
-                .foregroundStyle(Tema.Tinte.tinta)
-                .sinTruncar()
-                .accessibilityAddTraits(.isHeader)
-                .accessibilityIdentifier("medida.titulo")
-
-            HStack(spacing: Tema.Hueco.xs) {
-                Text(Nombres.minutos(medida.minutos))
-                Text(verbatim: "·")
-                PilaCoste(coste: medida.coste)
-                Text(Nombres.coste(medida.coste))
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-            .font(Tema.Letra.dato)
-            .foregroundStyle(Tema.Tinte.tinta3)
-            .padding(.top, Tema.Hueco.xs)
-            .accessibilityElement(children: .ignore)
-            .accessibilityLabel(costeA11y)
-
-            if aviso == nil, let exclusion = enPlan?.exclusion {
-                Aviso(simbolo: "info.circle", texto: Nombres.exclusion(exclusion))
-                    .padding(.top, Tema.Hueco.m)
-            }
-            if sesion.detectada(medida), let auto = medida.autocomprobacion {
-                Aviso(simbolo: "iphone", texto: T("medida.detectado.\(auto.rawValue)"))
-                    .padding(.top, Tema.Hueco.m)
-                    .accessibilityIdentifier("medida.detectado")
-            }
-
-            cabeceraApartado("medida.porque")
-            lectura(sesion.texto(medida.porque))
-
-            cabeceraApartado("medida.porque-a-ti")
-            VStack(alignment: .leading, spacing: Tema.Hueco.xs) {
-                ForEach(motivos(medida, catalogo: catalogo), id: \.self) { motivo in
-                    HStack(alignment: .firstTextBaseline, spacing: Tema.Hueco.s) {
-                        Rectangle()
-                            .fill(Tema.Tinte.piedra)
-                            .frame(width: 6, height: 6)
-                            .offset(y: -3)
-                            .accessibilityHidden(true)
-                        lectura(motivo)
+    private func pasos(_ medida: Medida) -> some View {
+        let vistos = sesion.pasosVistos[medida.id] ?? []
+        return Section {
+            ForEach(Array(medida.pasos.enumerated()), id: \.offset) { indice, paso in
+                let visto = vistos.contains(indice)
+                let texto = sesion.texto(paso)
+                Button {
+                    withAnimation { sesion.alternarPaso(indice, de: medida.id) }
+                } label: {
+                    HStack(alignment: .firstTextBaseline, spacing: 12) {
+                        Image(systemName: visto ? "checkmark.circle.fill" : "\(indice + 1).circle")
+                            .font(.title3)
+                            .foregroundStyle(Color.marca)
+                        Text(texto)
+                            .foregroundStyle(visto ? Color.secondary : Color.primary)
+                            .multilineTextAlignment(.leading)
+                        Spacer(minLength: 0)
                     }
+                    .contentShape(Rectangle())
                 }
+                .buttonStyle(.plain)
+                .accessibilityLabel(T("medida.paso.a11y", indice + 1, texto))
+                .accessibilityAddTraits(visto ? .isSelected : [])
+                .accessibilityIdentifier("medida.paso.\(indice + 1)")
             }
-
-            cabeceraApartado("medida.coste")
-            lectura(sesion.texto(medida.costeTexto))
-
-            if let texto = medida.aviso {
-                Aviso(simbolo: medida.visible ? "eye" : "hand.raised", texto: sesion.texto(texto))
-                    .padding(.top, Tema.Hueco.l)
-            }
-
-            cabeceraApartado("medida.pasos")
-            VStack(alignment: .leading, spacing: Tema.Hueco.m) {
-                ForEach(Array(medida.pasos.enumerated()), id: \.offset) { indice, paso in
-                    Paso(numero: indice + 1, texto: sesion.texto(paso))
-                }
-            }
-            .sobrePiedra()
+        } header: {
+            Text(T("medida.pasos"))
+        } footer: {
             Text(T("medida.version"))
-                .font(Tema.Letra.pie)
-                .foregroundStyle(Tema.Tinte.tinta3)
-                .sinTruncar()
-                .padding(.top, Tema.Hueco.xs)
+        }
+        .headerProminence(.increased)
+    }
 
-            cabeceraApartado("medida.comprobar")
-            lectura(sesion.texto(medida.comprobacion))
+    private func apartado(_ titulo: String, _ parrafos: [String]) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(titulo)
+                .font(.headline)
+                .accessibilityAddTraits(.isHeader)
+            ForEach(parrafos, id: \.self) { parrafo in
+                Text(parrafo)
+            }
+        }
+        .padding(.vertical, 4)
+    }
 
-            fuentes(medida, catalogo: catalogo)
+    private func motivos(_ medida: Medida, catalogo: Catalogo) -> some View {
+        let frases = sesion.enPlan(medida.id).map {
+            Motivos.frases(para: $0, cuestionario: catalogo.cuestionario, idioma: sesion.idioma)
+        } ?? [sesion.texto(catalogo.cuestionario.motivoBasico)]
 
-            acciones(estado: estado)
-                .padding(.top, Tema.Hueco.xl)
+        return Section {
+            apartado(T("medida.comprobar"), [sesion.texto(medida.comprobacion)])
+            apartado(T("medida.porque"), [sesion.texto(medida.porque)])
+            apartado(T("medida.porque-a-ti"), frases)
+            apartado(T("medida.coste"), [sesion.texto(medida.costeTexto)])
         }
     }
 
@@ -193,49 +178,62 @@ struct MedidaView: View {
     private func fuentes(_ medida: Medida, catalogo: Catalogo) -> some View {
         let lista = medida.fuentes.compactMap { catalogo.fuente($0) }
         if !lista.isEmpty {
-            cabeceraApartado("medida.saber-mas")
-            VStack(spacing: Tema.Hueco.junta) {
-                ForEach(Array(lista.enumerated()), id: \.element.id) { indice, fuente in
-                    FilaFuente(fuente: fuente, idioma: sesion.idioma, volteada: indice % 2 == 1) {
+            Section {
+                ForEach(lista) { fuente in
+                    FilaFuente(fuente: fuente, idioma: sesion.idioma) {
                         salida = .enlace(fuente.url)
                     }
                 }
+            } header: {
+                Text(T("medida.saber-mas"))
             }
+            .headerProminence(.increased)
+        }
+    }
+
+    // MARK: Acciones
+
+    @ViewBuilder
+    private var pie: some View {
+        if let textoEstado {
+            ViewThatFits(in: .horizontal) {
+                HStack { estadoYDeshacer(textoEstado) }
+                VStack { estadoYDeshacer(textoEstado) }
+            }
+        } else {
+            BotonPrincipal(T("medida.hecha")) {
+                marcar(.hecha)
+            }
+            .accessibilityIdentifier("medida.hecha")
         }
     }
 
     @ViewBuilder
-    private func acciones(estado: EstadoMedida?) -> some View {
-        let pendiente = estado == nil
-            || (estado?.situacion == .pospuesta && (estado?.posponerHasta ?? sesion.ahora) <= sesion.ahora)
-
-        VStack(spacing: Tema.Hueco.xs) {
-            if pendiente {
-                BotonPrincipal(T("medida.hecha")) {
-                    marcar(.hecha)
-                }
-                .accessibilityIdentifier("medida.hecha")
-
-                Menu {
-                    Button(T("medida.posponer.7")) { marcar(.pospuesta, dias: 7) }
-                    Button(T("medida.posponer.30")) { marcar(.pospuesta, dias: 30) }
-                } label: {
-                    EtiquetaBoton(titulo: T("medida.posponer"))
-                        .modifier(AspectoSecundario())
-                }
-                .accessibilityIdentifier("medida.posponer")
-
-                BotonTexto(T("estado.noAplica")) {
-                    marcar(.noAplica)
-                }
-                .accessibilityIdentifier("medida.no-aplica")
-            } else {
-                BotonSecundario(T("medida.deshacer"), simbolo: "arrow.uturn.backward") {
-                    marcar(.pendiente)
-                }
-                .accessibilityIdentifier("medida.deshacer")
-            }
+    private func estadoYDeshacer(_ texto: String) -> some View {
+        Label(texto, systemImage: simboloEstado)
+            .font(.headline)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .accessibilityElement(children: .combine)
+            .accessibilityFocused($focoEnEstado)
+            .accessibilityIdentifier("medida.estado")
+        Button(T("medida.deshacer")) {
+            marcar(.pendiente)
         }
+        .buttonStyle(.bordered)
+        .buttonBorderShape(.capsule)
+        .controlSize(.large)
+        .accessibilityIdentifier("medida.deshacer")
+    }
+
+    private var menu: some View {
+        Menu {
+            Button(T("medida.posponer.dias", 7), systemImage: "clock") { marcar(.pospuesta, dias: 7) }
+            Button(T("medida.posponer.dias", 30), systemImage: "calendar") { marcar(.pospuesta, dias: 30) }
+            Button(T("estado.noAplica"), systemImage: "minus.circle") { marcar(.noAplica) }
+        } label: {
+            Label(T("medida.mas"), systemImage: "ellipsis")
+        }
+        .accessibilityIdentifier("medida.menu")
     }
 }
 
@@ -243,32 +241,33 @@ struct MedidaView: View {
 struct FilaFuente: View {
     let fuente: Fuente
     let idioma: Idioma
-    var volteada = false
+    var consultada = false
     let accion: () -> Void
 
     var body: some View {
         Button(action: accion) {
-            HStack(spacing: Tema.Hueco.s) {
-                VStack(alignment: .leading, spacing: Tema.Hueco.xxs) {
+            HStack(spacing: 12) {
+                VStack(alignment: .leading, spacing: 2) {
                     Text(fuente.organizacion)
-                        .font(Tema.Letra.subtitulo)
-                        .foregroundStyle(Tema.Tinte.tinta)
-                        .sinTruncar()
+                        .foregroundStyle(Color.primary)
                     Text(fuente.titulo.valor(en: idioma))
-                        .font(Tema.Letra.nota)
-                        .foregroundStyle(Tema.Tinte.tinta2)
-                        .sinTruncar()
+                        .font(.footnote)
+                        .foregroundStyle(Color.secondary)
+                    if consultada {
+                        Text(T("fuentes.licencia", fuente.consultada))
+                            .font(.footnote)
+                            .foregroundStyle(Color.secondary)
+                    }
                 }
-                Spacer(minLength: Tema.Hueco.xs)
+                .multilineTextAlignment(.leading)
+                Spacer(minLength: 8)
                 Image(systemName: "arrow.up.right")
-                    .font(Tema.Letra.nota)
-                    .foregroundStyle(Tema.Tinte.lumbre)
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(Color(.tertiaryLabel))
                     .accessibilityHidden(true)
             }
-            .sobrePiedra(volteada: volteada)
-            .contentShape(Piedra(volteada: volteada))
+            .contentShape(Rectangle())
         }
-        .buttonStyle(EstiloFila())
         .accessibilityHint(T("fuente.abrir.a11y"))
         .accessibilityIdentifier("fuente.\(fuente.id)")
     }
