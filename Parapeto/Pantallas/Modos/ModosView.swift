@@ -20,7 +20,7 @@ struct FilaModo: View {
     var body: some View {
         Label {
             VStack(alignment: .leading, spacing: 2) {
-                Text(sesion.texto(modo.titulo))
+                Text(Nombres.enLista(modo, sesion.idioma))
                 Text(detalle)
                     .font(.footnote)
                     .foregroundStyle(.secondary)

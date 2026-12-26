@@ -1956,6 +1956,23 @@
         }
       }
     },
+    "modo.ruptura.corto" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Break-up"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ruptura"
+          }
+        }
+      }
+    },
     "modo.tamano" : {
       "extractionState" : "manual",
       "localizations" : {

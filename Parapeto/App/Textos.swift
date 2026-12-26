@@ -45,6 +45,12 @@ enum Nombres {
         }
     }
 
+    /// Título para listas. El de «Ruptura con una pareja que controla» se lee de reojo: en la
+    /// lista y en el plan va corto; dentro, entero.
+    static func enLista(_ modo: Modo, _ idioma: Idioma) -> String {
+        modo.id == "ruptura" ? T("modo.ruptura.corto") : modo.titulo.valor(en: idioma)
+    }
+
     static func coste(_ coste: Int) -> String {
         T("coste.\(min(3, max(1, coste)))")
     }

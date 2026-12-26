@@ -177,6 +177,7 @@ TEXTOS = {
 
     # P6 · Modos
     "modos.texto": ("Listas por fases para un momento concreto.", "Step-by-step lists for a specific moment."),
+    "modo.ruptura.corto": ("Ruptura", "Break-up"),
     "modo.activar": ("Fijar en el plan", "Pin to plan"),
     "modo.terminar": ("Quitar del plan", "Unpin from plan"),
     "modo.progreso": ("Fase %1$lld de %2$lld, %3$lld de %4$lld tareas", "Phase %1$lld of %2$lld, %3$lld of %4$lld tasks"),
