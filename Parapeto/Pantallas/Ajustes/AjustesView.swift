@@ -22,7 +22,6 @@ struct AjustesView: View {
     var body: some View {
         Form {
             privacidad
-            recordatorio
             plan
             acerca
             Section {
@@ -53,34 +52,13 @@ struct AjustesView: View {
         }
     }
 
-    private var recordatorio: some View {
+    private var plan: some View {
         let dias = Binding<Int>(
             get: { sesion.estado.ajustes.recordatorioDias },
             set: { nuevo in
                 Task { await sesion.fijarRecordatorio(dias: nuevo) }
             }
         )
-        return Section {
-            Picker(T("ajustes.recordatorio"), selection: dias) {
-                Text(T("ajustes.recordatorio.no")).tag(0)
-                Text(T("ajustes.recordatorio.dias", 30)).tag(30)
-                Text(T("ajustes.recordatorio.dias", 90)).tag(90)
-                Text(T("ajustes.recordatorio.dias", 180)).tag(180)
-            }
-            .accessibilityIdentifier("ajustes.recordatorio")
-        } footer: {
-            VStack(alignment: .leading, spacing: 4) {
-                if sesion.perfil?.sigilo == true {
-                    Text(T("ajustes.recordatorio.sigilo"))
-                }
-                if sesion.permisoRecordatorioDenegado {
-                    Text(T("ajustes.recordatorio.sin-permiso"))
-                }
-            }
-        }
-    }
-
-    private var plan: some View {
         let pais = Binding<Pais>(
             get: { sesion.estado.ajustes.pais },
             set: { sesion.fijarPais($0) }
@@ -92,12 +70,27 @@ struct AjustesView: View {
                 }
             }
             .accessibilityIdentifier("ajustes.pais")
+            Picker(T("ajustes.recordatorio"), selection: dias) {
+                Text(T("ajustes.recordatorio.no")).tag(0)
+                Text(T("ajustes.recordatorio.dias", 30)).tag(30)
+                Text(T("ajustes.recordatorio.dias", 90)).tag(90)
+                Text(T("ajustes.recordatorio.dias", 180)).tag(180)
+            }
+            .accessibilityIdentifier("ajustes.recordatorio")
             Button(T("ajustes.rehacer")) {
                 sesion.empezarCuestionario()
             }
             .accessibilityIdentifier("ajustes.rehacer")
         } footer: {
-            Text(T("ajustes.copia"))
+            VStack(alignment: .leading, spacing: 6) {
+                if sesion.permisoRecordatorioDenegado {
+                    Text(T("ajustes.recordatorio.sin-permiso"))
+                }
+                if sesion.perfil?.sigilo == true {
+                    Text(T("ajustes.recordatorio.sigilo"))
+                }
+                Text(T("ajustes.copia"))
+            }
         }
     }
 

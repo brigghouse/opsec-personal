@@ -66,6 +66,18 @@ struct PerfilView: View {
                 }
             }
 
+            if enFlujo, let plan = sesion.plan {
+                Section {
+                    LabeledContent(T("perfil.tareas"), value: "\(plan.totalCuenta)")
+                    if !plan.empieza.isEmpty {
+                        LabeledContent(
+                            T("perfil.primeras", plan.empieza.count),
+                            value: Nombres.minutos(plan.empieza.reduce(0) { $0 + $1.medida.minutos })
+                        )
+                    }
+                }
+            }
+
             if enFlujo {
                 if sesion.bloqueoDisponible {
                     Section {

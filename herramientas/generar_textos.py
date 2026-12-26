@@ -124,6 +124,8 @@ TEXTOS = {
         "Con tus respuestas, lo básico basta para empezar.",
         "From your answers, the basics are enough to start with.",
     ),
+    "perfil.tareas": ("Tareas en tu plan", "Tasks in your plan"),
+    "perfil.primeras": ("Las %lld primeras", "The first %lld"),
     "perfil.respuestas": ("Tus respuestas", "Your answers"),
     "perfil.sin-respuesta": ("Sin respuesta", "No answer"),
     "perfil.cambiar": ("Cambiar respuestas", "Change answers"),
@@ -225,8 +227,8 @@ TEXTOS = {
     "ajustes.recordatorio.no": ("No", "Off"),
     "ajustes.recordatorio.dias": ("Cada %lld días", "Every %lld days"),
     "ajustes.recordatorio.sigilo": (
-        "Si otra persona ve tus notificaciones, quizá prefieras dejarlo apagado.",
-        "If someone else sees your notifications, you may prefer to leave this off.",
+        "Si otra persona ve tus notificaciones, quizá prefieras dejar el recordatorio apagado.",
+        "If someone else sees your notifications, you may prefer to leave the reminder off.",
     ),
     "ajustes.recordatorio.sin-permiso": (
         "Las notificaciones de Parapeto están desactivadas en los ajustes del iPhone.",

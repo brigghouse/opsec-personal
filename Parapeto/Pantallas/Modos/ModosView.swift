@@ -18,16 +18,13 @@ struct FilaModo: View {
     }
 
     var body: some View {
-        Label {
+        FilaConSimbolo(simbolo: Nombres.simbolo(modo: modo.id)) {
             VStack(alignment: .leading, spacing: 2) {
                 Text(Nombres.enLista(modo, sesion.idioma))
                 Text(detalle)
                     .font(.footnote)
                     .foregroundStyle(.secondary)
             }
-        } icon: {
-            Image(systemName: Nombres.simbolo(modo: modo.id))
-                .foregroundStyle(Color.marca)
         }
         .padding(.vertical, 4)
     }
@@ -125,9 +122,7 @@ struct ModoDetalleView: View {
                     Text(sesion.texto(modo.resumen))
                         .foregroundStyle(.secondary)
                 }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .listRowBackground(Color.clear)
-                .listRowInsets(EdgeInsets(top: 0, leading: 4, bottom: 8, trailing: 4))
+                .comoTitulo()
             }
             Section {
                 FilaAviso(sesion.texto(modo.aviso), simbolo: "hand.raised")

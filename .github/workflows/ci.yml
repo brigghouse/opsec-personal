@@ -102,6 +102,22 @@ jobs:
           [ -f "$RUNNER_TEMP/xcodebuild.log" ] && grep -nE "error:|failed|FAILED" "$RUNNER_TEMP/xcodebuild.log" | head -80 || true
           [ -f "$RUNNER_TEMP/xcodebuild.log" ] && tail -60 "$RUNNER_TEMP/xcodebuild.log" || true
 
+      # Las capturas con su nombre, para mirarlas sin bajar el .xcresult entero.
+      - name: Sacar las capturas
+        if: always()
+        run: |
+          [ -d "$RUNNER_TEMP/Parapeto.xcresult" ] || exit 0
+          xcrun xcresulttool export attachments --path "$RUNNER_TEMP/Parapeto.xcresult" --output-path "$RUNNER_TEMP/capturas"
+
+      - name: Guardar las capturas
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: capturas-pruebas
+          path: ${{ runner.temp }}/capturas
+          retention-days: 3
+          if-no-files-found: ignore
+
       - name: Guardar el resultado de las pruebas
         if: always()
         uses: actions/upload-artifact@v4

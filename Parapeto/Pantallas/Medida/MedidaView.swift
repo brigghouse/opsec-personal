@@ -89,9 +89,7 @@ struct MedidaView: View {
                     .foregroundStyle(.secondary)
                     .accessibilityLabel(costeA11y)
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .listRowBackground(Color.clear)
-            .listRowInsets(EdgeInsets(top: 0, leading: 4, bottom: 8, trailing: 4))
+            .comoTitulo()
         }
     }
 
@@ -198,8 +196,12 @@ struct MedidaView: View {
         if let textoEstado {
             ViewThatFits(in: .horizontal) {
                 HStack { estadoYDeshacer(textoEstado) }
-                VStack { estadoYDeshacer(textoEstado) }
+                VStack(alignment: .leading) { estadoYDeshacer(textoEstado) }
             }
+            .padding(.leading, 20)
+            .padding(.trailing, 8)
+            .frame(minHeight: 56)
+            .sobreVidrio()
         } else {
             BotonPrincipal(T("medida.hecha")) {
                 marcar(.hecha)
@@ -210,18 +212,22 @@ struct MedidaView: View {
 
     @ViewBuilder
     private func estadoYDeshacer(_ texto: String) -> some View {
-        Label(texto, systemImage: simboloEstado)
-            .font(.headline)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .accessibilityElement(children: .combine)
-            .accessibilityFocused($focoEnEstado)
-            .accessibilityIdentifier("medida.estado")
+        HStack(spacing: 8) {
+            Image(systemName: simboloEstado)
+                .foregroundStyle(Color.marca)
+            Text(texto)
+        }
+        .font(.headline)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .accessibilityElement(children: .combine)
+        .accessibilityFocused($focoEnEstado)
+        .accessibilityIdentifier("medida.estado")
         Button(T("medida.deshacer")) {
             marcar(.pendiente)
         }
-        .buttonStyle(.bordered)
-        .buttonBorderShape(.capsule)
-        .controlSize(.large)
+        .padding(.horizontal, 12)
+        .frame(minHeight: 44)
+        .contentShape(Rectangle())
         .accessibilityIdentifier("medida.deshacer")
     }
 

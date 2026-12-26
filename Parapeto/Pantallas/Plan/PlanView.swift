@@ -84,7 +84,7 @@ struct PlanView: View {
 
     private func anillos(_ plan: Plan) -> some View {
         let areas = Area.allCases.filter { plan.cuenta(en: $0).total > 0 }
-        let columnas = Array(repeating: GridItem(.flexible(), spacing: 0), count: tipo.isAccessibilitySize ? 3 : 6)
+        let columnas = Array(repeating: GridItem(.flexible(), spacing: 0), count: tipo.isAccessibilitySize ? 3 : max(areas.count, 1))
 
         return LazyVGrid(columns: columnas, spacing: 12) {
             ForEach(areas, id: \.self) { area in

@@ -24,7 +24,7 @@ struct ConfirmaSalida: ViewModifier {
     }
 
     func body(content: Content) -> some View {
-        content.confirmationDialog(titulo, isPresented: presentada, titleVisibility: .visible, presenting: salida) { destino in
+        content.alert(titulo, isPresented: presentada, presenting: salida) { destino in
             switch destino {
             case .llamada:
                 Button(T("salida.llamada.confirmar")) { alConfirmar(destino) }

@@ -245,13 +245,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "If someone else sees your notifications, you may prefer to leave this off."
+            "value" : "If someone else sees your notifications, you may prefer to leave the reminder off."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Si otra persona ve tus notificaciones, quizá prefieras dejarlo apagado."
+            "value" : "Si otra persona ve tus notificaciones, quizá prefieras dejar el recordatorio apagado."
           }
         }
       }
@@ -2160,6 +2160,23 @@
         }
       }
     },
+    "perfil.primeras" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The first %lld"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las %lld primeras"
+          }
+        }
+      }
+    },
     "perfil.respuestas" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2207,6 +2224,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sin respuesta"
+          }
+        }
+      }
+    },
+    "perfil.tareas" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tasks in your plan"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tareas en tu plan"
           }
         }
       }

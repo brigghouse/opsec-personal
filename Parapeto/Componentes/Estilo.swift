@@ -101,12 +101,58 @@ struct FilaAviso: View {
     }
 
     var body: some View {
-        Label {
+        FilaConSimbolo(simbolo: simbolo) {
             Text(texto)
                 .font(.subheadline)
-        } icon: {
+        }
+    }
+}
+
+/// Símbolo y texto alineados arriba. Con la letra de accesibilidad, el símbolo pasa encima:
+/// al lado, el texto se partiría palabra a palabra.
+struct FilaConSimbolo<Contenido: View>: View {
+    let simbolo: String
+    private let contenido: Contenido
+
+    @Environment(\.dynamicTypeSize) private var tipo
+
+    init(simbolo: String, @ViewBuilder contenido: () -> Contenido) {
+        self.simbolo = simbolo
+        self.contenido = contenido()
+    }
+
+    var body: some View {
+        let disposicion = tipo.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8))
+            : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: 12))
+        disposicion {
             Image(systemName: simbolo)
+                .imageScale(.large)
                 .foregroundStyle(Color.marca)
+                .frame(minWidth: 28)
+                .accessibilityHidden(true)
+            contenido
+        }
+    }
+}
+
+extension View {
+    /// Título de una pantalla de detalle dentro de la lista, sin celda. El margen evita que la
+    /// esquina redondeada de la celda recorte la primera letra.
+    func comoTitulo() -> some View {
+        self.frame(maxWidth: .infinity, alignment: .leading)
+            .listRowBackground(Color.clear)
+            .listRowInsets(EdgeInsets(top: 8, leading: 16, bottom: 8, trailing: 16))
+    }
+
+    /// Una cápsula de vidrio al pie, para un estado con su acción.
+    @ViewBuilder
+    func sobreVidrio() -> some View {
+        let forma = RoundedRectangle(cornerRadius: 28, style: .continuous)
+        if #available(iOS 26.0, *) {
+            glassEffect(.regular, in: forma)
+        } else {
+            background(.regularMaterial, in: forma)
         }
     }
 }
@@ -117,10 +163,15 @@ struct CabeceraSeccion: View {
     var dato: String?
     var datoAccesible: String?
 
+    @Environment(\.dynamicTypeSize) private var tipo
+
     var body: some View {
-        HStack(alignment: .firstTextBaseline) {
+        let disposicion = tipo.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4))
+            : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: 8))
+        disposicion {
             Text(titulo)
-            Spacer(minLength: 8)
+                .frame(maxWidth: .infinity, alignment: .leading)
             if let dato {
                 Text(dato)
                     .font(.subheadline)
