@@ -233,6 +233,7 @@ TEXTOS = {
     # P7 · Ayuda
     "ayuda.peligro": ("Si hay peligro ahora", "If you are in danger now"),
     "ayuda.llamar": ("Llamar al %@", "Call %@"),
+    "ayuda.correo": ("Correo: %@", "Email: %@"),
     "ayuda.abrir-web": ("Abrir web", "Open website"),
     "ayuda.sin-verificar": (
         "Consulta el teléfono y el horario en su web.",
@@ -240,14 +241,18 @@ TEXTOS = {
     ),
     "salida.llamada.titulo": ("¿Llamar al %@?", "Call %@?"),
     "salida.llamada.mensaje": (
-        "La llamada puede quedar en el registro de este teléfono.",
-        "The call may show in this phone's call log.",
+        "La llamada puede quedar en el registro de este teléfono, en otros dispositivos con tu cuenta y en "
+        "la factura. Si te preocupa que alguien lo vea, llama desde otro teléfono.",
+        "The call may show in this phone's call log, on other devices with your account and on the bill. "
+        "If you are worried someone will see it, call from another phone.",
     ),
     "salida.llamada.confirmar": ("Llamar", "Call"),
     "salida.enlace.titulo": ("¿Abrir en el navegador?", "Open in the browser?"),
     "salida.enlace.mensaje": (
-        "La página quedará en el historial del navegador.",
-        "The page will stay in the browser's history.",
+        "La página quedará en el historial del navegador y puede verse en otros dispositivos con tu cuenta. "
+        "Si te preocupa que alguien la vea, usa otro dispositivo.",
+        "The page will stay in the browser's history and may show on other devices with your account. "
+        "If you are worried someone will see it, use another device.",
     ),
     "salida.enlace.confirmar": ("Abrir", "Open"),
 
@@ -289,10 +294,11 @@ TEXTOS = {
     ),
     "limites.bloqueo": (
         "El bloqueo evita que quien coja el teléfono desbloqueado abra Parapeto. No protege frente a quien "
-        "conoce el código del iPhone, y la app no oculta que está instalada.",
+        "conoce el código del iPhone. La app no oculta que está instalada y, aunque la elimines, sigue en tu "
+        "historial de compras del App Store.",
         "The lock stops someone who picks up your unlocked phone from opening Parapeto. It does not "
-        "protect against someone who knows the iPhone passcode, and the app does not hide that it is "
-        "installed.",
+        "protect against someone who knows the iPhone passcode. The app does not hide that it is installed "
+        "and, even if you delete it, it stays in your App Store purchase history.",
     ),
     "privacidad.1": (
         "Parapeto no recoge ningún dato. No tiene cuentas, analítica ni publicidad, y no se conecta a internet.",

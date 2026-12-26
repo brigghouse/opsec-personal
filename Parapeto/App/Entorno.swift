@@ -5,7 +5,8 @@ import Nucleo
 ///
 /// Argumentos para pruebas de interfaz (sección 12 del plan):
 /// `-pruebas-memoria` (nada toca el disco ni sale de la app), `-pruebas-perfil A|B|C|D`
-/// (precarga un perfil de la sección 6.5), `-pruebas-autenticador ok|falla`,
+/// (precarga un perfil de la sección 6.5), `-pruebas-autenticador ok|falla|una-vez`,
+/// `-pruebas-pais es|gb|otro`,
 /// `-pruebas-bloqueo` (arranca con el bloqueo activado) y `-pruebas-fecha <ISO 8601>`.
 @MainActor
 enum Entorno {
@@ -57,7 +58,17 @@ enum Entorno {
         Idioma.preferido(Bundle.main.preferredLocalizations)
     }
 
-    static func dependencias(argumentos: [String] = ProcessInfo.processInfo.arguments) -> Dependencias {
+    /// Los argumentos `-pruebas-…` solo valen en Debug: en la app publicada nadie debe poder
+    /// arrancarla con un autenticador que siempre dice que sí.
+    static var argumentosDePrueba: [String] {
+        #if DEBUG
+        return ProcessInfo.processInfo.arguments
+        #else
+        return []
+        #endif
+    }
+
+    static func dependencias(argumentos: [String] = argumentosDePrueba) -> Dependencias {
         let memoria = argumentos.contains("-pruebas-memoria")
 
         var reloj: () -> Date = { Date() }
@@ -69,6 +80,7 @@ enum Entorno {
         let autenticador: any Autenticador
         switch valor(tras: "-pruebas-autenticador", en: argumentos) {
         case "ok": autenticador = AutenticadorFalso(disponible: true, exito: true)
+        case "una-vez": autenticador = AutenticadorFalso(disponible: true, exito: true, maximoExitos: 1)
         case "falla": autenticador = AutenticadorFalso(disponible: true, exito: false)
         default: autenticador = memoria ? AutenticadorFalso(disponible: false, exito: false) : AutenticadorLocal()
         }
@@ -79,7 +91,9 @@ enum Entorno {
             var estado: Estado?
             if let letra = valor(tras: "-pruebas-perfil", en: argumentos),
                let respuestas = respuestasDePrueba(letra, fecha: reloj()) {
-                var precargado = Estado.inicial(pais: .es)
+                var precargado = Estado.inicial(
+                    pais: valor(tras: "-pruebas-pais", en: argumentos).flatMap(Pais.init(rawValue:)) ?? .es
+                )
                 precargado.respuestas = respuestas
                 precargado.ajustes.bienvenidaVista = true
                 precargado.ajustes.bloqueo = argumentos.contains("-pruebas-bloqueo")
@@ -92,6 +106,8 @@ enum Entorno {
             almacen = AlmacenFichero(directorio: directorio)
             carpetas = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)
                 + [FileManager.default.temporaryDirectory]
+                + FileManager.default.urls(for: .libraryDirectory, in: .userDomainMask)
+                    .map { $0.appendingPathComponent("Saved Application State", isDirectory: true) }
         }
 
         return Dependencias(

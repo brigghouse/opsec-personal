@@ -221,6 +221,34 @@ final class SesionTests: XCTestCase {
         XCTAssertNil(futuro.sesion.problemaDatos)
     }
 
+    /// Arrancar con el iPhone bloqueado no es tener los datos dañados: al volver se leen, y
+    /// el bloqueo de la app sigue en su sitio.
+    func testDatosProtegidosSeReleenAlVolver() async {
+        let banco = BancoDePruebas(perfil: "B", bloqueo: true, autenticacion: false, datos: "protegidos")
+        XCTAssertEqual(banco.sesion.problemaDatos, .ilegibles)
+        await banco.sesion.alVolverActiva()
+        XCTAssertEqual(banco.sesion.problemaDatos, .ilegibles)
+
+        banco.hacerAccesible()
+        await banco.sesion.alVolverActiva()
+        XCTAssertNil(banco.sesion.problemaDatos)
+        XCTAssertTrue(banco.hayPlan)
+        XCTAssertTrue(banco.sesion.bloqueada, "Releer los datos no salta el bloqueo")
+        XCTAssertTrue(banco.sesion.autenticacionFallida)
+    }
+
+    /// Si solo falla una carpeta volátil, los datos ya no están: la memoria también se vacía.
+    func testBorradoVaciaLaMemoriaAunqueFalleUnaCarpeta() throws {
+        let noEsCarpeta = FileManager.default.temporaryDirectory.appendingPathComponent("no-carpeta-\(UUID().uuidString)")
+        try Data("x".utf8).write(to: noEsCarpeta)
+        defer { try? FileManager.default.removeItem(at: noEsCarpeta) }
+        let banco = BancoDePruebas(perfil: "B", carpetas: [noEsCarpeta])
+        XCTAssertTrue(banco.hayPlan)
+        XCTAssertTrue(banco.sesion.borrarTodo())
+        XCTAssertFalse(banco.hayPlan)
+        XCTAssertFalse(banco.bienvenidaVista)
+    }
+
     // MARK: Textos
 
     func testTextosDeLaInterfaz() {

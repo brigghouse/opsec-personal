@@ -57,7 +57,11 @@ final class AutenticadorFalso: Autenticador {
     let exito: Bool
     private(set) var intentos = 0
 
-    init(disponible: Bool = true, exito: Bool = true) {
+    /// Tras estos aciertos, falla: para probar qué se ve al volver a la app bloqueada.
+    let maximoExitos: Int
+
+    init(disponible: Bool = true, exito: Bool = true, maximoExitos: Int = .max) {
+        self.maximoExitos = maximoExitos
         self.disponible = disponible
         self.hayBiometria = disponible
         self.exito = exito
@@ -67,6 +71,6 @@ final class AutenticadorFalso: Autenticador {
 
     func autenticar(razon: String) async -> Bool {
         intentos += 1
-        return exito
+        return exito && intentos <= maximoExitos
     }
 }

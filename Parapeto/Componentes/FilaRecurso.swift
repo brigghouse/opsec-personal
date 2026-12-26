@@ -25,6 +25,13 @@ struct FilaRecurso: View {
                     .foregroundStyle(Tema.Tinte.tinta3)
                     .sinTruncar()
             }
+            if recurso.verificado != nil, let correo = recurso.correo {
+                Text(T("ayuda.correo", correo))
+                    .font(Tema.Letra.pie)
+                    .foregroundStyle(Tema.Tinte.tinta3)
+                    .sinTruncar()
+                    .textSelection(.enabled)
+            }
             if recurso.telefonoVisible != nil, let nota = recurso.nota {
                 Text(nota.valor(en: idioma))
                     .font(Tema.Letra.pie)

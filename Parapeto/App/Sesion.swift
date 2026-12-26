@@ -336,8 +336,22 @@ final class Sesion {
         intentoAutomatico = false
     }
 
+    /// Con el iPhone bloqueado, iOS no deja leer ni escribir el fichero. Si la app arrancó o
+    /// guardó en ese momento, los datos no están dañados: se vuelve a intentar al activarse.
+    private func releerSiHaceFalta() {
+        if problemaDatos == .ilegibles, let cargado = try? dependencias.almacen.cargar() {
+            estado = cargado
+            problemaDatos = nil
+            bloqueada = cargado.ajustes.bloqueo && dependencias.autenticador.disponible
+            intentoAutomatico = false
+        } else if falloGuardado {
+            guardar()
+        }
+    }
+
     /// Al arrancar o volver: un solo intento automático de desbloqueo, y el recordatorio al día.
     func alVolverActiva() async {
+        releerSiHaceFalta()
         refrescarDetectadas()
         recalcular()
         if bloqueada {
@@ -366,7 +380,10 @@ final class Sesion {
         do {
             try Borrado.ejecutar(almacen: dependencias.almacen, vaciando: dependencias.carpetasVolatiles)
         } catch {
-            return false
+            // Puede haber fallado solo una carpeta volátil, que no guarda nada de la app. Si los
+            // datos ya no están, hay que vaciar la memoria: si no, el siguiente cambio los
+            // volvería a escribir. Si siguen ahí, se dice y se puede repetir.
+            guard let resto = try? dependencias.almacen.cargar(), resto == Estado.inicial() else { return false }
         }
         estado = Estado.inicial(pais: Pais.desde(region: dependencias.region))
         problemaDatos = nil

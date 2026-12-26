@@ -330,13 +330,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ (%2$@)"
+            "value" : "%1$@ (%2$@) · steps for iOS %3$@"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ (%2$@)"
+            "value" : "%1$@ (%2$@) · pasos para iOS %3$@"
           }
         }
       }
@@ -562,6 +562,23 @@
         }
       }
     },
+    "ayuda.correo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Email: %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Correo: %@"
+          }
+        }
+      }
+    },
     "ayuda.llamar" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -619,13 +636,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A few questions about what you want to protect, and from whom. From those, Parapeto sorts what you can do on your iPhone today and what can wait."
+            "value" : "Seven questions about what you want to protect, and from whom. From those, Parapeto sorts what you can do on your iPhone today and what can wait."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Unas pocas preguntas sobre lo que quieres proteger y de quién. Con eso, Parapeto ordena lo que puedes hacer hoy en tu iPhone y lo que puede esperar."
+            "value" : "Siete preguntas sobre lo que quieres proteger y de quién. Con eso, Parapeto ordena lo que puedes hacer hoy en tu iPhone y lo que puede esperar."
           }
         }
       }
@@ -1826,13 +1843,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The lock stops someone who picks up your unlocked phone from opening Parapeto. It does not protect against someone who knows the iPhone passcode, and the app does not hide that it is installed."
+            "value" : "The lock stops someone who picks up your unlocked phone from opening Parapeto. It does not protect against someone who knows the iPhone passcode. The app does not hide that it is installed and, even if you delete it, it stays in your App Store purchase history."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "El bloqueo evita que quien coja el teléfono desbloqueado abra Parapeto. No protege frente a quien conoce el código del iPhone, y la app no oculta que está instalada."
+            "value" : "El bloqueo evita que quien coja el teléfono desbloqueado abra Parapeto. No protege frente a quien conoce el código del iPhone. La app no oculta que está instalada y, aunque la elimines, sigue en tu historial de compras del App Store."
           }
         }
       }
@@ -2166,13 +2183,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Names may differ slightly depending on your version of iOS or the app."
+            "value" : "Checked on iOS %@. Names may differ slightly in other versions."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Los nombres pueden cambiar un poco según tu versión de iOS o de la app."
+            "value" : "Comprobado en iOS %@. En otras versiones los nombres pueden cambiar un poco."
           }
         }
       }
@@ -3135,13 +3152,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The page will stay in the browser's history."
+            "value" : "The page will stay in the browser's history and may show on other devices with your account. If you are worried someone will see it, use another device."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La página quedará en el historial del navegador."
+            "value" : "La página quedará en el historial del navegador y puede verse en otros dispositivos con tu cuenta. Si te preocupa que alguien la vea, usa otro dispositivo."
           }
         }
       }
@@ -3186,13 +3203,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The call may show in this phone's call log."
+            "value" : "The call may show in this phone's call log, on other devices with your account and on the bill. If you are worried someone will see it, call from another phone."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La llamada puede quedar en el registro de este teléfono."
+            "value" : "La llamada puede quedar en el registro de este teléfono, en otros dispositivos con tu cuenta y en la factura. Si te preocupa que alguien lo vea, llama desde otro teléfono."
           }
         }
       }

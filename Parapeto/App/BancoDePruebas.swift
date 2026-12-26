@@ -17,6 +17,27 @@ private struct AlmacenRoto: Almacen {
     func borrar() throws {}
 }
 
+/// Almacén que al principio no se puede leer y luego sí: el fichero protegido mientras el
+/// iPhone está bloqueado.
+final class AlmacenProtegido: Almacen, @unchecked Sendable {
+    private let interior: AlmacenMemoria
+    var accesible = false
+
+    init(estado: Estado) { interior = AlmacenMemoria(estado: estado) }
+
+    func cargar() throws -> Estado {
+        guard accesible else { throw ErrorAlmacen.corrupto("protegido") }
+        return try interior.cargar()
+    }
+
+    func guardar(_ estado: Estado) throws {
+        guard accesible else { throw ErrorAlmacen.escritura("protegido") }
+        try interior.guardar(estado)
+    }
+
+    func borrar() throws { try interior.borrar() }
+}
+
 /// Una `Sesion` con dobles, para las pruebas unitarias de la app. Sus lecturas devuelven
 /// tipos básicos: así el paquete de pruebas no necesita enlazar `Nucleo` por su cuenta.
 @MainActor
@@ -27,10 +48,11 @@ struct BancoDePruebas {
     let autenticador: AutenticadorFalso
     let programador: ProgramadorFalso
     let abridor: AbridorFalso
+    private let protegido: AlmacenProtegido?
 
     /// - Parameters:
     ///   - perfil: letra de un perfil de la sección 6.5 del plan, o `nil` para una instalación nueva.
-    ///   - datos: `"bien"`, `"ilegibles"` o `"futuros"`.
+    ///   - datos: `"bien"`, `"ilegibles"`, `"futuros"` o `"protegidos"` (ilegibles hasta `hacerAccesible()`).
     init(
         perfil: String? = nil,
         bloqueo: Bool = false,
@@ -38,7 +60,8 @@ struct BancoDePruebas {
         autenticacion: Bool = true,
         permiso: Bool = true,
         pais: String = "es",
-        datos: String = "bien"
+        datos: String = "bien",
+        carpetas: [URL] = []
     ) {
         var estado = Estado.inicial(pais: Pais(rawValue: pais) ?? .otro)
         if let perfil, let respuestas = Entorno.respuestasDePrueba(perfil, fecha: Self.fecha) {
@@ -48,7 +71,10 @@ struct BancoDePruebas {
         estado.ajustes.bloqueo = bloqueo
 
         let almacen: any Almacen
+        let protegido = datos == "protegidos" ? AlmacenProtegido(estado: estado) : nil
+        self.protegido = protegido
         switch datos {
+        case "protegidos": almacen = protegido ?? AlmacenProtegido(estado: estado)
         case "ilegibles": almacen = AlmacenRoto(futuro: false)
         case "futuros": almacen = AlmacenRoto(futuro: true)
         default: almacen = AlmacenMemoria(estado: estado)
@@ -67,12 +93,15 @@ struct BancoDePruebas {
             programador: programador,
             abridor: abridor,
             reloj: { fecha },
-            carpetasVolatiles: [],
+            carpetasVolatiles: carpetas,
             region: "ES",
             idioma: .es,
             versionIOS: VersionIOS(mayor: 26)
         ))
     }
+
+    /// El iPhone se desbloquea y el fichero vuelve a poder leerse.
+    func hacerAccesible() { protegido?.accesible = true }
 
     // MARK: Lecturas en tipos básicos
 
