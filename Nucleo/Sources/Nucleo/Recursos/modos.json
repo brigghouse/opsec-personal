@@ -215,8 +215,8 @@
                 "en": "Use Airplane Mode when you do not need a signal"
               },
               "detalle": {
-                "es": "Con el modo avión el teléfono deja de registrarse en las antenas cercanas. Comprueba en el centro de control que wifi y Bluetooth también quedan apagados. Reduce el rastro de ubicación, no lo elimina.",
-                "en": "In Airplane Mode the phone stops registering with nearby masts. Check in Control Centre that Wi-Fi and Bluetooth are off too. It reduces your location trail; it does not remove it."
+                "es": "Con el modo avión el teléfono deja de conectarse a las antenas, pero tampoco puedes llamar ni avisar: desactívalo si necesitas ayuda. Comprueba en Ajustes que wifi y Bluetooth también están apagados. Reduce el rastro de ubicación, no lo elimina.",
+                "en": "In Airplane Mode the phone stops connecting to masts, but you cannot call or alert anyone either: turn it off if you need help. Check in Settings that Wi-Fi and Bluetooth are off too. It reduces your location trail; it does not remove it."
               },
               "fuentes": [
                 "eff",
@@ -249,8 +249,8 @@
                 "en": "Take care over who you capture"
               },
               "detalle": {
-                "es": "Graba planos generales o lo que quieras documentar, y evita primeros planos de caras, tatuajes o ropa reconocible de otras personas: una imagen puede traerles problemas a ellas.",
-                "en": "Film wide shots or whatever you want to document, and avoid close-ups of other people's faces, tattoos or recognisable clothing: an image can cause trouble for them."
+                "es": "Evita primeros planos de caras, tatuajes o ropa reconocible: una imagen puede traer problemas a otras personas. Grabar o difundir imágenes de la policía tiene límites en algunos países; en España pueden multarte si ponen en peligro a los agentes. Infórmate antes.",
+                "en": "Avoid close-ups of faces, tattoos or recognisable clothing: an image can cause trouble for others. Filming police or sharing the images is restricted in some countries; in Spain you can be fined if they put officers in danger. Check first."
               },
               "fuentes": [
                 "eff",
@@ -457,8 +457,8 @@
       "en": "Leaving a controlling partner"
     },
     "resumen": {
-      "es": "Primero lo que no se nota, después cortar accesos cuando sea seguro, y al final recuperar tu espacio.",
-      "en": "First the things that go unnoticed, then cutting access when it is safe, and finally reclaiming your space."
+      "es": "Primero mirar y prepararte sin cambiar nada, después cortar accesos cuando sea seguro, y al final recuperar tu espacio.",
+      "en": "First look and prepare without changing anything, then cut access when it is safe, and finally reclaim your space."
     },
     "aviso": {
       "es": "Si esa persona puede ver este teléfono, quizá vea también esta app. Si crees que corres peligro, habla antes con un servicio especializado: te ayudan a hacer un plan. Cortar accesos de golpe puede notarse; elige tú el momento.",
@@ -468,8 +468,8 @@
       {
         "id": "preparate",
         "titulo": {
-          "es": "Prepárate (no se nota)",
-          "en": "Prepare (goes unnoticed)"
+          "es": "Prepárate sin cambiar nada",
+          "en": "Prepare without changing anything"
         },
         "elementos": [
           {
@@ -497,8 +497,8 @@
                 "en": "Speak to a specialist service"
               },
               "detalle": {
-                "es": "Los servicios de apoyo ayudan a preparar un plan de seguridad antes de hacer cambios que se notan. En Ayuda tienes los contactos. La llamada queda en el registro del teléfono y la web en el historial.",
-                "en": "Support services help you prepare a safety plan before making changes that will be noticed. Help lists the contacts. The call stays in the phone's call log and the website in the browsing history."
+                "es": "Los servicios de apoyo ayudan a preparar un plan de seguridad antes de hacer cambios que se notan. En Ayuda tienes los contactos. La llamada puede quedar en el registro del teléfono y en la factura, y la web en el historial: si te preocupa, usa otro teléfono.",
+                "en": "Support services help you prepare a safety plan before making changes that get noticed. Help has the contacts. A call may stay in the phone log and on the bill, and a website in the history: if that worries you, use another phone."
               },
               "fuentes": [
                 "refuge"
@@ -519,9 +519,6 @@
           },
           {
             "medida": "iphone.dispositivos-cuenta"
-          },
-          {
-            "medida": "iphone.previsualizaciones"
           }
         ]
       },
@@ -534,6 +531,9 @@
         "elementos": [
           {
             "medida": "iphone.cortar-compartido"
+          },
+          {
+            "medida": "iphone.previsualizaciones"
           },
           {
             "medida": "iphone.codigo"

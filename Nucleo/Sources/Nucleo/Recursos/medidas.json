@@ -39,8 +39,8 @@
         "en": "It takes slightly longer whenever the iPhone does not recognise your face or fingerprint."
       },
       "aviso": {
-        "es": "Si otra persona conocía tu código, notará que ya no funciona. Elige tú el momento de cambiarlo.",
-        "en": "If someone else knew your passcode, they will notice it no longer works. Choose your own moment to change it."
+        "es": "Si otra persona conocía tu código, notará que ya no funciona y puede exigirte el nuevo. Si eso te pone en riesgo, habla antes con un servicio de apoyo.",
+        "en": "If someone else knew your passcode, they will notice it no longer works and may demand the new one. If that puts you at risk, speak to a support service first."
       },
       "coste": 1,
       "impacto": 3,
@@ -55,7 +55,7 @@
         "adversario:autoridad": 15,
         "adversario:conocido": 15
       },
-      "visible": false,
+      "visible": true,
       "autocomprobacion": "codigo",
       "revisarCadaDias": null,
       "pasosVerificados": false,
@@ -130,8 +130,8 @@
         "en": "Turn on Stolen Device Protection"
       },
       "porque": {
-        "es": "Si alguien te ve teclear el código y luego te quita el teléfono, podría cambiar la contraseña de tu Cuenta de Apple en minutos. Con esta opción, esos cambios piden tu cara o tu huella y, lejos de tus lugares habituales, una hora de espera.",
-        "en": "If someone watches you type your passcode and then takes the phone, they could change your Apple Account password within minutes. With this option, those changes need your face or fingerprint and, away from familiar places, an hour's wait."
+        "es": "Si alguien te ve teclear el código y luego te quita el teléfono, podría cambiar la contraseña de tu Cuenta de Apple en minutos. Con esta opción, fuera de tus lugares habituales esos cambios piden tu cara o tu huella y una hora de espera.",
+        "en": "If someone watches you type your passcode and then takes the phone, they could change your Apple Account password within minutes. With this option, away from familiar places those changes need your face or fingerprint and an hour's wait."
       },
       "pasos": [
         {
@@ -147,8 +147,8 @@
           "en": "Turn the protection on."
         },
         {
-          "es": "Elige «En ubicaciones no conocidas» o «Siempre» para decidir cuándo se aplica la espera.",
-          "en": "Choose Away from Familiar Locations or Always to decide when the delay applies."
+          "es": "Elige cuándo se aplica. «Siempre» protege también en casa; «En ubicaciones no conocidas» no protege en tus lugares habituales: elige «Siempre» si te preocupa alguien cercano.",
+          "en": "Choose when it applies. Always covers you at home too; Away from Familiar Locations does not protect you in the places you usually go: choose Always if you are worried about someone close."
         }
       ],
       "comprobacion": {
@@ -156,8 +156,8 @@
         "en": "On that screen, Stolen Device Protection shows as on."
       },
       "costeTexto": {
-        "es": "Algunos cambios de seguridad tardan una hora si no estás en casa o en el trabajo.",
-        "en": "Some security changes take an hour when you are not at home or at work."
+        "es": "Algunos cambios de seguridad tardan una hora: solo fuera de tus lugares habituales o, si eliges «Siempre», en todas partes.",
+        "en": "Some security changes take an hour: only away from familiar places or, if you choose Always, everywhere."
       },
       "aviso": null,
       "coste": 1,
@@ -279,7 +279,10 @@
         "es": "Tendrás que desbloquear para usar esos atajos.",
         "en": "You will have to unlock to use those shortcuts."
       },
-      "aviso": null,
+      "aviso": {
+        "es": "Si otra persona usa tu iPhone, puede notar que estos accesos han dejado de funcionar.",
+        "en": "If someone else uses your iPhone, they may notice these shortcuts have stopped working."
+      },
       "coste": 1,
       "impacto": 2,
       "minutos": 5,
@@ -293,7 +296,7 @@
         "adversario:conocido": 10,
         "contexto:manifestacion": 10
       },
-      "visible": false,
+      "visible": true,
       "autocomprobacion": null,
       "revisarCadaDias": null,
       "pasosVerificados": false,
@@ -335,7 +338,10 @@
         "es": "Con «Nunca» tendrás que abrir cada app para leer el mensaje.",
         "en": "With Never you will have to open each app to read the message."
       },
-      "aviso": null,
+      "aviso": {
+        "es": "Si alguien mira tu pantalla a menudo, puede notar que el texto ya no sale. Elige tú el momento.",
+        "en": "If someone often looks at your screen, they may notice the text no longer appears. Choose your own moment."
+      },
       "coste": 1,
       "impacto": 2,
       "minutos": 2,
@@ -349,7 +355,7 @@
         "adversario:autoridad": 10,
         "activo:comunicaciones": 10
       },
-      "visible": false,
+      "visible": true,
       "autocomprobacion": null,
       "revisarCadaDias": null,
       "pasosVerificados": false,
@@ -392,8 +398,8 @@
         "en": "If it erases, you will have to restore the backup or set the iPhone up from scratch."
       },
       "aviso": {
-        "es": "Si hay niños u otras personas que puedan teclear códigos al azar, puedes perder los datos. Sin copia de seguridad no se recuperan.",
-        "en": "If children or others might type random passcodes, you could lose your data. Without a backup it cannot be recovered."
+        "es": "Un niño, o alguien que quiera destruir tus datos, puede provocar el borrado tecleando códigos. Sin copia de seguridad no se recuperan. Si guardas pruebas en el iPhone, ponlas antes a salvo en otro sitio.",
+        "en": "A child, or someone who wants to destroy your data, could trigger the erase by typing passcodes. Without a backup it cannot be recovered. If you keep evidence on the iPhone, store it safely elsewhere first."
       },
       "coste": 2,
       "impacto": 2,
@@ -454,8 +460,8 @@
         "en": "None: after typing the passcode, everything works as before."
       },
       "aviso": {
-        "es": "Si mantienes los botones demasiado tiempo, el iPhone puede llamar a emergencias. Suelta al ver los controles.",
-        "en": "If you hold the buttons too long, the iPhone may call the emergency services. Let go when you see the sliders."
+        "es": "Si mantienes los botones demasiado tiempo, el iPhone puede llamar a emergencias y después enviar tu ubicación a tus contactos de emergencia. Comprueba en la app Salud quiénes son.",
+        "en": "If you hold the buttons too long, the iPhone may call the emergency services and then text your location to your emergency contacts. Check who they are in the Health app."
       },
       "coste": 1,
       "impacto": 2,
@@ -580,8 +586,8 @@
           "en": "Select what you want to stop sharing and confirm."
         },
         {
-          "es": "Si necesitas cortarlo todo de una vez, vuelve atrás y toca «Restablecimiento de emergencia».",
-          "en": "If you need to cut everything at once, go back and tap Emergency Reset."
+          "es": "«Restablecimiento de emergencia» lo corta todo a la vez y con todas las personas. Es lo que más se nota: úsalo solo si estás a salvo.",
+          "en": "Emergency Reset cuts everything at once and with everyone. It is the most noticeable option: use it only if you are safe."
         }
       ],
       "comprobacion": {
@@ -593,8 +599,8 @@
         "en": "You lose what was handy to share, such as seeing where the other person is."
       },
       "aviso": {
-        "es": "La otra persona puede notar que ya no ve tu ubicación o tus datos. Hazlo cuando sea seguro para ti.",
-        "en": "The other person may notice they can no longer see your location or data. Do it when it is safe for you."
+        "es": "La otra persona puede notar que ya no ve tu ubicación o tus datos. Guarda antes las pruebas que necesites y hazlo cuando sea seguro para ti, mejor con apoyo.",
+        "en": "The other person may notice they can no longer see your location or data. Save any evidence you need first and do it when it is safe for you, ideally with support."
       },
       "coste": 2,
       "impacto": 3,
@@ -723,8 +729,8 @@
         "en": "None for looking. Removing a work profile may cut off company email or network access."
       },
       "aviso": {
-        "es": "Esta revisión no detecta programas espía avanzados. Si sospechas de uno, pide ayuda especializada desde otro dispositivo.",
-        "en": "This check does not detect advanced spyware. If you suspect it, ask for specialist help from another device."
+        "es": "Eliminar un perfil lo puede notar quien lo instaló. Esta revisión no detecta programas espía avanzados: si sospechas de uno, pide ayuda especializada desde otro dispositivo.",
+        "en": "Whoever installed a profile may notice if you remove it. This check does not detect advanced spyware: if you suspect it, ask for specialist help from another device."
       },
       "coste": 1,
       "impacto": 2,
@@ -789,7 +795,10 @@
         "es": "Alguna app volverá a pedirte permiso o funcionará peor hasta que se lo des.",
         "en": "Some apps will ask again or work less well until you grant access."
       },
-      "aviso": null,
+      "aviso": {
+        "es": "Si compartes ubicación con alguien mediante una app, quitarle el permiso puede notarse o avisar a esa persona. Hazlo cuando sea seguro para ti.",
+        "en": "If you share your location with someone through an app, removing its permission may be noticed or may alert them. Do it when it is safe for you."
+      },
       "coste": 2,
       "impacto": 2,
       "minutos": 15,
@@ -803,7 +812,7 @@
         "adversario:empresa": 15,
         "activo:fotos": 10
       },
-      "visible": false,
+      "visible": true,
       "autocomprobacion": null,
       "revisarCadaDias": 180,
       "pasosVerificados": false,
@@ -833,8 +842,8 @@
           "en": "Also check that Bluetooth and notifications for the Find My app are on."
         },
         {
-          "es": "Si llega un aviso de objeto desconocido, tócalo, toca «Continuar» y usa «Reproducir sonido» para localizarlo.",
-          "en": "If an unknown item alert arrives, tap it, tap Continue and use Play Sound to locate it."
+          "es": "Si llega un aviso de objeto desconocido, tócalo y toca «Continuar». «Reproducir sonido» ayuda a localizarlo: no lo uses si quien lo puso puede oírlo.",
+          "en": "If an unknown item alert arrives, tap it and tap Continue. Play Sound helps you find it: do not use it if whoever placed it could hear."
         },
         {
           "es": "Para repasarlo cuando quieras, abre la app Buscar > Objetos > «Objetos que llevas contigo».",
@@ -939,7 +948,7 @@
         "contexto:compartido": 15,
         "activo:fotos": 10
       },
-      "visible": false,
+      "visible": true,
       "autocomprobacion": null,
       "revisarCadaDias": null,
       "pasosVerificados": false,
@@ -1055,7 +1064,10 @@
         "es": "Un paso más al entrar desde un dispositivo nuevo.",
         "en": "One more step when you sign in from a new device."
       },
-      "aviso": null,
+      "aviso": {
+        "es": "Si otra persona entra en tu correo, notará que ahora se le pide un segundo paso. Si eso puede ponerte en riesgo, habla antes con un servicio de apoyo.",
+        "en": "If someone else signs in to your email, they will notice it now asks for a second step. If that could put you at risk, speak to a support service first."
+      },
       "coste": 1,
       "impacto": 3,
       "minutos": 10,
@@ -1069,7 +1081,7 @@
         "activo:dinero": 10,
         "adversario:acosador": 10
       },
-      "visible": false,
+      "visible": true,
       "autocomprobacion": null,
       "revisarCadaDias": null,
       "pasosVerificados": false,
@@ -1108,8 +1120,8 @@
           "en": "Each time you sign in elsewhere, let the manager save the password and change it if it was reused."
         },
         {
-          "es": "Apunta en papel cómo recuperar el acceso al gestor y guárdalo en casa.",
-          "en": "Write down on paper how to regain access to the manager and keep it at home."
+          "es": "Apunta en papel cómo recuperar el acceso al gestor y guárdalo donde solo puedas encontrarlo tú.",
+          "en": "Write down on paper how to regain access to the manager and keep it where only you can find it."
         }
       ],
       "comprobacion": {
@@ -1121,8 +1133,8 @@
         "en": "An afternoon of work at the start, and relying on the manager to sign in to your accounts."
       },
       "aviso": {
-        "es": "Quien desbloquea tu iPhone con tu código puede ver las contraseñas guardadas. Si alguien lo conoce, cámbialo antes.",
-        "en": "Anyone who unlocks your iPhone with your passcode can see the saved passwords. If someone knows it, change it first."
+        "es": "Quien sepa el código de tu iPhone puede ver las contraseñas guardadas. Y quien use una cuenta tuya notará que la contraseña ha cambiado: si eso puede ponerte en riesgo, habla antes con un servicio de apoyo.",
+        "en": "Anyone who knows your iPhone passcode can see the saved passwords. And anyone using one of your accounts will notice a changed password: if that could put you at risk, speak to a support service first."
       },
       "coste": 2,
       "impacto": 3,
@@ -1138,7 +1150,7 @@
         "activo:cuentas": 20,
         "activo:dinero": 10
       },
-      "visible": false,
+      "visible": true,
       "autocomprobacion": null,
       "revisarCadaDias": null,
       "pasosVerificados": false,
@@ -1156,8 +1168,8 @@
         "en": "Check whether any of your passwords has leaked"
       },
       "porque": {
-        "es": "Las contraseñas robadas en filtraciones circulan durante años. El iPhone compara las que tienes guardadas con las filtraciones conocidas y te avisa de las repetidas o débiles, sin enseñarlas a nadie.",
-        "en": "Passwords stolen in breaches circulate for years. The iPhone compares the ones you have saved against known leaks and flags reused or weak ones, without showing them to anyone."
+        "es": "Las contraseñas robadas en filtraciones circulan durante años. El iPhone compara las que tienes guardadas con las filtraciones conocidas y te avisa de las repetidas o débiles.",
+        "en": "Passwords stolen in breaches circulate for years. The iPhone compares the ones you have saved against known leaks and flags reused or weak ones."
       },
       "pasos": [
         {
@@ -1185,7 +1197,10 @@
         "es": "Unos minutos por cada contraseña que haya que cambiar.",
         "en": "A few minutes for each password that needs changing."
       },
-      "aviso": null,
+      "aviso": {
+        "es": "Mirar la lista no avisa a nadie. Cambiar una contraseña lo nota quien la estuviera usando: elige el momento.",
+        "en": "Looking at the list alerts no one. Changing a password is noticed by anyone who was using it: choose your moment."
+      },
       "coste": 1,
       "impacto": 2,
       "minutos": 10,
@@ -1198,7 +1213,7 @@
         "activo:cuentas": 15,
         "activo:dinero": 10
       },
-      "visible": false,
+      "visible": true,
       "autocomprobacion": null,
       "revisarCadaDias": 180,
       "pasosVerificados": false,
@@ -1332,7 +1347,7 @@
         "adversario:conocido": 25,
         "adversario:acosador": 15
       },
-      "visible": false,
+      "visible": true,
       "autocomprobacion": null,
       "revisarCadaDias": 180,
       "pasosVerificados": false,
@@ -1386,7 +1401,10 @@
         "es": "Si pierdes el iPhone sin copia ni códigos de recuperación, volver a entrar será lento.",
         "en": "If you lose the iPhone with no backup or recovery codes, getting back in will be slow."
       },
-      "aviso": null,
+      "aviso": {
+        "es": "Si otra persona recibía esos códigos o entraba en la cuenta, notará el cambio. Hazlo cuando sea seguro para ti.",
+        "en": "If someone else was receiving those codes or signing in to the account, they will notice the change. Do it when it is safe for you."
+      },
       "coste": 2,
       "impacto": 3,
       "minutos": 20,
@@ -1401,7 +1419,7 @@
         "adversario:acosador": 10,
         "contexto:viaje": 10
       },
-      "visible": false,
+      "visible": true,
       "autocomprobacion": null,
       "revisarCadaDias": null,
       "pasosVerificados": false,
@@ -1449,8 +1467,8 @@
         "en": "You will have to type the PIN each time you restart the phone."
       },
       "aviso": {
-        "es": "Tres PIN erróneos bloquean la SIM y hará falta el código PUK de la operadora. No protege por sí solo frente a un duplicado.",
-        "en": "Three wrong PINs lock the SIM and you will need the carrier's PUK code. It does not by itself protect against a duplicate SIM."
+        "es": "Tres PIN erróneos bloquean la SIM y hará falta el código PUK. Si la línea está a nombre de otra persona, puede enterarse de lo que pidas a la operadora y ver las llamadas en la factura.",
+        "en": "Three wrong PINs lock the SIM and you will need the PUK code. If the line is in someone else's name, they may learn what you ask the carrier and see calls on the bill."
       },
       "coste": 1,
       "impacto": 2,
@@ -1588,7 +1606,7 @@
       "pesos": {
         "adversario:conocido": 20
       },
-      "visible": false,
+      "visible": true,
       "autocomprobacion": null,
       "revisarCadaDias": null,
       "pasosVerificados": false,
@@ -1689,8 +1707,8 @@
           "en": "Open Settings > [your name] > iCloud and look for Advanced Data Protection."
         },
         {
-          "es": "Antes de activarla, configura un contacto de recuperación o una clave de recuperación, como te pedirá el iPhone.",
-          "en": "Before turning it on, set up a recovery contact or a recovery key, as the iPhone will ask."
+          "es": "Antes de activarla, configura una clave de recuperación o un contacto de recuperación en quien confíes hoy, como te pedirá el iPhone.",
+          "en": "Before turning it on, set up a recovery key or a recovery contact you trust today, as the iPhone will ask."
         },
         {
           "es": "Guarda la clave de recuperación en papel, en un lugar seguro y fuera del teléfono.",
@@ -1710,8 +1728,8 @@
         "en": "The iCloud website becomes limited and older devices may stop syncing."
       },
       "aviso": {
-        "es": "Si pierdes tus dispositivos y la clave o el contacto de recuperación, Apple no puede devolverte los datos. Puede no estar disponible en tu país.",
-        "en": "If you lose your devices and the recovery key or contact, Apple cannot give you your data back. It may not be available in your country."
+        "es": "En el Reino Unido, Apple ya no deja activarla a quien no la tuviera. Si pierdes tus dispositivos y la clave o el contacto de recuperación, Apple no puede devolverte los datos.",
+        "en": "In the United Kingdom, Apple no longer lets people turn it on if they had not already. If you lose your devices and the recovery key or contact, Apple cannot give you your data back."
       },
       "coste": 2,
       "impacto": 3,
@@ -1727,7 +1745,7 @@
         "activo:fotos": 15,
         "contexto:sensible": 10
       },
-      "visible": false,
+      "visible": true,
       "autocomprobacion": null,
       "revisarCadaDias": null,
       "pasosVerificados": false,
@@ -1804,7 +1822,7 @@
         "contexto:sensible": 15,
         "contexto:publico": 10
       },
-      "visible": false,
+      "visible": true,
       "autocomprobacion": null,
       "revisarCadaDias": null,
       "pasosVerificados": false,
@@ -1882,7 +1900,7 @@
         "adversario:estado": 20,
         "contexto:sensible": 15
       },
-      "visible": false,
+      "visible": true,
       "autocomprobacion": null,
       "revisarCadaDias": null,
       "pasosVerificados": false,
@@ -1995,8 +2013,8 @@
         "en": "WhatsApp will ask for the PIN from time to time."
       },
       "aviso": {
-        "es": "Cerrar la sesión de un dispositivo vinculado que usa otra persona se nota al momento. Mirar la lista no avisa a nadie.",
-        "en": "Logging out a linked device that someone else uses is noticed at once. Looking at the list alerts no one."
+        "es": "Cerrar un dispositivo vinculado, u ocultar tu foto o tu última conexión, puede notarlo la otra persona. Mirar la lista de dispositivos no cambia nada.",
+        "en": "The other person may notice if you log out a linked device or hide your photo or last seen. Looking at the device list changes nothing."
       },
       "coste": 1,
       "impacto": 2,
@@ -2010,7 +2028,7 @@
         "adversario:conocido": 20,
         "adversario:acosador": 15
       },
-      "visible": false,
+      "visible": true,
       "autocomprobacion": null,
       "revisarCadaDias": 90,
       "pasosVerificados": false,
@@ -2120,8 +2138,8 @@
         "en": "Your contacts must install it too, and you will have one more app to keep up with."
       },
       "aviso": {
-        "es": "Parapeto no tiene relación con Signal. El cifrado no protege si alguien desbloquea tu teléfono o el de tu contacto.",
-        "en": "Parapeto has no connection with Signal. Encryption does not protect you if someone unlocks your phone or your contact's."
+        "es": "Parapeto no tiene relación con Signal. Una app nueva se ve en tu iPhone, y quien ya tenga Signal y tu número puede saber que la usas. El cifrado no protege si alguien desbloquea tu teléfono.",
+        "en": "Parapeto has no connection with Signal. A new app shows on your iPhone, and people who already have Signal and your number may learn you use it. Encryption does not help if someone unlocks your phone."
       },
       "coste": 2,
       "impacto": 3,
@@ -2139,7 +2157,7 @@
         "activo:terceros": 15,
         "adversario:estado": 10
       },
-      "visible": false,
+      "visible": true,
       "autocomprobacion": null,
       "revisarCadaDias": null,
       "pasosVerificados": false,
@@ -2187,8 +2205,8 @@
         "en": "You lose the history: save separately anything you need to keep."
       },
       "aviso": {
-        "es": "No impide que la otra persona haga capturas, reenvíe o copie los mensajes antes de que se borren.",
-        "en": "It does not stop the other person taking screenshots, forwarding or copying messages before they disappear."
+        "es": "También borra pruebas: si alguien te acosa o te controla, no lo actives en ese chat y guarda antes los mensajes. No impide que la otra persona haga capturas o copie lo que escribes.",
+        "en": "It also deletes evidence: if someone harasses or controls you, do not turn it on in that chat, and save the messages first. It does not stop the other person taking screenshots or copying what you write."
       },
       "coste": 1,
       "impacto": 2,
@@ -2210,7 +2228,7 @@
         "adversario:autoridad": 15,
         "adversario:conocido": 10
       },
-      "visible": false,
+      "visible": true,
       "autocomprobacion": null,
       "revisarCadaDias": null,
       "pasosVerificados": false,
@@ -2244,8 +2262,8 @@
           "en": "In the same section, limit who sees your number and who can find you by it."
         },
         {
-          "es": "Revisa «Dispositivos» o «Sesiones activas» y cierra las que no reconozcas.",
-          "en": "Review Devices or Active Sessions and close any you do not recognise."
+          "es": "Revisa «Dispositivos» o «Sesiones activas» y apunta las que no reconozcas antes de cerrarlas.",
+          "en": "Review Devices or Active Sessions and note any you do not recognise before closing them."
         }
       ],
       "comprobacion": {
@@ -2256,7 +2274,10 @@
         "es": "Los chats secretos solo existen en un dispositivo y no tienen copia.",
         "en": "Secret chats exist on one device only and have no backup."
       },
-      "aviso": null,
+      "aviso": {
+        "es": "Cerrar una sesión que usa otra persona se nota al momento. Mirar la lista no la cierra.",
+        "en": "Closing a session someone else is using is noticed at once. Looking at the list does not close it."
+      },
       "coste": 1,
       "impacto": 2,
       "minutos": 10,
@@ -2566,7 +2587,10 @@
         "es": "Un paso más al entrar desde un dispositivo nuevo.",
         "en": "One more step when signing in from a new device."
       },
-      "aviso": null,
+      "aviso": {
+        "es": "Si otra persona entra en tus redes, notará que ahora se le pide un segundo paso. Hazlo cuando sea seguro para ti.",
+        "en": "If someone else signs in to your social accounts, they will notice they are now asked for a second step. Do it when it is safe for you."
+      },
       "coste": 1,
       "impacto": 3,
       "minutos": 15,
@@ -2580,7 +2604,7 @@
         "adversario:acosador": 15,
         "contexto:publico": 15
       },
-      "visible": false,
+      "visible": true,
       "autocomprobacion": null,
       "revisarCadaDias": null,
       "pasosVerificados": false,
@@ -2679,8 +2703,8 @@
           "en": "Report the content using the platform's own tool."
         },
         {
-          "es": "Bloquea la cuenta después de guardar las pruebas.",
-          "en": "Block the account once the evidence is saved."
+          "es": "Bloquea la cuenta después de guardar las pruebas, si es seguro para ti.",
+          "en": "Block the account once the evidence is saved, if it is safe for you."
         },
         {
           "es": "Si hay amenazas, lleva las pruebas a la policía. En Ayuda tienes a quién acudir.",
@@ -2688,14 +2712,17 @@
         }
       ],
       "comprobacion": {
-        "es": "Tienes las capturas y las direcciones guardadas, y la cuenta bloqueada.",
-        "en": "You have the screenshots and addresses saved, and the account blocked."
+        "es": "Tienes las capturas y las direcciones guardadas y has decidido si bloquear y cuándo.",
+        "en": "You have the screenshots and addresses saved and have decided whether to block and when."
       },
       "costeTexto": {
         "es": "Revisar esos mensajes para guardarlos puede ser desagradable. Pide a alguien de confianza que te acompañe.",
         "en": "Going back through those messages to save them can be upsetting. Ask someone you trust to sit with you."
       },
-      "aviso": null,
+      "aviso": {
+        "es": "Bloquear puede notarse, y a veces la persona reacciona o te busca por otra vía. Si temes su reacción, habla antes con un servicio de apoyo: puedes guardar pruebas sin bloquear.",
+        "en": "Blocking may be noticed, and the person may react or try to reach you another way. If you fear their reaction, speak to a support service first: you can save evidence without blocking."
+      },
       "coste": 1,
       "impacto": 3,
       "minutos": 15,
@@ -2715,7 +2742,7 @@
         "adversario:acosador": 25,
         "activo:reputacion": 10
       },
-      "visible": false,
+      "visible": true,
       "autocomprobacion": null,
       "revisarCadaDias": null,
       "pasosVerificados": false,
@@ -2779,7 +2806,7 @@
         "adversario:conocido": 15,
         "activo:ubicacion": 10
       },
-      "visible": false,
+      "visible": true,
       "autocomprobacion": null,
       "revisarCadaDias": null,
       "pasosVerificados": false,
@@ -2944,8 +2971,8 @@
         "en": "It takes time and you lose part of your public history."
       },
       "aviso": {
-        "es": "Borrar no elimina las copias, capturas o archivos web que ya existan.",
-        "en": "Deleting does not remove copies, screenshots or web archives that already exist."
+        "es": "Borrar no elimina las copias, capturas o archivos web que ya existan. Si algo puede servir de prueba, guárdalo antes.",
+        "en": "Deleting does not remove copies, screenshots or web archives that already exist. If something could be evidence, save it first."
       },
       "coste": 2,
       "impacto": 2,
@@ -3568,8 +3595,8 @@
         "en": "It takes some reading before each trip to a new country."
       },
       "aviso": {
-        "es": "En algunos países negarse a desbloquear el teléfono tiene consecuencias legales. Esto no es asesoría jurídica.",
-        "en": "In some countries refusing to unlock your phone has legal consequences. This is not legal advice."
+        "es": "Negarte puede ser delito: en puertos y aeropuertos del Reino Unido, un examen de la «Schedule 7» obliga a dar el código. En otros países pueden negarte la entrada. Esto no es asesoría jurídica.",
+        "en": "Refusing can be a crime: at UK ports and airports, a Schedule 7 examination obliges you to give your passcode. Other countries may refuse you entry. This is not legal advice."
       },
       "coste": 1,
       "impacto": 2,
@@ -3619,8 +3646,8 @@
       },
       "pasos": [
         {
-          "es": "Haz una copia de seguridad completa y comprueba que ha terminado.",
-          "en": "Make a full backup and check that it has finished."
+          "es": "Haz una copia completa y comprueba que ha terminado. Si usas Fotos en iCloud, guarda las fotos también fuera de iCloud: la copia del iPhone no las incluye.",
+          "en": "Make a full backup and check it has finished. If you use iCloud Photos, also save your photos outside iCloud: the iPhone backup does not include them."
         },
         {
           "es": "Decide qué necesitas de verdad durante el viaje: apps, cuentas y documentos.",
@@ -3631,8 +3658,8 @@
           "en": "Sign out of or delete the email, social and messaging apps you will not use."
         },
         {
-          "es": "Borra las conversaciones y fotos delicadas del teléfono, y vacía también el álbum de eliminados recientes.",
-          "en": "Delete sensitive conversations and photos from the phone, and also empty the Recently Deleted album."
+          "es": "Quita del teléfono las conversaciones y fotos delicadas, y vacía «Eliminado». Ojo: con Fotos en iCloud, borrar una foto la borra en todos tus dispositivos.",
+          "en": "Remove sensitive conversations and photos from the phone, and empty Recently Deleted. Careful: with iCloud Photos, deleting a photo deletes it on all your devices."
         },
         {
           "es": "Si puedes, viaja con un teléfono secundario con lo mínimo.",
@@ -3652,8 +3679,8 @@
         "en": "During the trip, part of your accounts, photos and conversations will not be to hand."
       },
       "aviso": {
-        "es": "Hazlo antes de salir, nunca cuando ya te han pedido el dispositivo. Un teléfono demasiado vacío puede despertar preguntas.",
-        "en": "Do it before leaving, never once you have been asked for the device. A phone that looks too empty may raise questions."
+        "es": "Hazlo antes de salir, nunca cuando ya te han pedido el dispositivo. Si hay una investigación o un juicio en marcha, no borres nada sin consultar a un abogado. Un teléfono muy vacío puede despertar preguntas.",
+        "en": "Do it before leaving, never once you have been asked for the device. If there is an investigation or court case under way, delete nothing without asking a lawyer. A very empty phone may raise questions."
       },
       "coste": 3,
       "impacto": 3,
@@ -3765,8 +3792,8 @@
       },
       "pasos": [
         {
-          "es": "Haz capturas donde se vean el nombre o número, la fecha y la hora.",
-          "en": "Take screenshots showing the name or number, the date and the time."
+          "es": "Haz capturas donde se vean el nombre o número, la fecha y la hora. Algunas apps avisan al otro de la captura: ahí, fotografía la pantalla con otro dispositivo.",
+          "en": "Take screenshots showing the name or number, date and time. Some apps tell the other person about a screenshot: there, photograph the screen with another device."
         },
         {
           "es": "Lleva un registro sencillo: qué pasó, cuándo, dónde y si hubo testigos.",
@@ -3794,8 +3821,8 @@
         "en": "You have to remember to save each incident as it happens."
       },
       "aviso": {
-        "es": "Si esa persona revisa tu teléfono, las capturas en Fotos y los correos enviados pueden delatarte: bórralos de aquí tras ponerlos a salvo.",
-        "en": "If that person checks your phone, screenshots in Photos and sent emails may give you away: delete them from here once they are safe elsewhere."
+        "es": "Si esa persona revisa tu teléfono, las capturas y los correos enviados pueden delatarte. Cuando estén a salvo, bórralos de aquí, también de «Eliminado» y de la papelera del correo.",
+        "en": "If that person checks your phone, screenshots and sent emails may give you away. Once they are safe elsewhere, delete them here, including from Recently Deleted and the email bin."
       },
       "coste": 1,
       "impacto": 3,
@@ -3847,8 +3874,8 @@
           "en": "Report the post on the platform itself as a non-consensual intimate image."
         },
         {
-          "es": "StopNCII.org crea una huella de la imagen en tu dispositivo, sin subirla, para que las plataformas que participan la bloqueen.",
-          "en": "StopNCII.org creates a fingerprint of the image on your device, without uploading it, so participating platforms can block it."
+          "es": "Si en la imagen eres mayor de edad, StopNCII.org crea una huella en tu dispositivo, sin subirla, para que las plataformas que participan la bloqueen.",
+          "en": "If you were an adult in the image, StopNCII.org creates a fingerprint on your device, without uploading it, so participating platforms can block it."
         },
         {
           "es": "En España, pide la retirada urgente en el Canal prioritario de la AEPD.",
@@ -3872,8 +3899,8 @@
         "en": "You will have to look at the content again to document it. Ask someone you trust to be with you."
       },
       "aviso": {
-        "es": "No pagues ni negocies con quien te chantajea: no suele detener la difusión. La retirada no siempre es completa ni inmediata.",
-        "en": "Do not pay or negotiate with someone blackmailing you: it rarely stops the sharing. Removal is not always complete or immediate."
+        "es": "Si sale una persona menor de edad, aunque seas tú, no copies ni reenvíes la imagen: puede ser delito. Acude a la policía. No pagues a quien te chantajea. La retirada no siempre es completa.",
+        "en": "If anyone under 18 appears, even if it is you, do not copy or forward the image: it may be a crime. Go to the police. Do not pay a blackmailer. Removal is not always complete."
       },
       "coste": 1,
       "impacto": 3,
@@ -4058,8 +4085,8 @@
           "en": "Note the exact address of each result and take a screenshot."
         },
         {
-          "es": "Pide primero la retirada a quien gestiona la página: suele haber un contacto o un formulario de privacidad.",
-          "en": "First ask whoever runs the page to remove it: there is usually a contact or a privacy form."
+          "es": "Si quien gestiona la página no es quien te acosa, pídele la retirada: suele haber un contacto o un formulario de privacidad.",
+          "en": "If whoever runs the page is not the person harassing you, ask them to remove it: there is usually a contact or a privacy form."
         },
         {
           "es": "En la ayuda del buscador, busca el formulario para retirar información personal o por protección de datos.",
@@ -4070,8 +4097,8 @@
           "en": "Fill it in with the addresses and explain why it harms you."
         },
         {
-          "es": "Si en España no te responden o se niegan, puedes reclamar ante la AEPD.",
-          "en": "If in Spain they do not reply or refuse, you can complain to the AEPD."
+          "es": "Si no te responden o se niegan, puedes reclamar ante la AEPD en España o ante la ICO en el Reino Unido.",
+          "en": "If they do not reply or refuse, you can complain to the AEPD in Spain or the ICO in the United Kingdom."
         }
       ],
       "comprobacion": {

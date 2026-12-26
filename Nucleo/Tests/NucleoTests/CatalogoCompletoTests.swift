@@ -86,6 +86,36 @@ final class CatalogoCompletoTests: XCTestCase {
         XCTAssertEqual(plan.tramo(de: "iphone.cortar-compartido"), .conCuidado)
     }
 
+    /// Seguridad de las personas: lo que un agresor con acceso notaría (códigos, contraseñas,
+    /// segundo paso, bloqueos, ajustes que ve al coger el teléfono) es visible y avisa.
+    func testLoQueSeNotaVaConCuidadoYConAviso() {
+        let seNota = [
+            "iphone.codigo", "iphone.pantalla-bloqueada", "iphone.previsualizaciones", "iphone.apps-bloqueadas",
+            "iphone.permisos", "iphone.cortar-compartido", "cuentas.gestor", "cuentas.filtraciones",
+            "cuentas.2fa-correo", "cuentas.2fa-app", "cuentas.recuperacion-correo", "cuentas.apple-recuperacion",
+            "cuentas.contrasenas-cambiar", "com.signal", "com.whatsapp-privacidad", "com.mensajes-temporales",
+            "redes.2fa", "redes.privada", "redes.bloqueo-documentar"
+        ]
+        for id in seNota {
+            XCTAssertEqual(catalogo.medida(id)?.visible, true, id)
+        }
+        for medida in catalogo.medidas where medida.visible {
+            XCTAssertNotNil(medida.aviso ?? (medida.id == "cuentas.google-avanzada" ? medida.costeTexto : nil), medida.id)
+        }
+        let plan = planDe(PerfilDePrueba.b)
+        XCTAssertFalse((plan.empieza + plan.despues).contains { seNota.contains($0.id) })
+    }
+
+    /// La primera fase de `ruptura` es mirar y preparar: ninguna medida que se note.
+    func testRupturaEmpiezaSinNadaQueSeNote() throws {
+        let fase = try XCTUnwrap(catalogo.modo("ruptura")?.fases.first)
+        for elemento in fase.elementos {
+            if case .medida(let id) = elemento {
+                XCTAssertEqual(catalogo.medida(id)?.visible, false, id)
+            }
+        }
+    }
+
     func testPerfilCLlavesFisicasYSinWhatsApp() {
         let plan = planDe(PerfilDePrueba.c)
         let llaves = plan.tramo(de: "cuentas.llaves-fisicas")
