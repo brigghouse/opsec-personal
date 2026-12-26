@@ -78,12 +78,16 @@ enum Entorno {
         }
 
         let autenticador: any Autenticador
+        #if DEBUG
         switch valor(tras: "-pruebas-autenticador", en: argumentos) {
         case "ok": autenticador = AutenticadorFalso(disponible: true, exito: true)
         case "una-vez": autenticador = AutenticadorFalso(disponible: true, exito: true, maximoExitos: 1)
         case "falla": autenticador = AutenticadorFalso(disponible: true, exito: false)
         default: autenticador = memoria ? AutenticadorFalso(disponible: false, exito: false) : AutenticadorLocal()
         }
+        #else
+        autenticador = AutenticadorLocal()
+        #endif
 
         let almacen: any Almacen
         var carpetas: [URL] = []
