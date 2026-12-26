@@ -66,7 +66,8 @@ struct PerfilView: View {
                 }
             }
 
-            if enFlujo, let plan = sesion.plan {
+            // Con el aviso, primero caben la ayuda y el bloqueo.
+            if enFlujo, !perfil.sigilo, let plan = sesion.plan {
                 Section {
                     LabeledContent(T("perfil.tareas"), value: "\(plan.totalCuenta)")
                     if !plan.empieza.isEmpty {
@@ -101,7 +102,7 @@ struct PerfilView: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(sesion.texto(pregunta.titulo))
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Color.texto2)
                     Text(respuesta(pregunta))
                 }
                 .accessibilityElement(children: .combine)

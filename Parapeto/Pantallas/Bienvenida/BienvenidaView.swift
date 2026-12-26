@@ -23,7 +23,6 @@ struct BienvenidaView: View {
                     .font(.headline)
                 Text(texto)
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
             }
         }
         .accessibilityElement(children: .combine)

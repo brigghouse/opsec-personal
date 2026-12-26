@@ -66,7 +66,7 @@ struct PlanView: View {
                         .contentTransition(.numericText())
                     Text(detalle)
                         .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Color.texto2)
                 }
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel(T("plan.progreso", cuenta.hechas, cuenta.total) + " " + detalle)
@@ -191,7 +191,7 @@ struct PlanView: View {
                     .font(.headline)
                 Text(T("plan.logro.texto"))
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.texto2)
             }
             Button(T("plan.logro.revisar")) {
                 sesion.empezarCuestionario()

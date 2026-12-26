@@ -3,6 +3,8 @@ import SwiftUI
 extension Color {
     /// El único tinte de la app (AccentColor).
     static let marca = Color("AccentColor")
+    /// Texto secundario. El gris del sistema se queda en 3,4:1 sobre blanco; este llega a AA.
+    static let texto2 = Color("texto2")
     /// Texto o símbolo sobre un relleno del tinte.
     static let sobreMarca = Color("sobreTinte")
 }
@@ -129,7 +131,7 @@ struct FilaConSimbolo<Contenido: View>: View {
             Image(systemName: simbolo)
                 .imageScale(.large)
                 .foregroundStyle(Color.marca)
-                .frame(minWidth: 28)
+                .frame(width: tipo.isAccessibilitySize ? nil : 30)
                 .accessibilityHidden(true)
             contenido
         }
@@ -177,7 +179,7 @@ struct CabeceraSeccion: View {
                     .font(.subheadline)
                     .fontWeight(.regular)
                     .monospacedDigit()
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.texto2)
                     .accessibilityLabel(datoAccesible ?? dato)
             }
         }

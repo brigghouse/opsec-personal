@@ -13,7 +13,7 @@ struct BloqueoView: View {
                     if sesion.autenticacionFallida {
                         Text(T("bloqueo.fallo"))
                             .font(.subheadline)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(Color.texto2)
                             .multilineTextAlignment(.center)
                     }
                     BotonPrincipal(sesion.autenticacionFallida ? T("comun.reintentar") : T("bloqueo.desbloquear")) {

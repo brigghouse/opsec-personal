@@ -23,7 +23,7 @@ struct FilaModo: View {
                 Text(Nombres.enLista(modo, sesion.idioma))
                 Text(detalle)
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.texto2)
             }
         }
         .padding(.vertical, 4)
@@ -120,7 +120,7 @@ struct ModoDetalleView: View {
                         .font(.title2.bold())
                         .accessibilityAddTraits(.isHeader)
                     Text(sesion.texto(modo.resumen))
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Color.texto2)
                 }
                 .comoTitulo()
             }
@@ -208,7 +208,7 @@ struct ModoDetalleView: View {
                 VStack(alignment: .leading, spacing: 4) {
                     HStack(alignment: .firstTextBaseline, spacing: 8) {
                         Text(titulo)
-                            .foregroundStyle(hecho ? Color.secondary : Color.primary)
+                            .foregroundStyle(hecho ? Color.texto2 : Color.primary)
                         Spacer(minLength: 0)
                         Image(systemName: "chevron.down")
                             .font(.footnote.weight(.semibold))
@@ -219,7 +219,7 @@ struct ModoDetalleView: View {
                     if abierto {
                         Text(sesion.texto(propio.detalle))
                             .font(.subheadline)
-                            .foregroundStyle(Color.secondary)
+                            .foregroundStyle(Color.texto2)
                     }
                 }
                 .multilineTextAlignment(.leading)

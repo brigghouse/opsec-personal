@@ -86,7 +86,7 @@ struct MedidaView: View {
                     .accessibilityIdentifier("medida.titulo")
                 Text(Nombres.enLinea([Nombres.minutos(medida.minutos), Nombres.coste(medida.coste)]))
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.texto2)
                     .accessibilityLabel(costeA11y)
             }
             .comoTitulo()
@@ -128,7 +128,7 @@ struct MedidaView: View {
                             .font(.title3)
                             .foregroundStyle(Color.marca)
                         Text(texto)
-                            .foregroundStyle(visto ? Color.secondary : Color.primary)
+                            .foregroundStyle(visto ? Color.texto2 : Color.primary)
                             .multilineTextAlignment(.leading)
                         Spacer(minLength: 0)
                     }
@@ -258,11 +258,11 @@ struct FilaFuente: View {
                         .foregroundStyle(Color.primary)
                     Text(fuente.titulo.valor(en: idioma))
                         .font(.footnote)
-                        .foregroundStyle(Color.secondary)
+                        .foregroundStyle(Color.texto2)
                     if consultada {
                         Text(T("fuentes.licencia", fuente.consultada))
                             .font(.footnote)
-                            .foregroundStyle(Color.secondary)
+                            .foregroundStyle(Color.texto2)
                     }
                 }
                 .multilineTextAlignment(.leading)

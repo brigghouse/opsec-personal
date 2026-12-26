@@ -151,13 +151,14 @@ private struct SeccionesRecursos: View {
                 }
                 if recurso.telefonoVisible != nil, let nota = recurso.nota {
                     Text(sesion.texto(nota))
+                        .foregroundStyle(Color.primary)
                 }
                 if recurso.verificado == nil, !recurso.emergencia {
                     Text(T("ayuda.sin-verificar"))
                 }
             }
             .font(.footnote)
-            .foregroundStyle(.secondary)
+            .foregroundStyle(Color.texto2)
         }
         .padding(.vertical, 2)
     }

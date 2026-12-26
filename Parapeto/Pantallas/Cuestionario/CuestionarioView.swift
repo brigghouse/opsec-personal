@@ -98,7 +98,7 @@ struct CuestionarioView: View {
             if let indicacion {
                 Text(indicacion)
                     .font(.subheadline)
-                    .foregroundStyle(Color.secondary)
+                    .foregroundStyle(Color.texto2)
             }
         }
         .textCase(nil)
@@ -156,7 +156,7 @@ private struct FilaOpcion: View {
         Button(action: accion) {
             HStack(spacing: 12) {
                 Text(texto)
-                    .foregroundStyle(disponible ? Color.primary : Color.secondary)
+                    .foregroundStyle(disponible ? Color.primary : Color.texto2)
                     .multilineTextAlignment(.leading)
                 Spacer(minLength: 0)
                 Image(systemName: "checkmark")

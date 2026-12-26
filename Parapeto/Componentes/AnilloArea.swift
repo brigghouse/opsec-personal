@@ -22,7 +22,7 @@ struct AnilloArea: View {
             Text(verbatim: "\(hechas)/\(total)")
                 .font(.caption)
                 .monospacedDigit()
-                .foregroundStyle(elegida ? Color.primary : Color.secondary)
+                .foregroundStyle(elegida ? Color.primary : Color.texto2)
         }
     }
 

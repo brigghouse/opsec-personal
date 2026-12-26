@@ -81,7 +81,7 @@ struct FilaTarea: View {
             NavigationLink(value: Ruta.medida(medida.id)) {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(titulo)
-                        .foregroundStyle(marca == .hecha ? Color.secondary : Color.primary)
+                        .foregroundStyle(marca == .hecha ? Color.texto2 : Color.primary)
                     HStack(alignment: .firstTextBaseline, spacing: 5) {
                         Image(systemName: Nombres.simbolo(medida.area))
                             .imageScale(.small)
@@ -90,7 +90,7 @@ struct FilaTarea: View {
                             .accessibilityLabel(datosAccesibles)
                     }
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.texto2)
                 }
                 .padding(.vertical, 2)
             }
