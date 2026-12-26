@@ -3,7 +3,7 @@
 # Sale de equipos/PLANTILLA-testflight.yml; lo propio de este repo son las tres variables de `env`.
 #
 # SOLO se lanza a mano: Actions → testflight → Run workflow, o
-#   gh workflow run testflight -R brigghouse/opsec-personal -f version=1.0.0
+#   gh workflow run testflight -R brigghouse/parapeto -f version=1.0.0
 # No corre en cada push: la cuenta solo tiene 5 Mac a la vez y los comparten todos los equipos.
 #
 # Antes del primer lanzamiento tiene que existir la ficha de la app en App Store Connect (la crea

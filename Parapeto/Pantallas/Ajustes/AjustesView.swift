@@ -8,7 +8,7 @@ struct AjustesView: View {
     @State private var salida: Salida?
 
     /// Páginas públicas del repositorio (`docs/`). Se abren en el navegador, con aviso previo.
-    private static let web = "https://brigghouse.github.io/opsec-personal/"
+    private static let web = "https://brigghouse.github.io/parapeto/"
     private var politica: String { Self.web + (sesion.idioma == .es ? "privacidad.html" : "privacy.html") }
     private var soporte: String { Self.web + (sesion.idioma == .es ? "soporte.html" : "soporte.html#en") }
 

@@ -1,5 +1,5 @@
 # Capturas para la ficha de la App Store. SOLO a mano: Actions → capturas → Run workflow, o
-#   gh workflow run capturas -R brigghouse/opsec-personal
+#   gh workflow run capturas -R brigghouse/parapeto
 # Hace dos tamaños de iPhone con Dynamic Island, que son los que pide Apple (consultado el 2026-12-26):
 #   grande (1320 x 2868, iPhone 17 Pro Max) y medio (1206 x 2622, iPhone 17). En español e inglés.
 # Salen en JPEG, sin canal alfa, con la barra de estado a las 9:41. No sube nada a Apple.
