@@ -154,6 +154,23 @@
         }
       }
     },
+    "ajustes.politica" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacy policy (website)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Política de privacidad (web)"
+          }
+        }
+      }
+    },
     "ajustes.privacidad" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -167,6 +184,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Privacidad"
+          }
+        }
+      }
+    },
+    "ajustes.rastro" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Traces this app leaves"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Qué rastro deja la app"
           }
         }
       }
@@ -286,6 +320,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Revisión"
+          }
+        }
+      }
+    },
+    "ajustes.soporte" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Support (website)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Soporte (web)"
           }
         }
       }
@@ -779,6 +830,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Puedes borrarlo todo en dos segundos."
+          }
+        }
+      }
+    },
+    "bienvenida.3.rastro" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The app does not go unnoticed: it stays in your purchase history and, if you share purchases with Family Sharing, the group can see it. If someone controls your phone, it may be better to use another one."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La app no pasa inadvertida: queda en tu historial de compras y, si compartes compras con En Familia, el grupo puede verla. Si alguien controla tu teléfono, quizá sea mejor usar otro."
           }
         }
       }
@@ -3040,6 +3108,125 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "El recordatorio es una notificación local con un texto neutro. «Borrar todo» elimina el fichero y cancela las notificaciones."
+          }
+        }
+      }
+    },
+    "rastro.1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parapeto does not disguise itself. Its name and icon show on the Home Screen, and anyone can look up what it is for."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parapeto no se disimula. Su nombre y su icono se ven en la pantalla de inicio, y cualquiera puede buscar para qué sirve."
+          }
+        }
+      }
+    },
+    "rastro.2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It stays in your Apple Account's purchase history, even though it is free and even if you delete it. Anyone who can get into that account can see it."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Queda en el historial de compras de tu cuenta de Apple, aunque sea gratis y aunque la elimines. Quien pueda entrar en esa cuenta puede verlo."
+          }
+        }
+      }
+    },
+    "rastro.3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If you share purchases with Family Sharing, the rest of the group can see it among your apps. In the App Store you can hide it from that list, but it stays in the full purchase history."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si compartes compras con En Familia, el resto del grupo puede verla entre tus apps. En el App Store puedes ocultarla de esa lista, pero seguirá en el historial completo de compras."
+          }
+        }
+      }
+    },
+    "rastro.4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It may install itself on other devices with your Apple Account if automatic app downloads are turned on there."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Puede instalarse sola en otros dispositivos con tu cuenta de Apple si tienen activadas las descargas automáticas de apps."
+          }
+        }
+      }
+    },
+    "rastro.5" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "From iOS 18 you can lock or hide it on this iPhone. When hidden, it is still listed in Settings > Apps > Hidden Apps, and the change does not reach your other devices."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desde iOS 18 puedes bloquearla u ocultarla en este iPhone. Oculta, sigue en Ajustes > Apps > Apps ocultas, y el cambio no llega a tus otros dispositivos."
+          }
+        }
+      }
+    },
+    "rastro.6" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The reminder is off until you turn it on. It shows the app's name and “You have a review pending”, also on the Lock Screen if your settings allow it."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El recordatorio está apagado hasta que lo actives. Muestra el nombre de la app y «Tienes una revisión pendiente», también en la pantalla bloqueada si tus ajustes lo permiten."
+          }
+        }
+      }
+    },
+    "rastro.7" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If someone controls this phone or your account, it may be better to ask for help from a device they never touch. Deleting the app can be noticed too. The phone numbers are in Help."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si alguien controla este teléfono o tu cuenta, quizá sea mejor pedir ayuda desde un dispositivo que esa persona no toque. Eliminar la app también puede notarse. En Ayuda tienes los teléfonos."
           }
         }
       }

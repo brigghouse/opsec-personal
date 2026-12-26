@@ -117,13 +117,58 @@ final class CapturasUITests: XCTestCase {
 
         let ajustes = lanzar("D", idioma: "en", extra: ["-pruebas-pais", "gb"])
         pestana(ajustes, 3)
-        for pagina in ["ajustes.limites", "ajustes.privacidad", "ajustes.fuentes"] {
+        for pagina in ["ajustes.limites", "ajustes.rastro", "ajustes.privacidad", "ajustes.fuentes"] {
             abrir(ajustes, pagina, desplazar: 4)
             _ = ajustes.navigationBars.firstMatch.waitForExistence(timeout: 5)
             recorrer(ajustes, "en \(pagina)", pantallas: 2)
             volver(ajustes)
         }
+        for enlace in ["ajustes.politica", "ajustes.soporte"] {
+            abrir(ajustes, enlace, desplazar: 4)
+            XCTAssertTrue(ajustes.buttons["Open"].waitForExistence(timeout: 10), "«\(enlace)» no avisa antes de salir")
+            ajustes.buttons["Open"].tap()
+        }
+        capturar(ajustes, "en ajustes")
     }
+
+    // MARK: Ficha de la App Store
+
+    /// Solo con `CAPTURAS_TIENDA=1` (flujo `capturas`). Perfil A, el del robo o el descuido: la
+    /// ficha la ve cualquiera, y no debe enseñar el plan de alguien a quien maltratan o vigilan.
+    private func capturasTienda(_ idioma: String) throws {
+        try XCTSkipUnless(ProcessInfo.processInfo.environment["CAPTURAS_TIENDA"] == "1", "Solo en el flujo «capturas»")
+        let plan = lanzar("A", idioma: idioma)
+        XCTAssertTrue(elemento(plan, "plan.hilada").waitForExistence(timeout: 60))
+        capturar(plan, "tienda-\(idioma)-1-plan")
+        plan.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'plan.fila.'")).firstMatch.tap()
+        XCTAssertTrue(elemento(plan, "medida.titulo").waitForExistence(timeout: 20))
+        capturar(plan, "tienda-\(idioma)-2-medida")
+        pestana(plan, 1)
+        abrir(plan, "modo.viaje-trabajo", desplazar: 3)
+        XCTAssertTrue(elemento(plan, "modo.viaje-trabajo.activar").waitForExistence(timeout: 20))
+        capturar(plan, "tienda-\(idioma)-4-viaje")
+        pestana(plan, 3)
+        abrir(plan, "ajustes.limites", desplazar: 4)
+        _ = plan.navigationBars.firstMatch.waitForExistence(timeout: 5)
+        capturar(plan, "tienda-\(idioma)-5-limites")
+        plan.terminate()
+
+        let nueva = XCUIApplication()
+        nueva.launchArguments = ["-pruebas-memoria", "-AppleLanguages", "(\(idioma))",
+                                 "-AppleLocale", idioma == "es" ? "es_ES" : "en_GB"]
+        nueva.launch()
+        for _ in 0..<3 {
+            let siguiente = elemento(nueva, "bienvenida.siguiente")
+            XCTAssertTrue(siguiente.waitForExistence(timeout: 60))
+            siguiente.tap()
+        }
+        XCTAssertTrue(elemento(nueva, "cuestionario.opcion.cuentas").waitForExistence(timeout: 20))
+        elemento(nueva, "cuestionario.opcion.cuentas").tap()
+        capturar(nueva, "tienda-\(idioma)-3-preguntas")
+    }
+
+    func testTiendaEspanol() throws { try capturasTienda("es") }
+    func testTiendaIngles() throws { try capturasTienda("en") }
 
     func testCapturasLetraGrande() {
         let app = lanzar("B", extra: ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])

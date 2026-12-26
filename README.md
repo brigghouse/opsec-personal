@@ -6,9 +6,8 @@ y comprobables, con modos de situación por fases y recursos de ayuda oficiales.
 
 Gratis, sin cuentas, sin analítica y sin conexión a internet. Español e inglés.
 
-> **Estado: esqueleto.** La app arranca y muestra su título. El paquete `Nucleo` ya tiene el
-> modelo de datos, la carga del contenido y el motor de reglas con sus pruebas; el contenido es
-> de ejemplo (10 medidas de 65, 1 modo de 5) y todavía no hay pantallas.
+> **Estado: sin publicar.** 65 medidas y cinco modos, con pruebas en el simulador. Falta seguir los
+> pasos en un iPhone y que un servicio especializado revise los textos sobre maltrato.
 
 ## Qué no hace
 

@@ -7,6 +7,7 @@ enum Ruta: Hashable {
     case modo(String)
     case perfil
     case limites
+    case rastro
     case privacidad
     case fuentes
 }
@@ -19,6 +20,7 @@ extension View {
             case .modo(let id): ModoDetalleView(idModo: id)
             case .perfil: PerfilView(enFlujo: false)
             case .limites: LimitesView()
+            case .rastro: RastroView()
             case .privacidad: PrivacidadView()
             case .fuentes: FuentesView()
             }

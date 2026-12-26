@@ -7,7 +7,7 @@
       "en": "Surveillance Self-Defense"
     },
     "url": "https://ssd.eff.org/",
-    "licencia": "CC BY (sin leer el texto de la licencia)",
+    "licencia": "CC BY 4.0 salvo indicación (leída en eff.org/copyright)",
     "consultada": "2026-12-25"
   },
   {
@@ -18,7 +18,7 @@
       "en": "Security Planner"
     },
     "url": "https://securityplanner.consumerreports.org/",
-    "licencia": "Sin confirmar",
+    "licencia": "No localizada: solo se enlaza",
     "consultada": "2026-12-25"
   },
   {
@@ -29,7 +29,7 @@
       "en": "Digital Security Helpline"
     },
     "url": "https://www.accessnow.org/help/",
-    "licencia": "Sin confirmar",
+    "licencia": "CC BY 4.0 salvo indicación (leída)",
     "consultada": "2026-12-25"
   },
   {
@@ -40,7 +40,7 @@
       "en": "Digital security guides"
     },
     "url": "https://freedom.press/digisec/",
-    "licencia": "Sin confirmar (se cree CC BY 4.0)",
+    "licencia": "CC BY 4.0 salvo indicación (leída)",
     "consultada": "2026-12-25"
   },
   {
@@ -62,8 +62,8 @@
       "en": "Cybersecurity helpline"
     },
     "url": "https://www.incibe.es/linea-de-ayuda-en-ciberseguridad",
-    "licencia": "Sin confirmar",
-    "consultada": "2026-12-24"
+    "licencia": "No leída: solo se enlaza",
+    "consultada": "2026-12-26"
   },
   {
     "id": "ncsc",
@@ -73,7 +73,7 @@
       "en": "UK NCSC guidance"
     },
     "url": "https://www.ncsc.gov.uk/",
-    "licencia": "Sin confirmar (se cree Open Government Licence v3.0)",
+    "licencia": "Open Government Licence v3.0 salvo indicación (leída)",
     "consultada": "2026-12-25"
   },
   {
@@ -84,7 +84,7 @@
       "en": "Refuge Tech Safety"
     },
     "url": "https://refugetechsafety.org/",
-    "licencia": "Sin confirmar",
+    "licencia": "No localizada: solo se enlaza",
     "consultada": "2026-12-25"
   },
   {
@@ -95,7 +95,7 @@
       "en": "Priority channel"
     },
     "url": "https://www.aepd.es/canalprioritario",
-    "licencia": "Sin confirmar",
+    "licencia": "No leída: solo se enlaza",
     "consultada": "2026-12-25"
   },
   {
@@ -106,7 +106,7 @@
       "en": "Safety resources for journalists"
     },
     "url": "https://cpj.org/",
-    "licencia": "Sin confirmar",
+    "licencia": "CC BY-NC-ND 4.0 salvo indicación (leída): no adaptar, solo enlazar",
     "consultada": "2026-12-25"
   },
   {
@@ -117,7 +117,7 @@
       "en": "Digital resources"
     },
     "url": "https://securitylab.amnesty.org/digital-resources/",
-    "licencia": "Sin confirmar",
+    "licencia": "No localizada: solo se enlaza",
     "consultada": "2026-12-25"
   },
   {
@@ -128,7 +128,7 @@
       "en": "The electoral register and the open register"
     },
     "url": "https://www.gov.uk/electoral-register/opt-out-of-the-open-register",
-    "licencia": "Sin confirmar (se cree Open Government Licence v3.0)",
+    "licencia": "Open Government Licence v3.0 salvo excepciones (leída)",
     "consultada": "2026-12-25"
   },
   {
@@ -139,7 +139,7 @@
       "en": "Unwanted advertising"
     },
     "url": "https://www.aepd.es/areas-de-actuacion/publicidad-no-deseada",
-    "licencia": "Sin confirmar",
+    "licencia": "No leída: solo se enlaza",
     "consultada": "2026-12-25"
   }
 ]

@@ -111,6 +111,10 @@ struct BienvenidaView: View {
                                 .sinTruncar()
                         }
                     }
+                    // El rastro de la descarga ya existe: hay que decirlo antes de empezar.
+                    Aviso(simbolo: "eye", texto: T("bienvenida.3.rastro"))
+                        .padding(.top, Tema.Hueco.xs)
+                        .accessibilityIdentifier("bienvenida.rastro")
                 }
                 .padding(.top, Tema.Hueco.m)
             }

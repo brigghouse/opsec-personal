@@ -59,12 +59,15 @@
     "telefono": "017",
     "web": "https://www.incibe.es/linea-de-ayuda-en-ciberseguridad",
     "correo": null,
-    "horario": null,
-    "nota": {
-      "es": "Es un servicio de asesoramiento, no un canal de denuncia.",
-      "en": "It is an advice service, not a channel for reporting crimes."
+    "horario": {
+      "es": "Todos los días, de 8 a 23 h",
+      "en": "Every day, 8am to 11pm"
     },
-    "verificado": "2026-12-25",
+    "nota": {
+      "es": "Es un servicio de asesoramiento, no un canal de denuncia. También por WhatsApp en el 900 116 117.",
+      "en": "It is an advice service, not a channel for reporting crimes. Also on WhatsApp at 900 116 117."
+    },
+    "verificado": "2026-12-26",
     "emergencia": false,
     "orden": 3
   },
@@ -102,9 +105,12 @@
     "telefono": "062",
     "web": "https://www.guardiacivil.es/",
     "correo": null,
-    "horario": null,
+    "horario": {
+      "es": "24 horas",
+      "en": "24 hours"
+    },
     "nota": null,
-    "verificado": "2026-12-25",
+    "verificado": "2026-12-26",
     "emergencia": false,
     "orden": 5
   },

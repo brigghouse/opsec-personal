@@ -114,6 +114,13 @@ TEXTOS = {
         "Your answers never leave the phone or go into its backup.",
     ),
     "bienvenida.3.linea.3": ("Puedes borrarlo todo en dos segundos.", "You can erase everything in two seconds."),
+    "bienvenida.3.rastro": (
+        "La app no pasa inadvertida: queda en tu historial de compras y, si compartes compras con En "
+        "Familia, el grupo puede verla. Si alguien controla tu teléfono, quizá sea mejor usar otro.",
+        "The app does not go unnoticed: it stays in your purchase history and, if you share purchases "
+        "with Family Sharing, the group can see it. If someone controls your phone, it may be better to "
+        "use another one.",
+    ),
     "bienvenida.empezar": ("Empezar", "Start"),
     "bienvenida.ayuda": ("Necesito ayuda ahora", "I need help now"),
     "bienvenida.borrado": ("Se ha borrado todo.", "Everything has been erased."),
@@ -281,6 +288,9 @@ TEXTOS = {
     ),
     "ajustes.acerca": ("Acerca de", "About"),
     "ajustes.limites": ("Límites de Parapeto", "Limits of Parapeto"),
+    "ajustes.rastro": ("Qué rastro deja la app", "Traces this app leaves"),
+    "ajustes.politica": ("Política de privacidad (web)", "Privacy policy (website)"),
+    "ajustes.soporte": ("Soporte (web)", "Support (website)"),
     "ajustes.fuentes": ("Fuentes y licencias", "Sources and licences"),
     "ajustes.version": ("Versión", "Version"),
     "ajustes.version.valor": (
@@ -300,6 +310,50 @@ TEXTOS = {
         "The lock stops someone who picks up your unlocked phone from opening Parapeto. It does not "
         "protect against someone who knows the iPhone passcode. The app does not hide that it is installed "
         "and, even if you delete it, it stays in your App Store purchase history.",
+    ),
+    # Lo que otra persona puede ver. Comprobado en la ayuda de Apple (108091, 118212, 105062 y
+    # manual del iPhone) el 2026-12-26; las direcciones están en LEGAL.md.
+    "rastro.1": (
+        "Parapeto no se disimula. Su nombre y su icono se ven en la pantalla de inicio, y cualquiera puede "
+        "buscar para qué sirve.",
+        "Parapeto does not disguise itself. Its name and icon show on the Home Screen, and anyone can look "
+        "up what it is for.",
+    ),
+    "rastro.2": (
+        "Queda en el historial de compras de tu cuenta de Apple, aunque sea gratis y aunque la elimines. "
+        "Quien pueda entrar en esa cuenta puede verlo.",
+        "It stays in your Apple Account's purchase history, even though it is free and even if you delete "
+        "it. Anyone who can get into that account can see it.",
+    ),
+    "rastro.3": (
+        "Si compartes compras con En Familia, el resto del grupo puede verla entre tus apps. En el App "
+        "Store puedes ocultarla de esa lista, pero seguirá en el historial completo de compras.",
+        "If you share purchases with Family Sharing, the rest of the group can see it among your apps. In "
+        "the App Store you can hide it from that list, but it stays in the full purchase history.",
+    ),
+    "rastro.4": (
+        "Puede instalarse sola en otros dispositivos con tu cuenta de Apple si tienen activadas las "
+        "descargas automáticas de apps.",
+        "It may install itself on other devices with your Apple Account if automatic app downloads are "
+        "turned on there.",
+    ),
+    "rastro.5": (
+        "Desde iOS 18 puedes bloquearla u ocultarla en este iPhone. Oculta, sigue en Ajustes > Apps > Apps "
+        "ocultas, y el cambio no llega a tus otros dispositivos.",
+        "From iOS 18 you can lock or hide it on this iPhone. When hidden, it is still listed in Settings > "
+        "Apps > Hidden Apps, and the change does not reach your other devices.",
+    ),
+    "rastro.6": (
+        "El recordatorio está apagado hasta que lo actives. Muestra el nombre de la app y «Tienes una "
+        "revisión pendiente», también en la pantalla bloqueada si tus ajustes lo permiten.",
+        "The reminder is off until you turn it on. It shows the app's name and “You have a review "
+        "pending”, also on the Lock Screen if your settings allow it.",
+    ),
+    "rastro.7": (
+        "Si alguien controla este teléfono o tu cuenta, quizá sea mejor pedir ayuda desde un dispositivo "
+        "que esa persona no toque. Eliminar la app también puede notarse. En Ayuda tienes los teléfonos.",
+        "If someone controls this phone or your account, it may be better to ask for help from a device "
+        "they never touch. Deleting the app can be noticed too. The phone numbers are in Help.",
     ),
     "privacidad.1": (
         "Parapeto no recoge ningún dato. No tiene cuentas, analítica ni publicidad, y no se conecta a internet.",
@@ -392,6 +446,7 @@ DINAMICAS = {
     "pais.": ["es", "gb", "otro"],
     "tramo.": ["empieza", "despues", "conCuidado", "masAdelante", "tocaRevisar", "hechas", "descartadas"],
     "medida.detectado.": ["codigo", "biometria"],
+    "rastro.": ["1", "2", "3", "4", "5", "6", "7"],
     "privacidad.": ["1", "2", "3", "4", "5", "6"],
     "bienvenida.2.limite.": ["1", "2", "3"],
     "bienvenida.3.linea.": ["1", "2", "3"],

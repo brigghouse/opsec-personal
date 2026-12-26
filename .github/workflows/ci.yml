@@ -5,9 +5,11 @@ name: ci
 on:
   push:
     branches: [main]
-    # La carpeta del diseñador no lleva código: no gasta un Mac.
+    # La carpeta del diseñador y las páginas web no llevan código: no gastan un Mac.
     paths-ignore:
       - "Diseno/**"
+      - "docs/**"
+      - "**/*.md"
   workflow_dispatch:
 
 permissions:

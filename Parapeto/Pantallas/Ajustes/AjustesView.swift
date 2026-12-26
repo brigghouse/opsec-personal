@@ -5,6 +5,22 @@ import Nucleo
 struct AjustesView: View {
     @Environment(Sesion.self) private var sesion
     @State private var borrando = false
+    @State private var salida: Salida?
+
+    /// Páginas públicas del repositorio (`docs/`). Se abren en el navegador, con aviso previo.
+    private static let web = "https://brigghouse.github.io/opsec-personal/"
+    private var politica: String { Self.web + (sesion.idioma == .es ? "privacidad.html" : "privacy.html") }
+    private var soporte: String { Self.web + (sesion.idioma == .es ? "soporte.html" : "soporte.html#en") }
+
+    private func enlaceWeb(_ texto: String, id: String, _ direccion: String) -> some View {
+        Button {
+            salida = .enlace(direccion)
+        } label: {
+            Label(texto, systemImage: "arrow.up.right")
+                .foregroundStyle(Tema.Tinte.tinta)
+        }
+        .accessibilityIdentifier(id)
+    }
 
     private var simboloBloqueo: String {
         sesion.biometria == .touchID ? "touchid" : "faceid"
@@ -130,6 +146,10 @@ struct AjustesView: View {
                     Text(T("ajustes.limites"))
                 }
                 .accessibilityIdentifier("ajustes.limites")
+                NavigationLink(value: Ruta.rastro) {
+                    Text(T("ajustes.rastro"))
+                }
+                .accessibilityIdentifier("ajustes.rastro")
                 NavigationLink(value: Ruta.privacidad) {
                     Text(T("ajustes.privacidad"))
                 }
@@ -138,6 +158,8 @@ struct AjustesView: View {
                     Label(T("ajustes.fuentes"), systemImage: "book")
                 }
                 .accessibilityIdentifier("ajustes.fuentes")
+                enlaceWeb(T("ajustes.politica"), id: "ajustes.politica", politica)
+                enlaceWeb(T("ajustes.soporte"), id: "ajustes.soporte", soporte)
                 LabeledContent(T("ajustes.version")) {
                     Text(version)
                         .font(Tema.Letra.dato)
@@ -164,6 +186,9 @@ struct AjustesView: View {
         .navigationBarTitleDisplayMode(.large)
         .sheet(isPresented: $borrando) {
             BorradoView()
+        }
+        .confirmaSalida($salida) { destino in
+            sesion.abrir(destino)
         }
     }
 }
@@ -215,6 +240,17 @@ struct LimitesView: View {
             }
             Parrafo(texto: T("limites.pasos"))
             Parrafo(texto: T("limites.bloqueo"))
+        }
+    }
+}
+
+/// Acerca de · Rastro: lo que otra persona puede ver de esta app, dentro y fuera del iPhone.
+struct RastroView: View {
+    var body: some View {
+        PaginaLectura(titulo: T("ajustes.rastro")) {
+            ForEach(1...7, id: \.self) { numero in
+                Parrafo(texto: T("rastro.\(numero)"))
+            }
         }
     }
 }
