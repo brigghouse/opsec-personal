@@ -80,9 +80,16 @@ public struct Perfil: Sendable, Equatable {
         // P3: solo cuenta si la pregunta se hizo (su condición `soloSi` se cumple).
         if let acceso = cuestionario.pregunta(Cuestionario.Id.acceso) {
             let seHace = acceso.soloSi.map { senales.contains($0) } ?? true
-            let lista = seHace
-                ? opciones(Cuestionario.Id.acceso)
-                : acceso.porDefecto.compactMap { acceso.opcion($0) }
+            let respondida = (elegidas[Cuestionario.Id.acceso] ?? []).contains { acceso.opcion($0) != nil }
+            let lista: [Opcion]
+            if seHace, !respondida, let nose = acceso.opcion("nose") {
+                // Saltarla no es decir que no: se trata como «No lo sé», que es lo prudente.
+                lista = [nose]
+            } else if seHace {
+                lista = opciones(Cuestionario.Id.acceso)
+            } else {
+                lista = acceso.porDefecto.compactMap { acceso.opcion($0) }
+            }
             anadirSenales(lista)
         }
 

@@ -110,6 +110,17 @@ final class PerfilTests: XCTestCase {
         XCTAssertFalse(p.senales.contains("acceso:ahora"))
     }
 
+    /// Saltar la pregunta del acceso no es decir que no: vale «No lo sé».
+    func testAccesoSaltadoActivaElSigilo() {
+        for elegidas in [["adversarios": ["conocido"]], ["adversarios": ["conocido"], "acceso": []]] {
+            let p = calcular(respuestas(elegidas))
+            XCTAssertTrue(p.sigilo)
+            XCTAssertTrue(p.senales.contains("acceso:nose"))
+            XCTAssertFalse(p.senales.contains("acceso:no"))
+        }
+        XCTAssertFalse(calcular(respuestas(["adversarios": ["conocido"], "acceso": ["no"]])).sigilo)
+    }
+
     func testSigiloSubeElRiesgoATres() {
         for acceso in ["ahora", "nose"] {
             let p = calcular(respuestas([
