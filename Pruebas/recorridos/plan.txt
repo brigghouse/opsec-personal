@@ -1,0 +1,11 @@
+abre -pruebas-memoria
+toca bienvenida.siguiente
+captura primeras preguntas
+fondo 3
+captura tras volver
+memoria
+aspecto dark
+letra accessibility-extra-extra-extra-large
+captura letra maxima
+letra large
+aspecto light
