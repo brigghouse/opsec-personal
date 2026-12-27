@@ -24,7 +24,7 @@ SUBE = 8                   # centrado óptico: la base pesa
 
 # nombre: (fondo arriba, fondo abajo, glifo arriba, glifo abajo)
 VARIANTES = {
-    "AppIcon-claro": ("#DB8A1E", "#B0660A", "#ffffff", "#ffffff"),
+    "AppIcon-claro": ("#F08A24", "#CC5E08", "#ffffff", "#ffffff"),
     "AppIcon-oscuro": ("#26282a", "#141516", "#FFC46B", "#EE9A2E"),
     "AppIcon-tintado": ("#000000", "#000000", "#ffffff", "#c4c4c4"),
 }
