@@ -1,0 +1,5 @@
+letra accessibility-extra-extra-extra-large
+abre -pruebas-memoria
+captura arriba
+toca bienvenida.siguiente
+captura primera pregunta

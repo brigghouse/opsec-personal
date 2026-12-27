@@ -3,6 +3,8 @@ import SwiftUI
 /// P1 · Bienvenida: una sola pantalla. Qué hace, dónde se queda, que se puede ver que está
 /// instalada y qué no hace. «Necesito ayuda ahora» siempre al pie.
 struct BienvenidaView: View {
+    /// Crece con la letra: con un ancho fijo, el icono acababa pegado al texto.
+    @ScaledMetric(relativeTo: .title2) private var anchoIcono: CGFloat = 32
     @Environment(Sesion.self) private var sesion
     @State private var ayuda = false
 
@@ -16,7 +18,7 @@ struct BienvenidaView: View {
             Image(systemName: simbolo)
                 .font(.title2)
                 .foregroundStyle(Color.marca)
-                .frame(width: 32)
+                .frame(width: anchoIcono)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
                 Text(titulo)
