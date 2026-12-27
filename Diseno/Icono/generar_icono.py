@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Icono de Parapeto: una torre almenada blanca sobre verde. Escribe las tres variantes
+"""Icono de Parapeto: una torre almenada blanca sobre ámbar. Escribe las tres variantes
 (claro, oscuro, tintado) en Assets.xcassets y el glifo suelto para la pantalla de bloqueo.
 
 Glifo: «castle-turret» (fill) de Phosphor Icons 2.1.1, licencia MIT, (c) 2023 Phosphor Icons.
@@ -24,8 +24,8 @@ SUBE = 8                   # centrado óptico: la base pesa
 
 # nombre: (fondo arriba, fondo abajo, glifo arriba, glifo abajo)
 VARIANTES = {
-    "AppIcon-claro": ("#349058", "#237747", "#ffffff", "#ffffff"),
-    "AppIcon-oscuro": ("#26282a", "#141516", "#74d68d", "#4dbd6e"),
+    "AppIcon-claro": ("#DB8A1E", "#B0660A", "#ffffff", "#ffffff"),
+    "AppIcon-oscuro": ("#26282a", "#141516", "#FFC46B", "#EE9A2E"),
     "AppIcon-tintado": ("#000000", "#000000", "#ffffff", "#c4c4c4"),
 }
 
