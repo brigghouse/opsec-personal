@@ -49,6 +49,8 @@ extension View {
             .padding(.horizontal, 20)
             .padding(.vertical, 10)
             .frame(maxWidth: .infinity)
+            // Fijo sobre el contenido: con la letra más grande taparía media pantalla.
+            .dynamicTypeSize(...DynamicTypeSize.accessibility1)
         if #available(iOS 26.0, *) {
             safeAreaBar(edge: .bottom) { contenido }
         } else {
