@@ -72,8 +72,10 @@ TEXTOS = {
     "exclusion.coste": ("Supera el esfuerzo que elegiste", "More effort than you chose"),
     "exclusion.pospuesta": ("Pospuesta hasta el %@", "Postponed until %@"),
     "aviso.conCuidado": (
-        "La otra persona puede notar estos cambios. Hazlos cuando sea seguro para ti, mejor con apoyo.",
-        "The other person may notice these changes. Make them when it is safe for you, ideally with support.",
+        "Hay más medidas, pero la otra persona puede notarlas y eso puede ponerte en riesgo. Por eso no las "
+        "proponemos aquí: háblalo antes con un servicio especializado, que te ayuda a elegir cómo y cuándo.",
+        "There are more measures, but the other person may notice them and that could put you at risk. So we "
+        "do not suggest them here: talk to a specialist service first; they help you choose how and when.",
     ),
     "aviso.ruptura": (
         "Si esa persona puede ver este teléfono, quizá vea también esta app. Si crees que corres peligro, "
@@ -179,17 +181,9 @@ TEXTOS = {
 
     # P6 · Modos
     "modos.texto": ("Listas por fases para un momento concreto.", "Step-by-step lists for a specific moment."),
-    "modo.ruptura.corto": ("Ruptura", "Break-up"),
     "modo.activar": ("Fijar en el plan", "Pin to plan"),
     "modo.terminar": ("Quitar del plan", "Unpin from plan"),
     "modo.progreso": ("Fase %1$lld de %2$lld, %3$lld de %4$lld tareas", "Phase %1$lld of %2$lld, %3$lld of %4$lld tasks"),
-    "ruptura.antes.titulo": ("Antes de seguir", "Before you go on"),
-    "ruptura.antes.ayuda": ("Ver ayuda", "See help"),
-    "ruptura.antes.seguir": ("Seguir", "Continue"),
-    "ruptura.pie.nota": (
-        "Los enlaces se abren en el navegador y quedan en su historial.",
-        "Links open in the browser and stay in its history.",
-    ),
 
     # P7 · Ayuda
     "ayuda.peligro": ("Si hay peligro ahora", "If you are in danger now"),

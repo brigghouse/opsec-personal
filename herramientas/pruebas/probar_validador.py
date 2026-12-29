@@ -93,7 +93,7 @@ def sin_una_medida_de_viajes(dato):
 
 
 def sin_un_modo(dato):
-    dato[:] = [modo for modo in dato if modo["id"] != "doxxing"]
+    dato[:] = [modo for modo in dato if modo["id"] != "viaje-trabajo"]
 
 
 def modo_con_dos_fases(dato):
@@ -138,7 +138,7 @@ def main() -> int:
         # Lo que solo se exige con --completo (catálogo entero del plan).
         caso("--completo: falta una medida de viajes", "medidas.json", sin_una_medida_de_viajes,
              "el área «viajes» tiene 7 medidas; el mínimo es 8", completo=True),
-        caso("--completo: falta un modo", "modos.json", sin_un_modo, "falta el modo «doxxing»", completo=True),
+        caso("--completo: falta un modo", "modos.json", sin_un_modo, "falta el modo «viaje-trabajo»", completo=True),
         caso("--completo: modo con dos fases", "modos.json", modo_con_dos_fases, "cada modo tiene tres fases", completo=True),
         caso("--completo: falta un recurso", "recursos.json", sin_un_recurso, "falta el recurso «int.stopncii»", completo=True),
     ]

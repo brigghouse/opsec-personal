@@ -89,13 +89,8 @@ final class CapturasUITests: XCTestCase {
     func testCapturasModos() {
         let app = lanzar("B")
         pestana(app, 1)
-        for modo in ["frontera", "manifestacion", "viaje-trabajo", "ruptura", "doxxing"] {
+        for modo in ["frontera", "manifestacion", "viaje-trabajo"] {
             abrir(app, "modo.\(modo)", desplazar: 3)
-            if modo == "ruptura" {
-                XCTAssertTrue(elemento(app, "ruptura.ayuda").waitForExistence(timeout: 10), "Falta el aviso previo")
-                capturar(app, "ruptura aviso")
-                abrir(app, "ruptura.seguir", desplazar: 2)
-            }
             XCTAssertTrue(elemento(app, "modo.\(modo).activar").waitForExistence(timeout: 10))
             recorrer(app, modo, pantallas: 4)
             volver(app)
@@ -248,9 +243,9 @@ final class CapturasUITests: XCTestCase {
 
         let modo = lanzar("B", extra: ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
         pestana(modo, 1)
-        abrir(modo, "modo.ruptura")
-        XCTAssertTrue(elemento(modo, "ruptura.ayuda").waitForExistence(timeout: 10))
-        recorrer(modo, "grande ruptura", pantallas: 2)
+        abrir(modo, "modo.frontera")
+        XCTAssertTrue(elemento(modo, "modo.frontera.activar").waitForExistence(timeout: 10))
+        recorrer(modo, "grande frontera", pantallas: 2)
     }
 
     func testCapturasOscuro() {

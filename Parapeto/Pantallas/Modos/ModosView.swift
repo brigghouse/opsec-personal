@@ -59,54 +59,22 @@ struct ModosView: View {
     }
 }
 
-/// Detalle de una situación: resumen, aviso y fases con tareas marcables. `ruptura` enseña
-/// antes su aviso a pantalla completa, una sola vez, y tiene la ayuda siempre a la vista.
+/// Detalle de una situación: resumen, aviso y fases con tareas marcables.
 struct ModoDetalleView: View {
     let idModo: String
 
     @Environment(Sesion.self) private var sesion
     @State private var desplegados: Set<String> = []
-    @State private var ayuda = false
-
-    private var esRuptura: Bool { idModo == "ruptura" }
 
     var body: some View {
         Group {
             if let catalogo = sesion.catalogo, let modo = catalogo.modo(idModo) {
-                if esRuptura, !sesion.estado.ajustes.avisoRupturaVisto {
-                    avisoRuptura(modo)
-                } else {
-                    detalle(modo, catalogo: catalogo)
-                }
+                detalle(modo, catalogo: catalogo)
             } else {
                 ErrorCatalogoView()
             }
         }
         .navigationBarTitleDisplayMode(.inline)
-        .sheet(isPresented: $ayuda) { HojaAyuda() }
-    }
-
-    // MARK: Aviso de ruptura
-
-    private func avisoRuptura(_ modo: Modo) -> some View {
-        PantallaLectura {
-            Text(T("ruptura.antes.titulo"))
-                .font(.largeTitle.bold())
-                .accessibilityAddTraits(.isHeader)
-            Text(sesion.texto(modo.aviso))
-                .font(.title3)
-        } pie: {
-            BotonPrincipal(T("ruptura.antes.ayuda")) {
-                ayuda = true
-            }
-            .accessibilityIdentifier("ruptura.ayuda")
-            Button(T("ruptura.antes.seguir")) {
-                sesion.darAvisoRupturaPorVisto()
-            }
-            .frame(minHeight: 44)
-            .accessibilityIdentifier("ruptura.seguir")
-        }
-        .toolbar(.hidden, for: .tabBar)
     }
 
     // MARK: Detalle
@@ -136,10 +104,6 @@ struct ModoDetalleView: View {
                     }
                 }
                 .accessibilityIdentifier("modo.\(modo.id).\(activo ? "terminar" : "activar")")
-            } footer: {
-                if esRuptura {
-                    Text(T("ruptura.pie.nota"))
-                }
             }
             ForEach(modo.fases) { fase in
                 let elementos = Modos.elementos(de: fase, catalogo: catalogo, estado: sesion.estado)
@@ -160,16 +124,6 @@ struct ModoDetalleView: View {
         }
         .listStyle(.insetGrouped)
         .listSectionSpacing(.compact)
-        .toolbar {
-            if esRuptura {
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button(T("pestana.ayuda")) {
-                        ayuda = true
-                    }
-                    .accessibilityIdentifier("ruptura.pie.ayuda")
-                }
-            }
-        }
     }
 
     @ViewBuilder

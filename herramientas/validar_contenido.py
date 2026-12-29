@@ -6,7 +6,7 @@ Uso:
 
 Sin dependencias. Sale con código 0 si todo es válido y con 1 si hay algún problema.
 `--completo` exige además el catálogo entero del plan: mínimos de medidas por área, los
-cinco modos con tres fases y todos los recursos de ayuda. Sin esa opción se validan las
+tres modos con tres fases y todos los recursos de ayuda. Sin esa opción se validan las
 mismas reglas sobre lo que haya (sirve mientras el contenido se va escribiendo).
 
 Las reglas salen de PLAN.md, secciones 4 (fuentes y palabras prohibidas), 5 (cuestionario),
@@ -45,7 +45,8 @@ CLAVES_MEDIDA = {"id", "area", "titulo", "porque", "pasos", "comprobacion", "cos
 LARGOS = {"titulo": 60, "porque": 320, "paso": 200, "comprobacion": 160, "costeTexto": 160,
           "aviso": 240, "detalle": 320, "para": 140}
 
-MODOS = ["frontera", "manifestacion", "viaje-trabajo", "ruptura", "doxxing"]
+# «Ruptura» y «doxxing» vuelven cuando los lea un servicio especializado (retirados el 29-12-2026).
+MODOS = ["frontera", "manifestacion", "viaje-trabajo"]
 RECURSOS = ["es.112", "es.016", "es.017", "es.091", "es.062", "es.aepd", "gb.999", "gb.dahelpline",
             "gb.techsafety", "gb.mensadvice", "gb.stalking", "gb.rph", "gb.101", "int.accessnow",
             "int.stopncii"]
@@ -593,7 +594,7 @@ def main(argumentos=None) -> int:
     analizador = argparse.ArgumentParser(description="Valida el contenido de Parapeto.")
     analizador.add_argument("--dir", default=str(CARPETA), help="carpeta con los cinco JSON")
     analizador.add_argument("--completo", action="store_true",
-                            help="exige el catálogo entero del plan (mínimos por área, cinco modos, recursos)")
+                            help="exige el catálogo entero del plan (mínimos por área, tres modos, recursos)")
     opciones = analizador.parse_args(argumentos)
 
     validador = Validador(Path(opciones.dir), completo=opciones.completo)

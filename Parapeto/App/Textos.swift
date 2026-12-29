@@ -39,16 +39,13 @@ enum Nombres {
         case "frontera": return "globe"
         case "manifestacion": return "megaphone"
         case "viaje-trabajo": return "briefcase"
-        case "ruptura": return "arrow.triangle.branch"
-        case "doxxing": return "at"
         default: return "signpost.right"
         }
     }
 
-    /// Título para listas. El de «Ruptura con una pareja que controla» se lee de reojo: en la
-    /// lista y en el plan va corto; dentro, entero.
+    /// Título para listas. Si un título delata el tema a quien mire de reojo, aquí va uno corto.
     static func enLista(_ modo: Modo, _ idioma: Idioma) -> String {
-        modo.id == "ruptura" ? T("modo.ruptura.corto") : modo.titulo.valor(en: idioma)
+        modo.titulo.valor(en: idioma)
     }
 
     static func coste(_ coste: Int) -> String {

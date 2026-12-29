@@ -7,6 +7,7 @@ struct PlanView: View {
     @Environment(\.dynamicTypeSize) private var tipo
     @State private var filtro: Area?
     @State private var desplegados: Set<Tramo> = []
+    @State private var ayuda = false
 
     /// Los que se leen enteros en esta pantalla, en orden. El resto va en su propia lista.
     private static let enPantalla: [Tramo] = [.empieza, .tocaRevisar, .despues, .conCuidado]
@@ -26,6 +27,7 @@ struct PlanView: View {
         }
         .navigationTitle(T("pestana.plan"))
         .navigationBarTitleDisplayMode(.large)
+        .sheet(isPresented: $ayuda) { HojaAyuda() }
     }
 
     private func lista(plan: Plan, perfil: Perfil, catalogo: Catalogo) -> some View {
@@ -134,14 +136,18 @@ struct PlanView: View {
                 let minutos = lista.reduce(0) { $0 + $1.medida.minutos }
 
                 Section {
+                    // Quien controla el teléfono notaría estos cambios: no se proponen, se deriva a quien sabe.
                     if tramo == .conCuidado {
                         FilaAviso(T("aviso.conCuidado"), simbolo: "eye")
                             .accessibilityIdentifier("plan.aviso.conCuidado")
+                        Button(T("perfil.ver-ayuda")) { ayuda = true }
+                            .accessibilityIdentifier("plan.ayuda.conCuidado")
+                    } else {
+                        ForEach(entero ? lista : Array(lista.prefix(Self.visibles))) { elemento in
+                            FilaPlan(elemento: elemento, tramo: tramo)
+                        }
                     }
-                    ForEach(entero ? lista : Array(lista.prefix(Self.visibles))) { elemento in
-                        FilaPlan(elemento: elemento, tramo: tramo)
-                    }
-                    if !entero {
+                    if !entero, tramo != .conCuidado {
                         Button(T("plan.mostrar-mas", lista.count - Self.visibles)) {
                             withAnimation { _ = desplegados.insert(tramo) }
                         }

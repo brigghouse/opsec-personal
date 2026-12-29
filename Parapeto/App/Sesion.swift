@@ -261,10 +261,6 @@ final class Sesion {
         cambiar { $0.terminar(modo: idModo, ahora: fecha) }
     }
 
-    func darAvisoRupturaPorVisto() {
-        cambiar { $0.ajustes.avisoRupturaVisto = true }
-    }
-
     // MARK: Ajustes
 
     func fijarPais(_ pais: Pais) {

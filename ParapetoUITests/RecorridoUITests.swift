@@ -146,6 +146,7 @@ final class RecorridoUITests: XCTestCase {
         let app = lanzar(["-pruebas-perfil", "B"])
         XCTAssertTrue(elemento(app, "plan.progreso").waitForExistence(timeout: 30))
         buscar(app, "plan.tramo.conCuidado")
+        buscar(app, "plan.ayuda.conCuidado")
     }
 
     // MARK: Modos

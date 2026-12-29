@@ -500,13 +500,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The other person may notice these changes. Make them when it is safe for you, ideally with support."
+            "value" : "There are more measures, but the other person may notice them and that could put you at risk. So we do not suggest them here: talk to a specialist service first; they help you choose how and when."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La otra persona puede notar estos cambios. Hazlos cuando sea seguro para ti, mejor con apoyo."
+            "value" : "Hay más medidas, pero la otra persona puede notarlas y eso puede ponerte en riesgo. Por eso no las proponemos aquí: háblalo antes con un servicio especializado, que te ayuda a elegir cómo y cuándo."
           }
         }
       }
@@ -1956,23 +1956,6 @@
         }
       }
     },
-    "modo.ruptura.corto" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Break-up"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ruptura"
-          }
-        }
-      }
-    },
     "modo.tamano" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2853,74 +2836,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tienes una revisión pendiente."
-          }
-        }
-      }
-    },
-    "ruptura.antes.ayuda" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "See help"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ver ayuda"
-          }
-        }
-      }
-    },
-    "ruptura.antes.seguir" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Continue"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Seguir"
-          }
-        }
-      }
-    },
-    "ruptura.antes.titulo" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Before you go on"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Antes de seguir"
-          }
-        }
-      }
-    },
-    "ruptura.pie.nota" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Links open in the browser and stay in its history."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Los enlaces se abren en el navegador y quedan en su historial."
           }
         }
       }

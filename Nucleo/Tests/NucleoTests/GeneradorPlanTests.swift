@@ -165,9 +165,9 @@ final class GeneradorPlanTests: XCTestCase {
         XCTAssertEqual(plan.tramo(de: "a.descartada"), .descartadas)
         XCTAssertEqual(plan.tramo(de: "a.hecha"), .hechas)
         XCTAssertEqual(plan.tramo(de: "a.revisar"), .tocaRevisar)
-        XCTAssertEqual(plan.tramo(de: "a.ios"), .masAdelante)
-        XCTAssertEqual(plan.masAdelante.first { $0.id == "a.ios" }?.exclusion, .requiereIOS("99.0"))
-        XCTAssertEqual(plan.tramo(de: "a.cara"), .masAdelante)
+        // Con sigilo, lo que se nota nunca sale en «Más adelante», aunque sea caro o pida otro iOS.
+        XCTAssertEqual(plan.tramo(de: "a.ios"), .conCuidado)
+        XCTAssertEqual(plan.tramo(de: "a.cara"), .conCuidado)
         XCTAssertEqual(plan.tramo(de: "a.visible"), .conCuidado)
         XCTAssertEqual(plan.todas.count, medidas.count, "Cada medida cae en un solo tramo")
     }

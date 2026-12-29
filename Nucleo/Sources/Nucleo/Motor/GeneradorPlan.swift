@@ -81,7 +81,8 @@ public struct Plan: Sendable, Equatable {
             if case .some(.requiereIOS) = elemento.exclusion { return true }
             return false
         }.count
-        let total = todas - descartadas.count - requierenIOS
+        // Lo de «Con cuidado» no se propone en pantalla: tampoco cuenta como pendiente.
+        let total = todas - descartadas.count - requierenIOS - conCuidado.count
         self.hechasCuenta = hechas.count
         self.totalCuenta = total
         self.progreso = total > 0 ? Double(hechas.count) / Double(total) : 0
@@ -218,7 +219,12 @@ public enum GeneradorPlan {
                 }
                 continue
             }
-            // 4. Más adelante.
+            // 4. Con cuidado. Antes que «Más adelante»: lo que se nota no puede asomar por otra lista.
+            if perfil.sigilo && medida.visible {
+                conCuidado.append(elemento())
+                continue
+            }
+            // 5. Más adelante.
             if let minima = medida.versionMinima, minima > versionIOS {
                 masAdelante.append(elemento(.requiereIOS(medida.iosMin ?? minima.description)))
                 continue
@@ -230,11 +236,6 @@ public enum GeneradorPlan {
             if let situacion, situacion.situacion == .pospuesta,
                let hasta = situacion.posponerHasta, hasta > ahora {
                 masAdelante.append(elemento(.pospuesta(hasta)))
-                continue
-            }
-            // 5. Con cuidado.
-            if perfil.sigilo && medida.visible {
-                conCuidado.append(elemento())
                 continue
             }
             // 6 y 7. Empieza por aquí y Después.

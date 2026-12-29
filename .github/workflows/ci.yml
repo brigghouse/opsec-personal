@@ -44,7 +44,7 @@ jobs:
 
   # El Mac queda para lo que solo existe en Apple: compilar la app y las pruebas en el simulador.
   pruebas:
-    runs-on: macos-26
+    runs-on: macos-15   # Mac con chip de Apple y casi sin cola; trae Xcode 26
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4

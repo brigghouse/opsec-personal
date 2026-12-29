@@ -6,7 +6,7 @@ y comprobables, con modos de situación por fases y recursos de ayuda oficiales.
 
 Gratis, sin cuentas, sin analítica y sin conexión a internet. Español e inglés.
 
-> **Estado: sin publicar.** 65 medidas y cinco modos, con pruebas en el simulador. Falta seguir los
+> **Estado: sin publicar.** 65 medidas y tres modos, con pruebas en el simulador. Falta seguir los
 > pasos en un iPhone y que un servicio especializado revise los textos sobre maltrato.
 
 ## Qué no hace

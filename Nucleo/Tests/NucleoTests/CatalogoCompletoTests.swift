@@ -51,7 +51,7 @@ final class CatalogoCompletoTests: XCTestCase {
     // MARK: Modos
 
     func testModosReferenciasExisten() {
-        XCTAssertEqual(Set(catalogo.modos.map(\.id)), ["frontera", "manifestacion", "viaje-trabajo", "ruptura", "doxxing"])
+        XCTAssertEqual(Set(catalogo.modos.map(\.id)), ["frontera", "manifestacion", "viaje-trabajo"])
         let fuentes = Set(catalogo.fuentes.map(\.id))
         var propios: [String] = []
         for modo in catalogo.modos {
@@ -103,17 +103,8 @@ final class CatalogoCompletoTests: XCTestCase {
             XCTAssertNotNil(medida.aviso, medida.id)
         }
         let plan = planDe(PerfilDePrueba.b)
-        XCTAssertFalse((plan.empieza + plan.despues).contains { seNota.contains($0.id) })
-    }
-
-    /// La primera fase de `ruptura` es mirar y preparar: ninguna medida que se note.
-    func testRupturaEmpiezaSinNadaQueSeNote() throws {
-        let fase = try XCTUnwrap(catalogo.modo("ruptura")?.fases.first)
-        for elemento in fase.elementos {
-            if case .medida(let id) = elemento {
-                XCTAssertEqual(catalogo.medida(id)?.visible, false, id)
-            }
-        }
+        XCTAssertFalse((plan.empieza + plan.despues + plan.masAdelante).contains { seNota.contains($0.id) })
+        XCTAssertFalse((plan.empieza + plan.despues + plan.masAdelante).contains { $0.medida.visible })
     }
 
     func testPerfilCLlavesFisicasYSinWhatsApp() {
