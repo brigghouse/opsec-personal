@@ -71,6 +71,12 @@ TEXTOS = {
     "exclusion.ios": ("Requiere iOS %@", "Needs iOS %@"),
     "exclusion.coste": ("Supera el esfuerzo que elegiste", "More effort than you chose"),
     "exclusion.pospuesta": ("Pospuesta hasta el %@", "Postponed until %@"),
+    "aviso.modo-se-nota": (
+        "Si alguien controla tu teléfono, puede notar algunas de estas tareas y eso puede ponerte en riesgo. "
+        "Háblalo antes con un servicio especializado.",
+        "If someone controls your phone, they may notice some of these tasks and that could put you at risk. "
+        "Talk to a specialist service first.",
+    ),
     "aviso.conCuidado": (
         "Hay más medidas, pero la otra persona puede notarlas y eso puede ponerte en riesgo. Por eso no las "
         "proponemos aquí: háblalo antes con un servicio especializado, que te ayuda a elegir cómo y cuándo.",

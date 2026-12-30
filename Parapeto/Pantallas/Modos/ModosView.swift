@@ -65,6 +65,7 @@ struct ModoDetalleView: View {
 
     @Environment(Sesion.self) private var sesion
     @State private var desplegados: Set<String> = []
+    @State private var ayuda = false
 
     var body: some View {
         Group {
@@ -105,6 +106,15 @@ struct ModoDetalleView: View {
                 }
                 .accessibilityIdentifier("modo.\(modo.id).\(activo ? "terminar" : "activar")")
             }
+            // Con alguien controlando el teléfono, primero la ayuda: aquí hay tareas que esa persona notaría.
+            if sesion.perfil?.sigilo == true {
+                Section {
+                    FilaAviso(T("aviso.modo-se-nota"), simbolo: "eye")
+                        .accessibilityIdentifier("modo.aviso.seNota")
+                    Button(T("perfil.ver-ayuda")) { ayuda = true }
+                        .accessibilityIdentifier("modo.ayuda.seNota")
+                }
+            }
             ForEach(modo.fases) { fase in
                 let elementos = Modos.elementos(de: fase, catalogo: catalogo, estado: sesion.estado)
                 if !elementos.isEmpty {
@@ -124,6 +134,7 @@ struct ModoDetalleView: View {
         }
         .listStyle(.insetGrouped)
         .listSectionSpacing(.compact)
+        .sheet(isPresented: $ayuda) { HojaAyuda() }
     }
 
     @ViewBuilder

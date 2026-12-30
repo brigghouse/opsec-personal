@@ -511,6 +511,23 @@
         }
       }
     },
+    "aviso.modo-se-nota" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If someone controls your phone, they may notice some of these tasks and that could put you at risk. Talk to a specialist service first."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si alguien controla tu teléfono, puede notar algunas de estas tareas y eso puede ponerte en riesgo. Háblalo antes con un servicio especializado."
+          }
+        }
+      }
+    },
     "aviso.ruptura" : {
       "extractionState" : "manual",
       "localizations" : {

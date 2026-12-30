@@ -100,12 +100,22 @@ final class CapturasUITests: XCTestCase {
     func testCapturasMedidas() {
         let app = lanzar("B")
         XCTAssertTrue(elemento(app, "plan.progreso").waitForExistence(timeout: 30))
-        for medida in ["iphone.revisar-compartido", "huella.evidencias", "iphone.codigo"] {
+        for medida in ["iphone.revisar-compartido", "huella.evidencias"] {
             abrirTarea(app, medida)
             XCTAssertTrue(elemento(app, "medida.titulo").waitForExistence(timeout: 10))
             recorrer(app, medida, pantallas: 3)
             volver(app)
         }
+        // Con el teléfono controlado, lo que se nota no está en el plan. Desde una situación se llega,
+        // con el aviso y la ayuda especializada a mano.
+        XCTAssertFalse(elemento(app, "plan.fila.iphone.codigo").exists)
+        pestana(app, 1)
+        abrir(app, "modo.frontera", desplazar: 3)
+        XCTAssertTrue(elemento(app, "modo.ayuda.seNota").waitForExistence(timeout: 10))
+        abrir(app, "modo.fila.iphone.codigo")
+        XCTAssertTrue(elemento(app, "medida.titulo").waitForExistence(timeout: 10))
+        XCTAssertTrue(elemento(app, "medida.ayuda.seNota").waitForExistence(timeout: 5))
+        recorrer(app, "iphone.codigo", pantallas: 3)
     }
 
     func testCapturasInglesReinoUnido() {
@@ -244,7 +254,10 @@ final class CapturasUITests: XCTestCase {
         let modo = lanzar("B", extra: ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
         pestana(modo, 1)
         abrir(modo, "modo.frontera")
-        XCTAssertTrue(elemento(modo, "modo.frontera.activar").waitForExistence(timeout: 10))
+        // El aviso ocupa varias pantallas con esta letra: el botón se crea al bajar.
+        let fijar = elemento(modo, "modo.frontera.activar")
+        for _ in 0..<8 where !fijar.waitForExistence(timeout: 1) { modo.swipeUp() }
+        XCTAssertTrue(fijar.exists)
         recorrer(modo, "grande frontera", pantallas: 2)
     }
 

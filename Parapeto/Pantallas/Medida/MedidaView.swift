@@ -9,6 +9,7 @@ struct MedidaView: View {
     @Environment(Sesion.self) private var sesion
     @AccessibilityFocusState private var focoEnEstado: Bool
     @State private var salida: Salida?
+    @State private var ayuda = false
 
     var body: some View {
         Group {
@@ -34,6 +35,7 @@ struct MedidaView: View {
             }
         }
         .navigationBarTitleDisplayMode(.inline)
+        .sheet(isPresented: $ayuda) { HojaAyuda() }
         .toolbar(.hidden, for: .tabBar)
         .confirmaSalida($salida) { destino in
             sesion.abrir(destino)
@@ -102,6 +104,10 @@ struct MedidaView: View {
                 if let texto = medida.aviso {
                     FilaAviso(sesion.texto(texto), simbolo: medida.visible ? "eye" : "hand.raised")
                         .accessibilityIdentifier("medida.aviso")
+                }
+                if medida.visible, sesion.perfil?.sigilo == true {
+                    Button(T("perfil.ver-ayuda")) { ayuda = true }
+                        .accessibilityIdentifier("medida.ayuda.seNota")
                 }
                 if let exclusion {
                     FilaAviso(Nombres.exclusion(exclusion), simbolo: "info.circle")
