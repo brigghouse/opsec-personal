@@ -81,12 +81,12 @@
           "en": "Open Settings > General > Software Update > Automatic Updates."
         },
         {
-          "es": "En «Actualizaciones de iOS», activa «Instalar automáticamente».",
-          "en": "Under iOS updates, turn on Automatically Install."
+          "es": "Activa «Instalación automática». Si hay varios interruptores, actívalos todos.",
+          "en": "Turn on automatic installation. If there are several switches, turn them all on."
         },
         {
-          "es": "Activa también la instalación automática de los archivos del sistema y de las respuestas de seguridad, si aparecen.",
-          "en": "Also turn on automatic installation of system files and security responses, if shown."
+          "es": "Si tu versión lo tiene, activa también «Mejoras de seguridad en segundo plano», en Ajustes > Privacidad y seguridad.",
+          "en": "If your version has it, also turn on Background Security Improvements in Settings > Privacy & Security."
         },
         {
           "es": "Deja el iPhone cargando y con wifi por la noche: es cuando se instalan.",
@@ -135,12 +135,12 @@
       },
       "pasos": [
         {
-          "es": "Abre Ajustes > Face ID y código (o Touch ID y código) e introduce tu código.",
-          "en": "Open Settings > Face ID & Passcode (or Touch ID & Passcode) and enter your passcode."
+          "es": "Abre Ajustes > Privacidad y seguridad y baja hasta el apartado «Seguridad».",
+          "en": "Open Settings > Privacy & Security and scroll down to the Security section."
         },
         {
-          "es": "Baja y toca «Protección en caso de robo del dispositivo». Si no aparece, configura antes Face ID o Touch ID.",
-          "en": "Scroll down and tap Stolen Device Protection. If it is not shown, set up Face ID or Touch ID first."
+          "es": "Toca «Protección en caso de robo del dispositivo». Si no está ahí, búscala en Ajustes > Face ID y código. Necesita Face ID o Touch ID.",
+          "en": "Tap Stolen Device Protection. If it is not there, look in Settings > Face ID & Passcode. It needs Face ID or Touch ID."
         },
         {
           "es": "Activa la protección.",
@@ -322,7 +322,7 @@
           "en": "Open Settings > Notifications > Show Previews."
         },
         {
-          "es": "Elige «Al desbloquear» para que el texto solo aparezca cuando el iPhone te reconozca.",
+          "es": "Elige «Si está desbloqueado» para que el texto solo aparezca cuando el iPhone te reconozca.",
           "en": "Choose When Unlocked so the text only appears once the iPhone recognises you."
         },
         {
