@@ -52,6 +52,9 @@ jobs:
           persist-credentials: false
 
       # Lo más barato primero: si el contenido está mal, no hace falta compilar.
+      - name: Usar el Xcode más nuevo
+        run: sudo xcode-select -s "$(ls -d /Applications/Xcode_*.app | sort -V | tail -1)" && xcodebuild -version
+
       - name: Validar el contenido
         run: |
           python3 herramientas/validar_contenido.py --completo
