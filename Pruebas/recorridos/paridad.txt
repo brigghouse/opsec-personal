@@ -1,0 +1,7 @@
+abre -pruebas-memoria -pruebas-perfil A
+toca Ayuda
+captura ayuda
+toca Ajustes
+captura ajustes
+toca Plan
+captura plan
