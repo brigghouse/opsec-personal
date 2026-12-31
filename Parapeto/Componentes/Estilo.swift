@@ -41,6 +41,20 @@ struct BotonPrincipal: View {
     }
 }
 
+/// Texto de un botón sin fondo. El alto va dentro: puesto por fuera del botón solo reserva hueco y no responde al dedo.
+struct RotuloEnlace: View {
+    let titulo: String
+
+    init(_ titulo: String) { self.titulo = titulo }
+
+    var body: some View {
+        Text(titulo)
+            .multilineTextAlignment(.center)
+            .frame(minWidth: 44, minHeight: 44)
+            .contentShape(.rect)
+    }
+}
+
 extension View {
     /// Acciones fijas al pie, con el efecto de borde del sistema.
     @ViewBuilder

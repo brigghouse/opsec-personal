@@ -20,10 +20,11 @@ struct BloqueoView: View {
                         Task { await sesion.desbloquear() }
                     }
                     .accessibilityIdentifier("bloqueo.desbloquear")
-                    Button(T("bloqueo.borrar"), role: .destructive) {
+                    Button(role: .destructive) {
                         borrando = true
+                    } label: {
+                        RotuloEnlace(T("bloqueo.borrar"))
                     }
-                    .frame(minHeight: 44)
                     .accessibilityIdentifier("bloqueo.borrar")
                 }
                 .padding(.horizontal, 24)

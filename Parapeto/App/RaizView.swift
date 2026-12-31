@@ -143,8 +143,10 @@ struct ErrorCatalogoView: View {
         ContentUnavailableView {
             Label(T("error.catalogo"), systemImage: "exclamationmark.triangle")
         } actions: {
-            Button(T("comun.reintentar")) {
+            Button {
                 sesion.reintentarCatalogo()
+            } label: {
+                RotuloEnlace(T("comun.reintentar"))
             }
             .accessibilityIdentifier("error.reintentar")
         }

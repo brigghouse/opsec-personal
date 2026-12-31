@@ -41,7 +41,7 @@ struct BotonMarca: View {
                 .font(.title2)
                 .foregroundStyle(marca == .hecha ? Color.marca : Color(.systemGray2))
                 .contentTransition(.symbolEffect(.replace))
-                .frame(minWidth: 32, minHeight: 44)
+                .frame(minWidth: 44, minHeight: 44)
                 .contentShape(Rectangle())
         }
         .buttonStyle(.borderless)
@@ -73,7 +73,7 @@ struct FilaTarea: View {
 
     var body: some View {
         let titulo = sesion.texto(medida.titulo)
-        HStack(spacing: 10) {
+        HStack(spacing: 4) {
             BotonMarca(marca: marca, titulo: titulo) {
                 sesion.marcar(medida.id, marca == .pendiente ? .hecha : .pendiente)
             }

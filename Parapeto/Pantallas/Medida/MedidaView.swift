@@ -228,12 +228,13 @@ struct MedidaView: View {
         .accessibilityElement(children: .combine)
         .accessibilityFocused($focoEnEstado)
         .accessibilityIdentifier("medida.estado")
-        Button(T("medida.deshacer")) {
+        Button {
             marcar(.pendiente)
+        } label: {
+            RotuloEnlace(T("medida.deshacer"))
+                .padding(.horizontal, 12)
+                .contentShape(.rect)
         }
-        .padding(.horizontal, 12)
-        .frame(minHeight: 44)
-        .contentShape(Rectangle())
         .accessibilityIdentifier("medida.deshacer")
     }
 

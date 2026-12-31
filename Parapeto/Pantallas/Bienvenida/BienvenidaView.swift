@@ -53,10 +53,11 @@ struct BienvenidaView: View {
                 sesion.terminarBienvenida()
             }
             .accessibilityIdentifier("bienvenida.siguiente")
-            Button(T("bienvenida.ayuda")) {
+            Button {
                 ayuda = true
+            } label: {
+                RotuloEnlace(T("bienvenida.ayuda"))
             }
-            .frame(minHeight: 44)
             .accessibilityIdentifier("bienvenida.ayuda")
         }
         .sheet(isPresented: $ayuda) { HojaAyuda() }

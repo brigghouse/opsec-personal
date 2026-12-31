@@ -156,7 +156,7 @@ struct ModoDetalleView: View {
     private func filaPropio(_ propio: ElementoPropio, hecho: Bool) -> some View {
         let abierto = desplegados.contains(propio.id)
         let titulo = sesion.texto(propio.titulo)
-        return HStack(alignment: .top, spacing: 10) {
+        return HStack(alignment: .top, spacing: 4) {
             BotonMarca(marca: hecho ? .hecha : .pendiente, titulo: titulo) {
                 sesion.alternarPropio(propio.id)
             }
